@@ -2,7 +2,6 @@ import { motion, type Variants } from 'framer-motion';
 import { MoveUpRight } from 'lucide-react';
 import DecryptedText from './reactbits/DecryptedText';
 import BlurText from './reactbits/BlurText';
-import ShinyText from './reactbits/ShinyText';
 
 export default function Hero() {
   const scrollToSection = (id: string) => {
@@ -38,14 +37,6 @@ export default function Hero() {
         animate="visible"
         className="relative z-10 max-w-7xl mx-auto w-full"
       >
-        {/* Availability Badge */}
-        <motion.div variants={itemVariants} className="flex items-center gap-3 mb-8 flex-wrap pointer-events-auto">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 bg-[#eeede9] border border-[#deddd8] rounded-xl text-xs text-[#141414]">
-            <span className="w-2 h-2 rounded-full bg-[#141414] animate-pulse" />
-            <ShinyText text="Open to Strategic Engineering & Product Roles" speed={3.5} className="font-semibold text-xs" />
-          </div>
-        </motion.div>
-
         {/* Impact Headline with ReactBits Decrypted Text */}
         <motion.div variants={itemVariants} className="mb-8 select-none">
           <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#141414] leading-[0.92] tracking-tighter">
