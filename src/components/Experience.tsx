@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import SectionHeading from './SectionHeading';
 
 interface ExperienceItem {
   company: string;
@@ -68,14 +69,23 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" className="py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 bg-[var(--sc-canvas)] relative transition-colors duration-300">
+    <section id="experience" className="py-28 md:py-32 px-6 md:px-20 bg-[var(--sc-canvas)] relative transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
+        <SectionHeading
+          eyebrow="Career Trajectory"
+          title="WORK EXPERIENCE."
+          className="mb-14 md:mb-18"
+        />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Column */}
-          <div className="lg:col-span-4 lg:sticky lg:top-36 self-start">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-tight text-[var(--sc-ink)] leading-[1.08]">
-              My work<br />experience
-            </h2>
+          <div className="lg:col-span-4 lg:sticky lg:top-36 self-start space-y-3">
+            <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[var(--sc-ink)] block">
+              2022 — Present
+            </span>
+            <p className="text-sm text-[var(--sc-ink-soft)] leading-relaxed max-w-xs">
+              4+ years architecting distributed microservices, AI agent workflows, and enterprise client systems.
+            </p>
           </div>
 
           {/* Right Timeline Column */}

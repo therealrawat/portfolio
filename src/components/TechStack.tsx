@@ -12,7 +12,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import SpotlightCard from './reactbits/SpotlightCard';
-import ShinyText from './reactbits/ShinyText';
+import SectionHeading from './SectionHeading';
 import {
   TypeScriptIcon,
   ReactIcon,
@@ -366,30 +366,15 @@ export default function TechStack() {
   };
 
   return (
-    <section id="tech" className="py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 bg-[var(--sc-canvas)] relative overflow-hidden transition-colors duration-300">
+    <section id="tech" className="py-28 md:py-32 px-6 md:px-20 bg-[var(--sc-canvas)] relative overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="mb-14 md:mb-18">
-          <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[var(--sc-ink-soft)] mb-6 font-bold">
-            <span className="w-12 h-[1px] bg-[var(--line)]" />
-            Tech Stack & Capabilities
-          </div>
-
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal sm:font-medium tracking-tight text-[var(--sc-ink)] leading-[1.12] max-w-4xl">
-            Delivering{' '}
-            <ShinyText
-              text="Cutting-Edge"
-              speed={4}
-              className="font-semibold text-[var(--sc-ink)]"
-            />
-            <br />
-            Technology Solutions
-          </h2>
-
-          <p className="text-sm sm:text-base text-[var(--sc-ink-soft)] max-w-2xl mt-5 leading-relaxed font-light">
-            Specialising in modern tech stacks with a focus on distributed microservices, AI orchestration, and high-performance WebGL systems, I engineer tailored digital solutions that combine architectural rigor, high velocity, and business impact.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Tech Stack & Capabilities"
+          title="TECHNOLOGY SOLUTIONS."
+          description="Specialising in modern tech stacks with a focus on distributed microservices, AI orchestration, and high-performance WebGL systems, I engineer tailored digital solutions that combine architectural rigor, high velocity, and business impact."
+          className="mb-14 md:mb-18"
+        />
 
         {/* Mobile Horizontal Tabs */}
         <div className="lg:hidden flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-hide">

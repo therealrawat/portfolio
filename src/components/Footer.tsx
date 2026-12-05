@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Linkedin, Github, Mail, ArrowUp, Instagram } from 'lucide-react';
-import DecryptedText from './reactbits/DecryptedText';
+import SectionHeading from './SectionHeading';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -12,33 +12,19 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="relative py-24 px-8 md:px-20 bg-[var(--sc-canvas)] border-t border-[var(--line)] transition-colors duration-300"
+      className="relative py-24 px-6 md:px-20 bg-[var(--sc-canvas)] border-t border-[var(--line)] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-start justify-between gap-16 mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-            className="max-w-md"
-          >
-            <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] mb-6 font-bold text-[var(--sc-ink-soft)]">
-              <span className="w-12 h-[1px] bg-[var(--line)]" />
-              Get In Touch
-            </div>
-            <h3 className="text-4xl md:text-6xl font-black mb-8 tracking-tighter text-[var(--sc-ink)]">
-              <DecryptedText
-                text="LET'S BUILD TOGETHER."
-                speed={40}
-                maxIterations={8}
-                encryptedClassName="text-[var(--sc-ink-soft)]"
-              />
-            </h3>
-            <p className="text-lg leading-relaxed font-light text-[var(--sc-ink-soft)]">
-              Open for strategic engineering, product management roles, and technical consulting partnerships.
-            </p>
-          </motion.div>
+          <div className="max-w-xl">
+            <SectionHeading
+              eyebrow="Get In Touch"
+              title="LET'S BUILD TOGETHER."
+              description="Open for strategic engineering, product management roles, and technical consulting partnerships."
+              className="mb-0"
+              descriptionClassName="text-base sm:text-lg leading-relaxed font-light text-[var(--sc-ink-soft)] mt-6 max-w-md"
+            />
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

@@ -1,4 +1,5 @@
 import SpotlightCard from './reactbits/SpotlightCard';
+import SectionHeading from './SectionHeading';
 
 /* ─── Real Testimonials Only ─────────────────────────────────────────────── */
 
@@ -80,8 +81,14 @@ export default function Testimonials() {
   const col2Items = [...col2, ...col2];
 
   return (
-    <section id="testimonials" className="py-32 px-6 md:px-16 bg-[var(--sc-canvas)] relative overflow-hidden transition-colors duration-300">
-      <div className="max-w-6xl mx-auto relative z-10">
+    <section id="testimonials" className="py-28 md:py-32 px-6 md:px-20 bg-[var(--sc-canvas)] relative overflow-hidden transition-colors duration-300">
+      <div className="max-w-7xl mx-auto relative z-10">
+        <SectionHeading
+          eyebrow="Endorsements"
+          title="PEER & CLIENT PROOF."
+          className="mb-12 md:mb-14"
+        />
+
         {/* 2-Column Marquee Stage (Column 1 flows Up, Column 2 flows Down) */}
         <div className="relative h-[580px] md:h-[620px] overflow-hidden">
           {/* Top Fade Gradient Mask */}

@@ -1,7 +1,7 @@
 import { motion, type Variants } from 'framer-motion';
 import { Brain, FileText, Code2 } from 'lucide-react';
 import SpotlightCard from './reactbits/SpotlightCard';
-import DecryptedText from './reactbits/DecryptedText';
+import SectionHeading from './SectionHeading';
 
 /* ─────────────────────────────────────────────────────────────────────────────
    BG 1 — AI Orchestration
@@ -134,23 +134,13 @@ export default function ValueProp() {
   };
 
   return (
-    <section id="about" className="py-32 px-8 md:px-20 bg-[var(--sc-canvas)] relative transition-colors duration-300">
+    <section id="about" className="py-28 md:py-32 px-6 md:px-20 bg-[var(--sc-canvas)] relative transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-20"
-        >
-          <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[var(--sc-ink-soft)] mb-6 font-bold">
-            <span className="w-12 h-[1px] bg-[var(--line)]" />
-            Core Competencies
-          </div>
-          <h2 className="text-5xl md:text-7xl font-black text-[var(--sc-ink)] tracking-tighter">
-            <DecryptedText text="THE VALUE PROP." speed={40} maxIterations={8} encryptedClassName="text-[var(--sc-ink-soft)]" />
-          </h2>
-        </motion.div>
+        <SectionHeading
+          eyebrow="Core Competencies"
+          title="THE VALUE PROP."
+          className="mb-16 md:mb-20"
+        />
 
         <motion.div
           variants={containerVariants}

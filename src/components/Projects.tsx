@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { navigateTo } from '../utils/navigation';
+import SectionHeading from './SectionHeading';
 
 interface Project {
   title: string;
@@ -150,33 +151,28 @@ function ProjectFolderCard({ project, index }: { project: Project; index: number
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-28 sm:py-32 px-6 md:px-20 relative bg-[var(--sc-canvas)] transition-colors duration-300">
+    <section id="projects" className="py-28 md:py-32 px-6 md:px-20 relative bg-[var(--sc-canvas)] transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[var(--sc-ink)] tracking-tight leading-[1.03]">
-              Featured
-              <br />
-              Projects
-            </h2>
-            <p className="mt-4 text-sm sm:text-[15px] text-[var(--sc-ink-soft)] max-w-md leading-relaxed font-normal">
-              Independent projects and engineering work. Open a folder to explore a project or case study.
-            </p>
-          </div>
-
-          {/* Top-right Action */}
-          <button
-            type="button"
-            onClick={() => navigateTo('projects')}
-            className="self-start md:self-center group inline-flex items-center gap-2 text-xs font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors cursor-pointer"
-          >
-            <span>More Projects</span>
-            <span className="w-6 h-6 rounded-md border border-[var(--line)] bg-[var(--sc-surface)] group-hover:border-[var(--sc-ink)]/40 group-hover:bg-[var(--surface-strong)] flex items-center justify-center transition-colors">
-              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--sc-ink)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-          </button>
-        </div>
+        <SectionHeading
+          eyebrow="Selected Work"
+          title="FEATURED PROJECTS."
+          description="Independent projects and engineering work. Open a folder to explore a project or case study."
+          descriptionClassName="mt-4 text-sm sm:text-[15px] text-[var(--sc-ink-soft)] max-w-md leading-relaxed font-normal"
+          className="mb-12"
+          rightSlot={
+            <button
+              type="button"
+              onClick={() => navigateTo('projects')}
+              className="group inline-flex items-center gap-2 text-xs font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors cursor-pointer"
+            >
+              <span>More Projects</span>
+              <span className="w-6 h-6 rounded-md border border-[var(--line)] bg-[var(--sc-surface)] group-hover:border-[var(--sc-ink)]/40 group-hover:bg-[var(--surface-strong)] flex items-center justify-center transition-colors">
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--sc-ink)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </button>
+          }
+        />
 
         {/* 4-Folder Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
