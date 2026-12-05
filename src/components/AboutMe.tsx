@@ -1,24 +1,13 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Mail } from 'lucide-react';
-import { navigateTo } from '../utils/navigation';
+import { ArrowUpRight } from 'lucide-react';
 import Lanyard from './reactbits/Lanyard';
-
-interface StoryChapter {
-  id: string;
-  badge: string;
-  title: string;
-  image: string;
-  imageAlt: string;
-  content: string[];
-}
+import StoryBook, { type StoryChapter } from './StoryBook';
 
 const STORY_CHAPTERS: StoryChapter[] = [
   {
     id: 'roots',
     badge: '01 / Origin',
     title: 'Tinkering & Competitive Roots',
-    image: '/doodle-roots.jpg',
-    imageAlt: 'Tinkering with chess and retro tactical PC games doodle',
     content: [
       'Growing up in Dehradun, my curiosity always leaned toward two things: understanding how systems work under the hood and figuring out how to outthink an opponent. Whether I was breaking down mechanics in tactical PC games or obsessing over strategy in competitive chess, I’ve always loved the intersection of quick execution and long-term planning.',
       'That mindset naturally pulled me toward technology—not just as a user, but as someone who wanted to build the board, set the rules, and see what happens when real people play.'
@@ -28,8 +17,6 @@ const STORY_CHAPTERS: StoryChapter[] = [
     id: 'craft',
     badge: '02 / Foundation',
     title: 'Learning the Craft',
-    image: '/doodle-craft.jpg',
-    imageAlt: 'Studying computer science and backend engineering doodle',
     content: [
       'My path into tech started with a Bachelor of Science, followed by a Master of Computer Applications (MCA) from Uttaranchal University. Early internships at places like RITES Ltd. got my hands dirty with backend systems, databases, and server-side architecture.',
       "I quickly realized that code wasn't just about making a compiler happy—it was the fastest way to turn a rough business idea into something tangible that real customers could click, test, and pay for."
@@ -39,8 +26,6 @@ const STORY_CHAPTERS: StoryChapter[] = [
     id: 'engineering',
     badge: '03 / Scale',
     title: 'Engineering at Scale',
-    image: '/doodle-engineering.jpg',
-    imageAlt: 'Engineering scalable enterprise systems and cloud architecture doodle',
     content: [
       'After graduating, I jumped into professional software engineering—first at smartData Enterprises in Dehradun, and later in Chandigarh as a Full-Stack Software Engineer at TestingXperts. Working across enterprise systems—modernizing remittance platforms, building internal browser tools, and architecting AI-driven reporting engines—gave me a grounded, end-to-end view of how reliable software gets shipped.',
       'I’ve spent plenty of time in the weeds with .NET, React, Angular, SQL, and AI workflows. Having that deep engineering foundation gives my clients a massive advantage: I know what’s actually feasible, how to avoid expensive technical debt, and how to take an idea from a napkin sketch to production without bloated timelines.'
@@ -50,8 +35,6 @@ const STORY_CHAPTERS: StoryChapter[] = [
     id: 'product',
     badge: '04 / Philosophy',
     title: 'A Product Manager Who Happens to Code',
-    image: '/doodle-product.jpg',
-    imageAlt: 'Product management whiteboard wireframes and lightbulb idea doodle',
     content: [
       'While engineering is my profession, Product Management is what I genuinely love. Building my own side projects taught me a hard lesson that pure coding never does: building the thing is the easy part; building the right thing is what makes money.',
       "Most developers will blindly build whatever spec sheet you hand them. I don't. In my off-hours, I work with founders and clients to pressure-test their ideas first—stripping away the fluff, identifying the core user problem, and shipping lean, high-impact web apps fast. When I'm not building for clients, I write about what I learn and post the odd video on YouTube."
@@ -61,8 +44,6 @@ const STORY_CHAPTERS: StoryChapter[] = [
     id: 'today',
     badge: '05 / Present',
     title: '…and that brings us to today!',
-    image: '/doodle-today.jpg',
-    imageAlt: 'Modern creator launching products and collaborating with founders doodle',
     content: [
       'These days, I bridge the gap between product strategy and full-stack execution. Whether you have a rough idea that needs an MVP, an existing product that feels clunky, or a business process crying out for a custom web app, I can help you scope it, design it, and build it.'
     ]
@@ -132,123 +113,32 @@ export default function AboutMe() {
         </motion.div>
       </section>
 
-      {/* The Long Version Storyboard Section */}
-      <section className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 md:px-16 pt-8 pb-36">
+      {/* The Long Version — Interactive Flip Book */}
+      <section className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 md:px-16 pt-8 pb-32">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-20 sm:mb-28 border-t border-[var(--line)] pt-16 sm:pt-20"
+          className="mb-14 sm:mb-16 border-t border-[var(--line)] pt-16 sm:pt-20 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
         >
-          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[var(--sc-ink-soft)] font-bold mb-4">
-            <span className="w-10 h-[1px] bg-[var(--line)]" />
-            The Long Version
+          <div>
+            <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[var(--sc-ink-soft)] font-bold mb-4">
+              <span className="w-10 h-[1px] bg-[var(--line)]" />
+              The Long Version
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-black text-[var(--sc-ink)] tracking-tight">
+              Turn the pages.
+            </h2>
           </div>
+
+          <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] max-w-xs sm:text-right font-light">
+            Click a page, swipe horizontally, or use the controls below to read chapter by chapter.
+          </p>
         </motion.div>
 
-        {/* Storyboard Chapters */}
-        <div className="space-y-24 sm:space-y-36 lg:space-y-44">
-          {STORY_CHAPTERS.map((chapter, index) => {
-            const isEven = index % 2 === 1;
-
-            return (
-              <motion.article
-                key={chapter.id}
-                initial={{ opacity: 0, y: 36 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-20 items-center"
-              >
-                {/* Text Column */}
-                <div className={`space-y-5 ${isEven ? 'md:order-2' : 'md:order-1'}`}>
-                  <div className="inline-flex items-center gap-2 text-[10px] uppercase font-mono tracking-widest text-[var(--sc-ink-soft)] font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-[var(--sc-ink)]" />
-                    {chapter.badge}
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[var(--sc-ink)] tracking-tight leading-[1.15]">
-                    {chapter.title}
-                  </h3>
-
-                  <div className="space-y-4 text-base sm:text-lg text-[var(--sc-ink-soft)] font-light leading-relaxed">
-                    {chapter.content.map((p, pIdx) => (
-                      <p key={pIdx}>{p}</p>
-                    ))}
-
-                    {/* Special links & CTA for Chapter 5 */}
-                    {chapter.id === 'today' && (
-                      <>
-                        <p className="pt-2">
-                          You can check out some of my{' '}
-                          <button
-                            onClick={() => navigateTo('projects')}
-                            className="text-[var(--sc-ink)] font-normal underline underline-offset-4 decoration-[var(--line)] hover:decoration-[var(--sc-ink)] transition-all cursor-pointer"
-                          >
-                            past work here
-                          </button>
-                          , read my thoughts on building products, or connect with me on{' '}
-                          <a
-                            href="https://linkedin.com/in/rawat-priyanshu"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 text-[var(--sc-ink)] font-normal underline underline-offset-4 decoration-[var(--line)] hover:decoration-[var(--sc-ink)] transition-all"
-                          >
-                            <span>LinkedIn</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                          . Have an idea you want to bring to life?{' '}
-                          <a
-                            href="mailto:priyanshurawat.business@gmail.com"
-                            className="text-[var(--sc-ink)] font-medium underline underline-offset-4 decoration-[var(--line)] hover:decoration-[var(--sc-ink)] transition-all"
-                          >
-                            Let&apos;s talk and get it built
-                          </a>
-                          .
-                        </p>
-
-                        <div className="pt-4 flex flex-wrap items-center gap-3">
-                          <a
-                            href="mailto:priyanshurawat.business@gmail.com"
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--sc-accent)] hover:opacity-90 text-[var(--sc-accent-ink)] text-xs sm:text-sm font-semibold transition-all shadow-[0_4px_14px_rgba(var(--sc-ink-rgb),0.12)] hover:-translate-y-0.5 cursor-pointer"
-                          >
-                            <Mail className="w-4 h-4" />
-                            <span>Let&apos;s Talk &amp; Build</span>
-                          </a>
-
-                          <button
-                            onClick={() => navigateTo('projects')}
-                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--line)] hover:border-[var(--sc-ink)] bg-[var(--sc-surface)] hover:bg-[var(--surface-strong)] text-[var(--sc-ink)] text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer"
-                          >
-                            <span>Explore Projects</span>
-                            <ArrowUpRight className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* Doodle Column */}
-                <div className={`${isEven ? 'md:order-1' : 'md:order-2'}`}>
-                  <div className="relative group mx-auto max-w-[480px]">
-                    {/* Doodle Card Container */}
-                    <div className="relative rounded-3xl overflow-hidden bg-[var(--sc-surface)] border border-[var(--line)] shadow-[0_8px_30px_rgba(var(--sc-ink-rgb),0.04)] p-4 sm:p-6 transition-all duration-500 group-hover:border-[var(--sc-ink)]/30 group-hover:shadow-[0_16px_40px_rgba(var(--sc-ink-rgb),0.08)]">
-                      <img
-                        src={chapter.image}
-                        alt={chapter.imageAlt}
-                        loading="lazy"
-                        className="w-full aspect-square object-contain rounded-2xl transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
+        <StoryBook chapters={STORY_CHAPTERS} />
       </section>
     </div>
   );
