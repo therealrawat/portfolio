@@ -39,8 +39,30 @@ export default function Navigation() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getCurrentRoute);
+  const [isBrandHovered, setIsBrandHovered] = useState(false);
+  const [isPeriodicRawat, setIsPeriodicRawat] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const logo = theme === 'dark' ? logoDark : logoLight;
+  const showRawat = isBrandHovered || isPeriodicRawat;
+  const brandWord = showRawat ? 'Rawat' : 'Priyanshu';
+
+  // Periodically animate navbar brand from "Priyanshu." to "Rawat." while browsing
+  useEffect(() => {
+    let revertTimer: number | null = null;
+    const cycleTimer = window.setInterval(() => {
+      if (document.hidden) return;
+      setIsPeriodicRawat(true);
+      if (revertTimer !== null) window.clearTimeout(revertTimer);
+      revertTimer = window.setTimeout(() => {
+        setIsPeriodicRawat(false);
+      }, 5000);
+    }, 15000);
+
+    return () => {
+      window.clearInterval(cycleTimer);
+      if (revertTimer !== null) window.clearTimeout(revertTimer);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -158,6 +180,8 @@ export default function Navigation() {
             {/* Brand Logo */}
             <button
               onClick={handleLogoClick}
+              onMouseEnter={() => setIsBrandHovered(true)}
+              onMouseLeave={() => setIsBrandHovered(false)}
               onMouseUp={(e) => e.currentTarget.blur()}
               className="flex items-center gap-2 group shrink-0 cursor-pointer focus:outline-none rounded-lg"
               aria-label="Home"
@@ -170,8 +194,20 @@ export default function Navigation() {
                 />
                 <span className="absolute -inset-1 rounded-full bg-white/10 dark:bg-[#141414]/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <span className="text-sm sm:text-base font-black tracking-tight text-[#f8f7f4] dark:text-[#141414] leading-none whitespace-nowrap">
-                Priyanshu<span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
+              <span className="relative inline-flex items-center overflow-hidden h-[1.2em] min-w-[76px] sm:min-w-[86px] text-sm sm:text-base font-black tracking-tight text-[#f8f7f4] dark:text-[#141414] leading-none whitespace-nowrap">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={brandWord}
+                    initial={{ y: showRawat ? '100%' : '-100%', opacity: 0, filter: 'blur(3px)' }}
+                    animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+                    exit={{ y: showRawat ? '-100%' : '100%', opacity: 0, filter: 'blur(3px)' }}
+                    transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-flex items-center"
+                  >
+                    {brandWord}
+                    <span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
+                  </motion.span>
+                </AnimatePresence>
               </span>
             </button>
 
