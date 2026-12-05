@@ -1,41 +1,41 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=JetBrains+Mono:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
 
 @theme {
-  --color-accent: #ffffff;
-  --color-primary: #ffffff;
-  --color-secondary: #070709;
-  --color-muted: #94a3b8;
+  --color-accent: #141414;
+  --color-primary: #141414;
+  --color-secondary: #f7f4f0;
+  --color-muted: #5b5a57;
+  --font-sans: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
+  --font-mono: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
 }
 
 @layer base {
   :root {
-    --bg-main: #070709;
-    --text-main: #ffffff;
-    --text-muted: #94a3b8;
-    --accent: #ffffff;
+    color-scheme: light;
+    --sc-canvas: #f7f4f0;
+    --sc-surface: #eeede9;
+    --sc-ink: #141414;
+    --sc-ink-soft: #5b5a57;
+    --sc-accent: #141414;
+    --sc-accent-ink: #f8f7f4;
+    --sc-font-display: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
+    --sc-font-text: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
+    --sc-font-mono: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
+    --line: #deddd8;
+    --surface-strong: #e3e2dd;
+    --accent-wash: #e4e3de;
+    --background: var(--sc-canvas);
+    --foreground: var(--sc-ink);
   }
 
   body {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--sc-font-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: var(--bg-main);
-    color: var(--text-main);
+    background-color: var(--sc-canvas);
+    color: var(--sc-ink);
     overflow-x: hidden;
-  }
-
-  /* Ambient Glow with Subtle Clean White Undertone */
-  body::after {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.005) 40%, transparent 70%);
   }
 
   a,
@@ -47,13 +47,11 @@
     cursor: pointer;
   }
 
-  /* Selection: Clean White Tint */
   ::selection {
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
+    background: rgba(20, 20, 20, 0.14);
+    color: #141414;
   }
 
-  /* Smooth Scroll */
   html {
     scroll-behavior: smooth;
   }
@@ -103,4 +101,3 @@
 .pause-marquee:hover {
   animation-play-state: paused;
 }
-

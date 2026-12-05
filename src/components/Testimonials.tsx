@@ -38,28 +38,28 @@ const realTestimonials: Testimonial[] = [
 function TestimonialCard({ item }: { item: Testimonial }) {
   return (
     <SpotlightCard
-      spotlightColor="rgba(255, 255, 255, 0.12)"
+      spotlightColor="rgba(20, 20, 20, 0.05)"
       spotlightSize={280}
       className="p-6 md:p-7 flex flex-col justify-between group cursor-default transition-all duration-300"
     >
       {/* Quote Body */}
-      <p className="text-sm md:text-[15px] font-normal text-neutral-300 leading-relaxed mb-6 group-hover:text-white transition-colors">
+      <p className="text-sm md:text-[15px] font-normal text-[#5b5a57] leading-relaxed mb-6 group-hover:text-[#141414] transition-colors">
         &ldquo;{item.quote}&rdquo;
       </p>
 
       {/* Author Row */}
       <div className="flex items-center gap-3.5 pt-1">
         {/* Avatar Monogram */}
-        <div className="w-10 h-10 rounded-full bg-white/[0.05] border border-white/20 flex items-center justify-center font-mono font-bold text-xs text-white shrink-0">
+        <div className="w-10 h-10 rounded-full bg-[#f7f4f0] border border-[#deddd8] flex items-center justify-center font-mono font-bold text-xs text-[#141414] shrink-0">
           {item.initials}
         </div>
 
         {/* Name & Title */}
         <div className="flex flex-col min-w-0">
-          <span className="text-sm font-bold text-white tracking-tight truncate group-hover:text-white transition-colors">
+          <span className="text-sm font-bold text-[#141414] tracking-tight truncate transition-colors">
             {item.name}
           </span>
-          <span className="text-xs text-neutral-400 truncate">
+          <span className="text-xs text-[#5b5a57] truncate">
             {item.title}
           </span>
         </div>
@@ -80,33 +80,15 @@ export default function Testimonials() {
   const col2Items = [...col2, ...col2];
 
   return (
-    <section id="testimonials" className="py-32 px-6 md:px-16 bg-[#070709] relative overflow-hidden">
+    <section id="testimonials" className="py-32 px-6 md:px-16 bg-[#f7f4f0] relative overflow-hidden">
       <div className="max-w-6xl mx-auto relative z-10">
-        {/* Section Header (Previous Version) */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <div className="flex items-center justify-center gap-3 text-[10px] uppercase tracking-[0.4em] text-neutral-400 mb-4 font-bold">
-            <span className="w-12 h-[1px] bg-neutral-800" />
-            Social Proof
-            <span className="w-12 h-[1px] bg-neutral-800" />
-          </div>
-          <h2 className="text-5xl md:text-7xl font-black text-white tracking-tighter">
-            <DecryptedText text="TESTIMONIALS." speed={40} maxIterations={8} encryptedClassName="text-white/60" />
-          </h2>
-        </motion.div> */}
-
         {/* 2-Column Marquee Stage (Column 1 flows Up, Column 2 flows Down) */}
         <div className="relative h-[580px] md:h-[620px] overflow-hidden">
           {/* Top Fade Gradient Mask */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-36 bg-gradient-to-b from-[#070709] via-[#070709]/85 to-transparent z-20" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-36 bg-gradient-to-b from-[#f7f4f0] via-[#f7f4f0]/85 to-transparent z-20" />
 
           {/* Bottom Fade Gradient Mask */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-36 bg-gradient-to-t from-[#070709] via-[#070709]/85 to-transparent z-20" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-36 bg-gradient-to-t from-[#f7f4f0] via-[#f7f4f0]/85 to-transparent z-20" />
 
           {/* Columns Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 h-full max-w-5xl mx-auto">

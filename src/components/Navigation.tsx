@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Loader2, ArrowUpRight, Menu, X } from 'lucide-react';
-import logo from '../assets/pr-light.svg';
+import logo from '../assets/pr-dark.svg';
 import { navigateTo, getCurrentRoute, type PageRoute } from '../utils/navigation';
 
 const LinkedinFilledIcon = ({ className = 'w-3.5 h-3.5' }: { className?: string }) => (
@@ -120,7 +120,7 @@ export default function Navigation() {
     <>
       {/* Scroll Progress Bar at very top */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-violet-600 via-violet-400 to-white origin-left z-[70] shadow-[0_0_12px_rgba(139,92,246,0.8)] pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[#141414] origin-left z-[70] pointer-events-none"
         style={{ scaleX: scrollProgress / 100 }}
       />
 
@@ -137,7 +137,7 @@ export default function Navigation() {
             damping: 28,
           }}
           className={`pointer-events-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled || currentRoute === 'about'
-              ? 'w-full max-w-4xl py-2 px-3 sm:px-4 bg-[#0c0c11]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-black/80'
+              ? 'w-full max-w-4xl py-2 px-3 sm:px-4 bg-[#eeede9]/90 backdrop-blur-xl border border-[#deddd8] rounded-2xl shadow-[0_12px_32px_rgba(20,20,20,0.08)]'
               : 'w-full max-w-7xl py-5 px-6 md:px-12 bg-transparent border border-transparent'
             }`}
         >
@@ -155,15 +155,15 @@ export default function Navigation() {
                   alt="Priyanshu Rawat Logo"
                   className="h-4 sm:h-[1.15rem] w-auto opacity-95 transition-transform duration-300 group-hover:scale-110"
                 />
-                <span className="absolute -inset-1 rounded-full bg-violet-500/20 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
+                <span className="absolute -inset-1 rounded-full bg-[#141414]/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <span className="text-sm sm:text-base font-black tracking-tight text-white leading-none whitespace-nowrap">
-                Priyanshu<span className="text-violet-400">.</span>
+              <span className="text-sm sm:text-base font-black tracking-tight text-[#141414] leading-none whitespace-nowrap">
+                Priyanshu<span className="text-[#5b5a57]">.</span>
               </span>
             </button>
 
             {/* Subtle Divider Slash */}
-            <span className="text-neutral-700 text-sm font-light select-none hidden sm:inline">/</span>
+            <span className="text-[#deddd8] text-sm font-light select-none hidden sm:inline">/</span>
 
             {/* Desktop Navigation Links */}
             <nav className="hidden md:flex items-center gap-1 sm:gap-1.5" aria-label="Main Navigation">
@@ -176,8 +176,8 @@ export default function Navigation() {
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
                     className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer ${isActive
-                        ? 'bg-violet-500/20 text-violet-200 border border-violet-500/40 shadow-[0_0_12px_rgba(139,92,246,0.3)]'
-                        : 'text-neutral-300 hover:text-white hover:bg-white/[0.04]'
+                        ? 'bg-[#141414] text-[#f8f7f4] border border-[#141414]'
+                        : 'text-[#5b5a57] hover:text-[#141414] hover:bg-[#e3e2dd]/70'
                       }`}
                   >
                     {item.label}
@@ -195,22 +195,22 @@ export default function Navigation() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.08] text-xs font-medium text-neutral-200 hover:text-white transition-all shadow-sm shrink-0"
+              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-[#deddd8] bg-[#eeede9] hover:border-[#141414]/40 hover:bg-[#e3e2dd] text-xs font-medium text-[#141414] transition-all shadow-sm shrink-0"
             >
-              <LinkedinFilledIcon className="w-3.5 h-3.5 text-neutral-300" />
+              <LinkedinFilledIcon className="w-3.5 h-3.5 text-[#5b5a57]" />
               <span>LinkedIn</span>
             </a>
 
-            {/* Electric Violet CTA (ReactBits style) */}
+            {/* Primary Monochrome CTA */}
             <button
               onClick={handleDownload}
               disabled={downloadState === 'loading'}
-              className="inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl text-xs font-medium text-white bg-violet-600 hover:bg-violet-500 shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl text-xs font-semibold text-[#f8f7f4] bg-[#141414] hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(20,20,20,0.14)] transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
             >
               {downloadState === 'loading' ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : downloadState === 'completed' ? (
-                <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#f8f7f4]" />
               ) : (
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               )}
@@ -220,7 +220,7 @@ export default function Navigation() {
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden w-8 h-8 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-neutral-300 hover:text-white"
+              className="md:hidden w-8 h-8 rounded-xl border border-[#deddd8] bg-[#eeede9] flex items-center justify-center text-[#5b5a57] hover:text-[#141414]"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -236,7 +236,7 @@ export default function Navigation() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-auto w-[94%] max-w-sm mt-2 p-3 bg-[#0c0c11]/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl shadow-black flex flex-col gap-1 md:hidden"
+              className="pointer-events-auto w-[94%] max-w-sm mt-2 p-3 bg-[#f7f4f0]/95 backdrop-blur-2xl border border-[#deddd8] rounded-2xl shadow-[0_16px_40px_rgba(20,20,20,0.12)] flex flex-col gap-1 md:hidden"
             >
               {navItems.map((item) => {
                 const isActive =
@@ -247,8 +247,8 @@ export default function Navigation() {
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
                     className={`flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isActive
-                        ? 'bg-violet-500/20 text-violet-200 border border-violet-500/30'
-                        : 'text-neutral-300 hover:text-white hover:bg-violet-500/10'
+                        ? 'bg-[#141414] text-[#f8f7f4] border border-[#141414]'
+                        : 'text-[#5b5a57] hover:text-[#141414] hover:bg-[#e3e2dd]'
                       }`}
                   >
                     {item.label}
@@ -256,12 +256,12 @@ export default function Navigation() {
                 );
               })}
 
-              <div className="pt-2 mt-1 border-t border-white/[0.08] flex items-center px-2">
+              <div className="pt-2 mt-1 border-t border-[#deddd8] flex items-center px-2">
                 <a
                   href="https://linkedin.com/in/rawat-priyanshu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white py-1"
+                  className="flex items-center gap-1.5 text-xs text-[#5b5a57] hover:text-[#141414] py-1"
                 >
                   <LinkedinFilledIcon className="w-3.5 h-3.5" />
                   <span>LinkedIn Profile</span>

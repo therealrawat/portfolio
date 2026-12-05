@@ -55,16 +55,16 @@ export default function LogoLoop({
               onClick={() => onItemClick?.(item)}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border text-xs font-mono transition-all duration-300 select-none whitespace-nowrap cursor-pointer ${
                 isActive
-                  ? 'border-white bg-white/20 text-white shadow-[0_0_15px_rgba(255,255,255,0.3)]'
+                  ? 'border-[#141414] bg-[#141414] text-[#f8f7f4]'
                   : item.highlight
-                  ? 'border-white/40 bg-white/10 text-neutral-200 hover:border-white hover:text-white'
-                  : 'border-white/10 bg-[#0c0c14]/80 text-neutral-300 hover:border-white/40 hover:bg-white/[0.06] hover:text-white'
+                  ? 'border-[#141414]/35 bg-[#e3e2dd] text-[#141414] hover:border-[#141414]'
+                  : 'border-[#deddd8] bg-[#eeede9] text-[#5b5a57] hover:border-[#141414]/40 hover:bg-[#e3e2dd] hover:text-[#141414]'
               }`}
             >
-              {item.icon && <span className="text-white shrink-0">{item.icon}</span>}
+              {item.icon && <span className="shrink-0">{item.icon}</span>}
               <span className="font-semibold">{item.name}</span>
               {item.category && (
-                <span className="text-[10px] text-neutral-400 font-normal">
+                <span className={`text-[10px] font-normal ${isActive ? 'text-[#f8f7f4]/75' : 'text-[#5b5a57]'}`}>
                   • {item.category}
                 </span>
               )}

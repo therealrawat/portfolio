@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, RotateCcw, Copy, Check, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_CONTEXT, getContextForSection, type SectionContext } from '../data/bio';
 import StickerPeel from './reactbits/StickerPeel';
-import logo from '../assets/pr-light.svg';
+import logo from '../assets/pr-dark.svg';
 
 /* ─── AI Assistant Tooltip Component ───────────────────────────────────── */
 
@@ -15,11 +15,11 @@ function AssistantTooltip({ show }: { show: boolean }) {
           initial={{ opacity: 0, scale: 0.85, x: 10 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           exit={{ opacity: 0, scale: 0.85, x: 10 }}
-          className="fixed bottom-12 right-28 z-50 px-3.5 py-1.5 bg-[#09090f]/95 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono tracking-wider shadow-[0_4px_20px_rgba(255,255,255,0.15)] rounded-full pointer-events-none flex items-center gap-2"
+          className="fixed bottom-12 right-28 z-50 px-3.5 py-1.5 bg-[#141414] border border-[#141414] text-[#f8f7f4] text-[11px] font-mono tracking-wider shadow-[0_8px_24px_rgba(20,20,20,0.16)] rounded-full pointer-events-none flex items-center gap-2"
         >
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f8f7f4] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#f8f7f4]"></span>
           </span>
           <span>Ask me anything</span>
         </motion.div>
@@ -43,12 +43,12 @@ function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="p-1 text-neutral-500 hover:text-neutral-200 transition-colors rounded hover:bg-white/10"
+      className="p-1 text-[#5b5a57] hover:text-[#141414] transition-colors rounded hover:bg-[#e3e2dd]"
       title={copied ? "Copied!" : "Copy message"}
       aria-label="Copy response"
     >
       {copied ? (
-        <Check className="w-3 h-3 text-emerald-400" />
+        <Check className="w-3 h-3 text-[#141414]" />
       ) : (
         <Copy className="w-3 h-3" />
       )}
@@ -71,7 +71,7 @@ function FormattedMessage({ content, isUser }: { content: string; isUser: boolea
         if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
           const text = part.slice(2, -2);
           return (
-            <strong key={i} className={isUser ? "font-bold text-white" : "font-bold text-white"}>
+            <strong key={i} className={isUser ? "font-bold text-[#f8f7f4]" : "font-bold text-[#141414]"}>
               {text}
             </strong>
           );
@@ -84,8 +84,8 @@ function FormattedMessage({ content, isUser }: { content: string; isUser: boolea
             <code
               key={i}
               className={isUser
-                ? "font-mono text-xs px-1.5 py-0.5 rounded bg-black/20 text-white font-medium"
-                : "font-mono text-[11px] px-1.5 py-0.5 rounded bg-white/10 text-white font-medium"
+                ? "font-mono text-xs px-1.5 py-0.5 rounded bg-white/15 text-[#f8f7f4] font-medium"
+                : "font-mono text-[11px] px-1.5 py-0.5 rounded bg-[#e3e2dd] text-[#141414] font-medium"
               }
             >
               {code}
@@ -104,8 +104,8 @@ function FormattedMessage({ content, isUser }: { content: string; isUser: boolea
               target="_blank"
               rel="noopener noreferrer"
               className={isUser
-                ? "underline font-bold text-white hover:text-neutral-200 transition-colors"
-                : "text-white/90 hover:text-white underline font-semibold transition-colors"
+                ? "underline font-bold text-[#f8f7f4] hover:opacity-80 transition-opacity"
+                : "text-[#141414] hover:text-[#5b5a57] underline font-semibold transition-colors"
               }
             >
               {label}
@@ -129,8 +129,8 @@ function FormattedMessage({ content, isUser }: { content: string; isUser: boolea
                 target="_blank"
                 rel="noopener noreferrer"
                 className={isUser
-                  ? "underline font-bold text-white hover:text-neutral-200 transition-colors"
-                  : "text-white/90 hover:text-white underline font-semibold transition-colors"
+                  ? "underline font-bold text-[#f8f7f4] hover:opacity-80 transition-opacity"
+                  : "text-[#141414] hover:text-[#5b5a57] underline font-semibold transition-colors"
                 }
               >
                 {url}
@@ -154,8 +154,8 @@ function FormattedMessage({ content, isUser }: { content: string; isUser: boolea
               <a
                 href={`mailto:${email}`}
                 className={isUser
-                  ? "underline font-bold text-white hover:text-neutral-200 transition-colors"
-                  : "text-white/90 hover:text-white underline font-semibold transition-colors"
+                  ? "underline font-bold text-[#f8f7f4] hover:opacity-80 transition-opacity"
+                  : "text-[#141414] hover:text-[#5b5a57] underline font-semibold transition-colors"
                 }
               >
                 {email}
@@ -380,7 +380,7 @@ Your Role & Contact Policy:
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.92 }}
           onClick={() => setIsOpen(false)}
-          className="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full bg-white hover:bg-neutral-200 text-black flex items-center justify-center shadow-[0_0_28px_rgba(255,255,255,0.4)] border border-white/20 transition-all cursor-pointer"
+          className="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full bg-[#141414] hover:bg-[#141414]/90 text-[#f8f7f4] flex items-center justify-center shadow-[0_12px_30px_rgba(20,20,20,0.22)] border border-[#141414] transition-all cursor-pointer"
           aria-label="Close AI Assistant"
         >
           <X className="w-6 h-6" />
@@ -390,11 +390,11 @@ Your Role & Contact Policy:
           <StickerPeel
             imageSrc={logo}
             width={72}
-            finish="holo"
+            finish="gloss"
             peelBackHoverPct={32}
             peelBackActivePct={48}
             curlRadius={14}
-            backColor="#FFFFFF"
+            backColor="#eeede9"
             lightingIntensity={0.65}
             shadowIntensity={0.6}
             followPointer={true}
@@ -413,33 +413,28 @@ Your Role & Contact Policy:
             exit={{ opacity: 0, y: 35, scale: 0.96 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="fixed bottom-24 right-4 sm:right-8 z-50 w-[calc(100vw-2rem)] sm:w-[420px] h-[610px] max-h-[82vh] bg-[#08080d]/95 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_35px_rgba(255,255,255,0.15)] flex flex-col overflow-hidden rounded-2xl"
+            className="fixed bottom-24 right-4 sm:right-8 z-50 w-[calc(100vw-2rem)] sm:w-[420px] h-[610px] max-h-[82vh] bg-[#f7f4f0]/95 backdrop-blur-2xl border border-[#deddd8] shadow-[0_25px_60px_-15px_rgba(20,20,20,0.2)] flex flex-col overflow-hidden rounded-2xl"
           >
-            {/* Top ambient lighting & edge glow */}
-            <div className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 bg-white/[0.04] rounded-full blur-[70px]" />
-            <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 bg-white/[0.02] rounded-full blur-[60px]" />
-            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-
             {/* Header */}
-            <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between relative z-10 bg-[#08080d]/70 backdrop-blur-md">
+            <div className="p-4 sm:p-5 border-b border-[#deddd8] flex items-center justify-between relative z-10 bg-[#eeede9]/90 backdrop-blur-md">
               <div className="flex items-center gap-3">
-                <div className="relative w-9 h-9 border border-white/20 bg-white/[0.05] rounded-xl flex items-center justify-center shrink-0 p-2">
+                <div className="relative w-9 h-9 border border-[#deddd8] bg-[#f7f4f0] rounded-xl flex items-center justify-center shrink-0 p-2">
                   <img
                     src={logo}
                     alt="Priyanshu Rawat"
-                    className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
+                    className="w-full h-full object-contain"
                   />
                   <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 border border-[#08080d]"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#141414] opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#141414] border border-[#f7f4f0]"></span>
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-xs font-black text-white uppercase tracking-wider">
+                  <h3 className="text-xs font-black text-[#141414] uppercase tracking-wider">
                     Priyanshu Intelligence
                   </h3>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="inline-flex items-center text-[9px] font-mono font-semibold text-neutral-200 bg-white/[0.05] border border-white/20 px-1.5 py-0.5 rounded uppercase tracking-wider">
+                    <span className="inline-flex items-center text-[9px] font-mono font-semibold text-[#141414] bg-[#f7f4f0] border border-[#deddd8] px-1.5 py-0.5 rounded uppercase tracking-wider">
                       Live • {currentSection}
                     </span>
                   </div>
@@ -450,7 +445,7 @@ Your Role & Contact Policy:
                 <button
                   type="button"
                   onClick={handleResetChat}
-                  className="p-2 text-neutral-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-colors rounded-lg cursor-pointer"
+                  className="p-2 text-[#5b5a57] hover:text-[#141414] bg-[#f7f4f0] hover:bg-[#e3e2dd] border border-[#deddd8] transition-colors rounded-lg cursor-pointer"
                   title="Reset conversation"
                   aria-label="Reset conversation"
                 >
@@ -459,7 +454,7 @@ Your Role & Contact Policy:
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="p-2 text-neutral-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-colors rounded-lg cursor-pointer"
+                  className="p-2 text-[#5b5a57] hover:text-[#141414] bg-[#f7f4f0] hover:bg-[#e3e2dd] border border-[#deddd8] transition-colors rounded-lg cursor-pointer"
                   aria-label="Close AI Assistant"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -481,13 +476,13 @@ Your Role & Contact Policy:
                   >
                     <div
                       className={`max-w-[88%] text-[13px] leading-relaxed break-words rounded-2xl relative group ${isUser
-                          ? 'bg-white text-black font-semibold px-4 py-2.5 rounded-tr-xs shadow-[0_4px_16px_rgba(255,255,255,0.2)]'
-                          : 'bg-white/[0.04] text-neutral-200 border border-white/[0.08] backdrop-blur-md px-4 py-3 rounded-tl-xs shadow-sm'
+                          ? 'bg-[#141414] text-[#f8f7f4] font-semibold px-4 py-2.5 rounded-tr-xs shadow-[0_4px_16px_rgba(20,20,20,0.12)]'
+                          : 'bg-[#eeede9] text-[#141414] border border-[#deddd8] px-4 py-3 rounded-tl-xs shadow-sm'
                         }`}
                     >
                       {!isUser && (
-                        <div className="flex items-center justify-between gap-2 mb-1.5 pb-1 border-b border-white/[0.06] text-[10px] font-mono text-white/80 font-medium">
-                          <span className="flex items-center gap-1.5 uppercase tracking-wider text-white">
+                        <div className="flex items-center justify-between gap-2 mb-1.5 pb-1 border-b border-[#deddd8] text-[10px] font-mono text-[#5b5a57] font-medium">
+                          <span className="flex items-center gap-1.5 uppercase tracking-wider text-[#141414]">
                             <img src={logo} alt="Priyanshu Rawat" className="w-3.5 h-3.5 object-contain opacity-90" />
                             Priyanshu AI
                           </span>
@@ -510,7 +505,7 @@ Your Role & Contact Policy:
                   transition={{ delay: 0.15 }}
                   className="pt-2"
                 >
-                  <p className="text-[10px] uppercase font-mono tracking-widest text-neutral-400 mb-2.5 px-0.5">
+                  <p className="text-[10px] uppercase font-mono tracking-widest text-[#5b5a57] mb-2.5 px-0.5">
                     Suggested Questions
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -519,12 +514,12 @@ Your Role & Contact Policy:
                         key={qp.label}
                         type="button"
                         onClick={() => sendMessage(qp.prompt)}
-                        className="text-left p-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:border-white/40 hover:bg-white/[0.08] transition-all group flex items-center justify-between cursor-pointer"
+                        className="text-left p-2.5 rounded-xl border border-[#deddd8] bg-[#eeede9] hover:border-[#141414]/40 hover:bg-[#e3e2dd] transition-all group flex items-center justify-between cursor-pointer"
                       >
-                        <span className="text-xs text-neutral-300 group-hover:text-white font-medium pr-1">
+                        <span className="text-xs text-[#141414] font-medium pr-1">
                           {qp.label}
                         </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#5b5a57] group-hover:text-[#141414] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -538,13 +533,13 @@ Your Role & Contact Policy:
                   animate={{ opacity: 1, y: 0 }}
                   className="flex justify-start"
                 >
-                  <div className="bg-white/[0.04] border border-white/[0.08] backdrop-blur-md px-4 py-3 rounded-2xl rounded-tl-xs flex items-center gap-2.5">
+                  <div className="bg-[#eeede9] border border-[#deddd8] px-4 py-3 rounded-2xl rounded-tl-xs flex items-center gap-2.5">
                     <div className="flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-bounce [animation-delay:-0.3s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-bounce [animation-delay:-0.15s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-bounce" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#141414] animate-bounce [animation-delay:-0.3s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#141414] animate-bounce [animation-delay:-0.15s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#141414] animate-bounce" />
                     </div>
-                    <span className="text-[11px] font-mono text-neutral-400">Synthesizing...</span>
+                    <span className="text-[11px] font-mono text-[#5b5a57]">Synthesizing...</span>
                   </div>
                 </motion.div>
               )}
@@ -552,31 +547,31 @@ Your Role & Contact Policy:
             </div>
 
             {/* Input Footer */}
-            <div className="p-3.5 sm:p-4 border-t border-white/[0.08] bg-[#08080d]/90 backdrop-blur-md relative z-10">
-              <div className="flex items-center gap-2 bg-white/[0.03] border border-white/10 rounded-xl px-3 py-1.5 focus-within:border-white/50 focus-within:ring-1 focus-within:ring-white/20 focus-within:bg-white/[0.05] transition-all">
+            <div className="p-3.5 sm:p-4 border-t border-[#deddd8] bg-[#eeede9]/90 backdrop-blur-md relative z-10">
+              <div className="flex items-center gap-2 bg-[#f7f4f0] border border-[#deddd8] rounded-xl px-3 py-1.5 focus-within:border-[#141414] focus-within:ring-1 focus-within:ring-[#141414]/15 transition-all">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder="Ask about projects, stack, hiring..."
-                  className="flex-1 bg-transparent text-xs sm:text-[13px] text-white placeholder-neutral-500 focus:outline-none py-1.5 font-light"
+                  className="flex-1 bg-transparent text-xs sm:text-[13px] text-[#141414] placeholder-[#5b5a57] focus:outline-none py-1.5 font-light"
                   disabled={isLoading}
                 />
                 <button
                   type="button"
                   onClick={() => sendMessage()}
                   disabled={!input.trim() || isLoading}
-                  className="w-8 h-8 rounded-lg bg-white hover:bg-neutral-200 disabled:opacity-20 disabled:hover:bg-white text-black flex items-center justify-center transition-all shadow-[0_0_12px_rgba(255,255,255,0.25)] shrink-0 cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-[#141414] hover:bg-[#141414]/90 disabled:opacity-20 disabled:hover:bg-[#141414] text-[#f8f7f4] flex items-center justify-center transition-all shrink-0 cursor-pointer"
                   aria-label="Send message"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="flex items-center justify-between mt-2 px-1 text-[9px] font-mono text-neutral-500">
+              <div className="flex items-center justify-between mt-2 px-1 text-[9px] font-mono text-[#5b5a57]">
                 <span className="flex items-center gap-1">
-                  <span className="w-1 h-1 rounded-full bg-white/60" />
+                  <span className="w-1 h-1 rounded-full bg-[#141414]/60" />
                   Portfolio Intelligence
                 </span>
                 <span>Enter ↵</span>

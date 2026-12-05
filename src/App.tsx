@@ -48,16 +48,8 @@ export default function App() {
     };
   }, []);
 
-  const isAbout = currentRoute === 'about';
-
   return (
-    <div
-      className={`min-h-screen relative transition-colors duration-500 ${
-        isAbout
-          ? 'bg-[#f5f5f7] selection:bg-black/15 selection:text-black text-black'
-          : 'bg-[#070709] selection:bg-white/20 selection:text-white text-white'
-      }`}
-    >
+    <div className="min-h-screen relative transition-colors duration-500 bg-[#f7f4f0] selection:bg-[#141414]/15 selection:text-[#141414] text-[#141414]">
       {/* Preloader */}
       {loading && <Preloader />}
 
@@ -67,7 +59,7 @@ export default function App() {
         {currentRoute === 'about' ? (
           <Suspense fallback={null}>
             <AboutMe />
-            <Footer theme="light" />
+            <Footer />
           </Suspense>
         ) : currentRoute === 'projects' ? (
           <Suspense fallback={null}>
@@ -101,7 +93,7 @@ export default function App() {
         <Suspense
           fallback={
             <div
-              className="fixed bottom-8 right-8 z-50 w-16 h-16 rounded-full bg-white/5 border border-white/10 pointer-events-none motion-safe:animate-pulse"
+              className="fixed bottom-8 right-8 z-50 w-16 h-16 rounded-full bg-[#eeede9] border border-[#deddd8] pointer-events-none motion-safe:animate-pulse"
               aria-hidden
             />
           }

@@ -71,18 +71,15 @@ const STORY_CHAPTERS: StoryChapter[] = [
 
 export default function AboutMe() {
   return (
-    <div className="min-h-screen bg-[#f5f5f7] text-black relative selection:bg-black/15 selection:text-black">
-      {/* Ambient Gradient Glows (Soft studio vignette) */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-black/[0.02] blur-[160px] rounded-full z-0" />
-      <div className="pointer-events-none absolute bottom-20 right-10 w-[600px] h-[600px] bg-neutral-900/[0.015] blur-[180px] rounded-full z-0" />
-
+    <div className="min-h-screen bg-[#f7f4f0] text-[#141414] relative selection:bg-[#141414]/15 selection:text-[#141414]">
       {/* Full-screen 3D Lanyard Hero hanging directly from the very top of the screen */}
       <div className="w-full h-screen relative z-10">
         <Lanyard
           frontImage="/card-front.jpeg"
           backImage="/card-back.png"
           strapImage="/strap.png"
-          cardColor="#ffffff"
+          cardColor="#f8f7f4"
+          strapColor="#141414"
           finish="matte"
           metal="silver"
           orientation="portrait"
@@ -105,18 +102,18 @@ export default function AboutMe() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-8"
         >
-          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-neutral-400 font-bold">
-            <span className="w-10 h-[1px] bg-neutral-300" />
+          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[#5b5a57] font-bold">
+            <span className="w-10 h-[1px] bg-[#deddd8]" />
             The quick version
           </div>
 
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-neutral-950 tracking-tight leading-[1.05]">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#141414] tracking-tight leading-[1.05]">
             Hey, I'm Priyanshu.
           </h2>
 
-          <div className="space-y-6 text-lg sm:text-xl md:text-2xl text-neutral-600 font-light leading-relaxed">
+          <div className="space-y-6 text-lg sm:text-xl md:text-2xl text-[#5b5a57] font-light leading-relaxed">
             <p>
-              I've been fascinated by how things work on the web for as long as I can remember. These days I'm a <span className="text-neutral-900 font-normal">Senior Software Engineer</span>  at TestingXperts. After hours, I partner with founders and businesses to design, validate, and build web apps from scratch.
+              I've been fascinated by how things work on the web for as long as I can remember. These days I'm a <span className="text-[#141414] font-normal">Senior Software Engineer</span>  at TestingXperts. After hours, I partner with founders and businesses to design, validate, and build web apps from scratch.
             </p>
             <p>
               In my spare time I build small things online, write, and help people pressure-test their product ideas before they spend a year building the wrong thing. I also post the odd thing on{' '}
@@ -124,7 +121,7 @@ export default function AboutMe() {
                 href="https://youtube.com/@lowwhiskey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/yt inline-flex items-center gap-0.5 text-neutral-950 font-normal underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-900 hover:text-black transition-all"
+                className="group/yt inline-flex items-center gap-0.5 text-[#141414] font-normal underline underline-offset-4 decoration-[#deddd8] hover:decoration-[#141414] transition-all"
               >
                 <span>You Tube</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover/yt:translate-x-0.5 group-hover/yt:-translate-y-0.5" />
@@ -143,18 +140,12 @@ export default function AboutMe() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-20 sm:mb-28 border-t border-neutral-200/80 pt-16 sm:pt-20"
+          className="mb-20 sm:mb-28 border-t border-[#deddd8] pt-16 sm:pt-20"
         >
-          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-neutral-400 font-bold mb-4">
-            <span className="w-10 h-[1px] bg-neutral-300" />
+          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[#5b5a57] font-bold mb-4">
+            <span className="w-10 h-[1px] bg-[#deddd8]" />
             The Long Version
           </div>
-          {/* <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-neutral-950 tracking-tight">
-            The Journey, The Craft &amp; The Mindset
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-neutral-500 font-light max-w-2xl leading-relaxed">
-            How competitive curiosity, enterprise-scale engineering, and side projects shaped a product-first approach to building software.
-          </p> */}
         </motion.div>
 
         {/* Storyboard Chapters */}
@@ -173,16 +164,16 @@ export default function AboutMe() {
               >
                 {/* Text Column */}
                 <div className={`space-y-5 ${isEven ? 'md:order-2' : 'md:order-1'}`}>
-                  <div className="inline-flex items-center gap-2 text-[10px] uppercase font-mono tracking-widest text-neutral-400 font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-[#b497cf]" />
+                  <div className="inline-flex items-center gap-2 text-[10px] uppercase font-mono tracking-widest text-[#5b5a57] font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-[#141414]" />
                     {chapter.badge}
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-neutral-950 tracking-tight leading-[1.15]">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#141414] tracking-tight leading-[1.15]">
                     {chapter.title}
                   </h3>
 
-                  <div className="space-y-4 text-base sm:text-lg text-neutral-600 font-light leading-relaxed">
+                  <div className="space-y-4 text-base sm:text-lg text-[#5b5a57] font-light leading-relaxed">
                     {chapter.content.map((p, pIdx) => (
                       <p key={pIdx}>{p}</p>
                     ))}
@@ -194,7 +185,7 @@ export default function AboutMe() {
                           You can check out some of my{' '}
                           <button
                             onClick={() => navigateTo('projects')}
-                            className="text-neutral-950 font-normal underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-900 transition-all cursor-pointer"
+                            className="text-[#141414] font-normal underline underline-offset-4 decoration-[#deddd8] hover:decoration-[#141414] transition-all cursor-pointer"
                           >
                             past work here
                           </button>
@@ -203,7 +194,7 @@ export default function AboutMe() {
                             href="https://linkedin.com/in/rawat-priyanshu"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 text-neutral-950 font-normal underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-900 transition-all"
+                            className="inline-flex items-center gap-0.5 text-[#141414] font-normal underline underline-offset-4 decoration-[#deddd8] hover:decoration-[#141414] transition-all"
                           >
                             <span>LinkedIn</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -211,7 +202,7 @@ export default function AboutMe() {
                           . Have an idea you want to bring to life?{' '}
                           <a
                             href="mailto:priyanshurawat.business@gmail.com"
-                            className="text-neutral-950 font-medium underline underline-offset-4 decoration-neutral-400 hover:decoration-neutral-950 transition-all"
+                            className="text-[#141414] font-medium underline underline-offset-4 decoration-[#deddd8] hover:decoration-[#141414] transition-all"
                           >
                             Let&apos;s talk and get it built
                           </a>
@@ -221,7 +212,7 @@ export default function AboutMe() {
                         <div className="pt-4 flex flex-wrap items-center gap-3">
                           <a
                             href="mailto:priyanshurawat.business@gmail.com"
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_4px_14px_rgba(0,0,0,0.12)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.18)] hover:-translate-y-0.5 cursor-pointer"
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#141414] hover:bg-[#141414]/90 text-[#f8f7f4] text-xs sm:text-sm font-semibold transition-all shadow-[0_4px_14px_rgba(20,20,20,0.12)] hover:shadow-[0_6px_20px_rgba(20,20,20,0.18)] hover:-translate-y-0.5 cursor-pointer"
                           >
                             <Mail className="w-4 h-4" />
                             <span>Let&apos;s Talk &amp; Build</span>
@@ -229,7 +220,7 @@ export default function AboutMe() {
 
                           <button
                             onClick={() => navigateTo('projects')}
-                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-neutral-300/80 hover:border-neutral-900 bg-white/80 hover:bg-white text-neutral-900 text-xs sm:text-sm font-semibold transition-all shadow-sm hover:shadow cursor-pointer"
+                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[#deddd8] hover:border-[#141414] bg-[#eeede9] hover:bg-[#e3e2dd] text-[#141414] text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer"
                           >
                             <span>Explore Projects</span>
                             <ArrowUpRight className="w-4 h-4" />
@@ -243,11 +234,8 @@ export default function AboutMe() {
                 {/* Doodle Column */}
                 <div className={`${isEven ? 'md:order-1' : 'md:order-2'}`}>
                   <div className="relative group mx-auto max-w-[480px]">
-                    {/* Soft background glow matching the brand purple tone */}
-                    <div className="absolute -inset-2 bg-gradient-to-tr from-[#b497cf]/15 via-transparent to-neutral-200/30 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-
                     {/* Doodle Card Container */}
-                    <div className="relative rounded-3xl overflow-hidden bg-white border border-neutral-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-4 sm:p-6 transition-all duration-500 group-hover:border-neutral-300 group-hover:shadow-[0_16px_40px_rgb(0,0,0,0.07)]">
+                    <div className="relative rounded-3xl overflow-hidden bg-[#eeede9] border border-[#deddd8] shadow-[0_8px_30px_rgba(20,20,20,0.04)] p-4 sm:p-6 transition-all duration-500 group-hover:border-[#141414]/30 group-hover:shadow-[0_16px_40px_rgba(20,20,20,0.08)]">
                       <img
                         src={chapter.image}
                         alt={chapter.imageAlt}

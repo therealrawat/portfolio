@@ -284,7 +284,7 @@ const categories: Category[] = [
     techs: [
       { name: 'React', icon: <ReactIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'TypeScript', icon: <TypeScriptIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
-      { name: 'Three.js', icon: <ThreeJsIcon className="w-5 h-5 sm:w-6 sm:h-6 text-white" /> },
+      { name: 'Three.js', icon: <ThreeJsIcon className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
       { name: 'Next.js', icon: <NextJsIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'WebGL', icon: <WebGLIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'Angular', icon: <AngularIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
@@ -301,8 +301,8 @@ const categories: Category[] = [
       { name: 'FastAPI', icon: <FastApiIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'Node.js', icon: <NodeJsIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'Python', icon: <PythonIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
-      { name: 'Microservices', icon: <Terminal className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-300" /> },
-      { name: 'REST APIs', icon: <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-300" /> },
+      { name: 'Microservices', icon: <Terminal className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
+      { name: 'REST APIs', icon: <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
     ],
   },
   {
@@ -311,10 +311,10 @@ const categories: Category[] = [
     techs: [
       { name: 'Gemini AI', icon: <GeminiIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'OpenAI', icon: <OpenAiIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
-      { name: 'LangChain', icon: <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-300" /> },
-      { name: 'CrewAI', icon: <Boxes className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-300" /> },
-      { name: 'Vector DBs', icon: <Database className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-300" /> },
-      { name: 'RAG Architecture', icon: <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-300" /> },
+      { name: 'LangChain', icon: <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
+      { name: 'CrewAI', icon: <Boxes className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
+      { name: 'Vector DBs', icon: <Database className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
+      { name: 'RAG Architecture', icon: <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
     ],
   },
   {
@@ -324,8 +324,8 @@ const categories: Category[] = [
       { name: 'Google Cloud', icon: <GoogleCloudIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'Docker', icon: <DockerIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'Kubernetes', icon: <KubernetesIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
-      { name: 'Azure', icon: <Cloud className="w-5 h-5 sm:w-6 sm:h-6 text-sky-400" /> },
-      { name: 'CI/CD', icon: <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-300" /> },
+      { name: 'Azure', icon: <Cloud className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
+      { name: 'CI/CD', icon: <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
       { name: 'Git', icon: <GitIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
     ],
   },
@@ -337,7 +337,7 @@ const categories: Category[] = [
       { name: 'SQL Server', icon: <SqlServerIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'Redis', icon: <RedisIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
       { name: 'Supabase', icon: <SupabaseIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
-      { name: 'MongoDB', icon: <Database className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400" /> },
+      { name: 'MongoDB', icon: <Database className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
     ],
   },
   {
@@ -345,9 +345,9 @@ const categories: Category[] = [
     label: 'Architecture & Design',
     techs: [
       { name: 'Figma', icon: <FigmaIcon className="w-5 h-5 sm:w-6 sm:h-6" /> },
-      { name: 'Linear', icon: <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" /> },
-      { name: 'PRD Methodology', icon: <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-300" /> },
-      { name: 'Stateless Architecture', icon: <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-300" /> },
+      { name: 'Linear', icon: <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
+      { name: 'PRD Methodology', icon: <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
+      { name: 'Stateless Architecture', icon: <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-[#141414]" /> },
     ],
   },
 ];
@@ -366,31 +366,27 @@ export default function TechStack() {
   };
 
   return (
-    <section id="tech" className="py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 bg-[#070709] relative overflow-hidden">
-      {/* Subtle ambient lighting */}
-      <div className="pointer-events-none absolute top-1/4 -right-40 w-96 h-96 bg-white/[0.02] rounded-full blur-[140px]" />
-      <div className="pointer-events-none absolute bottom-1/4 -left-40 w-96 h-96 bg-white/[0.02] rounded-full blur-[140px]" />
-
+    <section id="tech" className="py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 bg-[#f7f4f0] relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="mb-14 md:mb-18">
-          <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-neutral-400 mb-6 font-bold">
-            <span className="w-12 h-[1px] bg-neutral-800" />
+          <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[#5b5a57] mb-6 font-bold">
+            <span className="w-12 h-[1px] bg-[#deddd8]" />
             Tech Stack & Capabilities
           </div>
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal sm:font-medium tracking-tight text-white leading-[1.12] max-w-4xl">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-normal sm:font-medium tracking-tight text-[#141414] leading-[1.12] max-w-4xl">
             Delivering{' '}
             <ShinyText
               text="Cutting-Edge"
               speed={4}
-              className="font-semibold text-white"
+              className="font-semibold text-[#141414]"
             />
             <br />
             Technology Solutions
           </h2>
 
-          <p className="text-sm sm:text-base text-neutral-400 max-w-2xl mt-5 leading-relaxed font-light">
+          <p className="text-sm sm:text-base text-[#5b5a57] max-w-2xl mt-5 leading-relaxed font-light">
             Specialising in modern tech stacks with a focus on distributed microservices, AI orchestration, and high-performance WebGL systems, I engineer tailored digital solutions that combine architectural rigor, high velocity, and business impact.
           </p>
         </div>
@@ -408,8 +404,8 @@ export default function TechStack() {
                   setSelectedTech(cat.techs[0].name);
                 }}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all cursor-pointer ${isActive
-                  ? 'bg-white/[0.1] border border-white/60 text-white font-semibold shadow-[0_0_12px_rgba(255,255,255,0.2)]'
-                  : 'bg-white/[0.03] border border-white/10 text-neutral-400 hover:text-white'
+                  ? 'bg-[#141414] border border-[#141414] text-[#f8f7f4] font-semibold'
+                  : 'bg-[#eeede9] border border-[#deddd8] text-[#5b5a57] hover:text-[#141414]'
                   }`}
               >
                 {cat.label}
@@ -437,14 +433,14 @@ export default function TechStack() {
                   {/* Active Indicator Bar */}
                   <div
                     className={`w-[2px] h-5 rounded-full transition-all duration-300 ${isActive
-                      ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]'
-                      : 'bg-transparent group-hover:bg-white/20'
+                      ? 'bg-[#141414]'
+                      : 'bg-transparent group-hover:bg-[#141414]/25'
                       }`}
                   />
                   <span
                     className={`text-base sm:text-lg transition-colors duration-200 ${isActive
-                      ? 'text-white font-semibold'
-                      : 'text-neutral-500 hover:text-neutral-300 font-normal'
+                      ? 'text-[#141414] font-semibold'
+                      : 'text-[#5b5a57] hover:text-[#141414] font-normal'
                       }`}
                   >
                     {cat.label}
@@ -470,20 +466,20 @@ export default function TechStack() {
                   return (
                     <SpotlightCard
                       key={tech.name}
-                      spotlightColor="rgba(255, 255, 255, 0.12)"
+                      spotlightColor="rgba(20, 20, 20, 0.05)"
                       spotlightSize={260}
                       onClick={() => setSelectedTech(tech.name)}
                       className={`group h-20 sm:h-22 cursor-pointer transition-all duration-300 border ${isSelected
-                        ? 'border-white/60 bg-white/[0.08] shadow-[0_0_20px_rgba(255,255,255,0.2)]'
-                        : 'border-white/10 bg-[#0c0c11]/80 hover:border-white/40 hover:bg-white/[0.04]'
+                        ? 'border-[#141414] bg-[#e3e2dd] shadow-[0_8px_24px_rgba(20,20,20,0.08)]'
+                        : 'border-[#deddd8] bg-[#eeede9]/85 hover:border-[#141414]/40 hover:bg-[#e3e2dd]'
                         }`}
                       contentClassName="flex items-center justify-center w-full h-full px-4 py-3"
                     >
                       <div className="flex items-center justify-center gap-2.5 sm:gap-3">
-                        <div className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
+                        <div className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center shrink-0 text-[#141414] transition-transform duration-300 group-hover:scale-110">
                           {tech.icon}
                         </div>
-                        <span className="text-xs sm:text-sm font-semibold text-white tracking-tight group-hover:text-white transition-colors whitespace-nowrap">
+                        <span className="text-xs sm:text-sm font-semibold text-[#141414] tracking-tight transition-colors whitespace-nowrap">
                           {tech.name}
                         </span>
                       </div>
@@ -500,28 +496,28 @@ export default function TechStack() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="mt-8 p-5 sm:p-6 rounded-2xl border border-white/10 bg-[#0e0e14]/90 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="mt-8 p-5 sm:p-6 rounded-2xl border border-[#deddd8] bg-[#eeede9] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-200 font-bold px-2 py-0.5 rounded-md border border-white/20 bg-white/[0.05]">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#141414] font-bold px-2 py-0.5 rounded-md border border-[#deddd8] bg-[#f7f4f0]">
                     {activeDetail.category}
                   </span>
-                  <span className="text-neutral-500 text-xs">•</span>
-                  <span className="text-xs font-mono text-neutral-300">
-                    Proven in: <strong className="text-white font-semibold">{activeDetail.usedIn}</strong>
+                  <span className="text-[#deddd8] text-xs">•</span>
+                  <span className="text-xs font-mono text-[#5b5a57]">
+                    Proven in: <strong className="text-[#141414] font-semibold">{activeDetail.usedIn}</strong>
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                <h3 className="text-lg font-bold text-[#141414] tracking-tight flex items-center gap-2">
                   {activeDetail.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-neutral-400 font-light leading-relaxed max-w-3xl">
+                <p className="text-xs sm:text-sm text-[#5b5a57] font-light leading-relaxed max-w-3xl">
                   {activeDetail.impact}
                 </p>
               </div>
 
-              <div className="shrink-0 flex items-center gap-1.5 text-xs font-mono text-neutral-200 bg-white/[0.05] border border-white/20 px-3 py-1.5 rounded-xl self-start sm:self-center">
-                <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+              <div className="shrink-0 flex items-center gap-1.5 text-xs font-mono text-[#141414] bg-[#f7f4f0] border border-[#deddd8] px-3 py-1.5 rounded-xl self-start sm:self-center">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#141414]" />
                 Production Rigor
               </div>
             </motion.div>

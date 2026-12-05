@@ -102,19 +102,19 @@ export default function BrandTicker() {
   const marqueeItems = [...brands, ...brands, ...brands];
 
   return (
-    <section className="py-14 bg-[#070709] relative overflow-hidden select-none">
+    <section className="py-14 bg-[#f7f4f0] relative overflow-hidden select-none">
       {/* Header Label */}
       <div className="max-w-7xl mx-auto px-8 mb-8 text-center">
-        <div className="flex items-center justify-center gap-4 text-[10px] uppercase tracking-[0.4em] text-neutral-400 font-bold">
-          <span className="w-8 md:w-16 h-[1px] bg-neutral-800" />
+        <div className="flex items-center justify-center gap-4 text-[10px] uppercase tracking-[0.4em] text-[#5b5a57] font-bold">
+          <span className="w-8 md:w-16 h-[1px] bg-[#deddd8]" />
           <span>Companies & Client Projects Contributed To</span>
-          <span className="w-8 md:w-16 h-[1px] bg-neutral-800" />
+          <span className="w-8 md:w-16 h-[1px] bg-[#deddd8]" />
         </div>
       </div>
 
       {/* Gradient Fades for Infinite Edge Blend */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-[#070709] via-[#070709]/80 to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-[#070709] via-[#070709]/80 to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-[#f7f4f0] via-[#f7f4f0]/85 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-[#f7f4f0] via-[#f7f4f0]/85 to-transparent z-10 pointer-events-none" />
 
       {/* Ticker Track */}
       <div className="flex overflow-hidden">
@@ -132,23 +132,23 @@ export default function BrandTicker() {
             return (
               <div
                 key={`${brand.name}-${idx}`}
-                className="group flex items-center gap-4 px-6 py-3.5 rounded-xl border border-white/10 bg-[#0c0c11]/80 hover:border-white/50 hover:bg-white/[0.05] hover:shadow-[0_0_20px_rgba(255,255,255,0.18)] transition-all duration-300 cursor-default shrink-0 shadow-lg shadow-black/40"
+                className="group flex items-center gap-4 px-6 py-3.5 rounded-xl border border-[#deddd8] bg-[#eeede9]/90 hover:border-[#141414]/40 hover:bg-[#e3e2dd] hover:shadow-[0_8px_24px_rgba(20,20,20,0.06)] transition-all duration-300 cursor-default shrink-0"
               >
-                <div className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center p-2 group-hover:border-white/40 group-hover:bg-white/[0.08] transition-all duration-300">
-                  <span className="w-full h-full text-neutral-400 group-hover:text-white transition-colors">
+                <div className="w-8 h-8 rounded-lg bg-[#f7f4f0] border border-[#deddd8] flex items-center justify-center p-2 group-hover:border-[#141414]/35 transition-all duration-300">
+                  <span className="w-full h-full text-[#5b5a57] group-hover:text-[#141414] transition-colors">
                     <Icon />
                   </span>
                 </div>
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black tracking-widest text-neutral-200 group-hover:text-white uppercase transition-colors">
+                    <span className="text-xs font-black tracking-widest text-[#141414] uppercase transition-colors">
                       {brand.name}
                     </span>
-                    <span className="text-[8px] uppercase tracking-wider text-neutral-400 px-1.5 py-0.5 rounded-lg border border-white/10 font-bold group-hover:border-white/30 group-hover:text-white">
+                    <span className="text-[8px] uppercase tracking-wider text-[#5b5a57] px-1.5 py-0.5 rounded-lg border border-[#deddd8] font-bold group-hover:border-[#141414]/30 group-hover:text-[#141414]">
                       {brand.type}
                     </span>
                   </div>
-                  <span className="text-[9px] uppercase tracking-wider text-neutral-400 group-hover:text-neutral-300 font-bold transition-colors">
+                  <span className="text-[9px] uppercase tracking-wider text-[#5b5a57] group-hover:text-[#141414] font-bold transition-colors">
                     {brand.role}
                   </span>
                 </div>

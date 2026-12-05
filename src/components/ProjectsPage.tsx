@@ -138,11 +138,7 @@ const detailedProjects: DetailedProject[] = [
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-[#070709] text-white relative pt-28 pb-24 px-6 md:px-16 overflow-hidden">
-      {/* Ambient Gradient Glows */}
-      <div className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-white/[0.03] blur-[150px] rounded-full z-0" />
-      <div className="pointer-events-none absolute bottom-20 left-10 w-[500px] h-[500px] bg-white/[0.02] blur-[140px] rounded-full z-0" />
-
+    <div className="min-h-screen bg-[#f7f4f0] text-[#141414] relative pt-28 pb-24 px-6 md:px-16 overflow-hidden">
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Navigation Breadcrumb / Back Action */}
         <motion.div
@@ -153,9 +149,9 @@ export default function ProjectsPage() {
         >
           <button
             onClick={() => navigateTo('home')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/10 bg-white/[0.03] hover:border-white/40 hover:bg-white/[0.08] text-neutral-300 hover:text-white text-xs font-semibold transition-all group cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#deddd8] bg-[#eeede9] hover:border-[#141414]/40 hover:bg-[#e3e2dd] text-[#5b5a57] hover:text-[#141414] text-xs font-semibold transition-all group cursor-pointer shadow-sm"
           >
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 text-white" />
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 text-[#141414]" />
             <span>Back to Portfolio</span>
           </button>
         </motion.div>
@@ -167,19 +163,19 @@ export default function ProjectsPage() {
           transition={{ duration: 0.8 }}
           className="mb-16"
         >
-          <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-neutral-400 mb-4 font-bold">
-            <span className="w-12 h-[1px] bg-neutral-800" />
+          <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[#5b5a57] mb-4 font-bold">
+            <span className="w-12 h-[1px] bg-[#deddd8]" />
             Case Studies & Systems
           </div>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tighter mb-6">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#141414] tracking-tighter mb-6">
             <DecryptedText
               text="ARCHITECTED PROJECTS."
               speed={35}
               maxIterations={8}
-              encryptedClassName="text-white/60"
+              encryptedClassName="text-[#5b5a57]"
             />
           </h1>
-          <p className="text-lg md:text-xl text-neutral-300 max-w-3xl font-light leading-relaxed">
+          <p className="text-lg md:text-xl text-[#5b5a57] max-w-3xl font-light leading-relaxed">
             A comprehensive catalog of production systems, AI agent workflows, and full-stack platforms engineered for low latency, zero data-retention privacy, and measurable business impact.
           </p>
         </motion.div>
@@ -195,7 +191,7 @@ export default function ProjectsPage() {
               transition={{ duration: 0.7, delay: idx * 0.08 }}
             >
               <SpotlightCard
-                spotlightColor="rgba(255, 255, 255, 0.12)"
+                spotlightColor="rgba(20, 20, 20, 0.05)"
                 spotlightSize={400}
                 className="p-6 sm:p-8 md:p-10 rounded-2xl w-full"
               >
@@ -215,36 +211,36 @@ export default function ProjectsPage() {
                     <div>
                       {/* Header Row */}
                       <div className="flex items-center justify-between gap-4 mb-2">
-                        <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                        <h3 className="text-2xl sm:text-3xl font-black text-[#141414] tracking-tight">
                           {project.title}
                         </h3>
-                        <span className="text-[10px] uppercase font-mono tracking-wider px-2.5 py-1 rounded-lg border border-white/20 bg-white/[0.05] text-white font-bold shrink-0">
+                        <span className="text-[10px] uppercase font-mono tracking-wider px-2.5 py-1 rounded-lg border border-[#deddd8] bg-[#f7f4f0] text-[#141414] font-bold shrink-0">
                           {project.highlightMetric}
                         </span>
                       </div>
 
-                      <p className="text-xs sm:text-sm font-mono text-neutral-400 mb-6">
+                      <p className="text-xs sm:text-sm font-mono text-[#5b5a57] mb-6">
                         {project.subtitle}
                       </p>
 
                       {/* PM Angle */}
-                      <div className="mb-4 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-white mb-1.5">
+                      <div className="mb-4 p-3.5 rounded-xl bg-[#f7f4f0] border border-[#deddd8]">
+                        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#141414] mb-1.5">
                           <Layers className="w-3.5 h-3.5" />
                           <span>Product Problem & Strategy</span>
                         </div>
-                        <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#5b5a57] font-light leading-relaxed">
                           {project.pmPhilosophy}
                         </p>
                       </div>
 
                       {/* Engineering Architecture */}
-                      <div className="mb-6 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-white mb-1.5">
+                      <div className="mb-6 p-3.5 rounded-xl bg-[#f7f4f0] border border-[#deddd8]">
+                        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#141414] mb-1.5">
                           <Cpu className="w-3.5 h-3.5" />
                           <span>Engineering Implementation</span>
                         </div>
-                        <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#5b5a57] font-light leading-relaxed">
                           {project.engineeringArch}
                         </p>
                       </div>
@@ -256,19 +252,19 @@ export default function ProjectsPage() {
                         {project.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="text-[11px] font-mono px-2.5 py-1 rounded-lg border border-white/10 bg-white/[0.03] text-neutral-300"
+                            className="text-[11px] font-mono px-2.5 py-1 rounded-lg border border-[#deddd8] bg-[#f7f4f0] text-[#5b5a57]"
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
 
-                      <div className="flex items-center gap-3 pt-4 border-t border-white/[0.08]">
+                      <div className="flex items-center gap-3 pt-4 border-t border-[#deddd8]">
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-bold transition-all shadow-md cursor-pointer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#141414] text-[#f8f7f4] hover:bg-[#141414]/90 text-xs font-bold transition-all shadow-sm cursor-pointer"
                         >
                           <span>Live Prototype</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -278,9 +274,9 @@ export default function ProjectsPage() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 bg-white/[0.03] hover:border-white/40 hover:bg-white/[0.08] text-neutral-200 hover:text-white text-xs font-semibold transition-all"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#deddd8] bg-[#f7f4f0] hover:border-[#141414]/40 hover:bg-[#e3e2dd] text-[#141414] text-xs font-semibold transition-all"
                         >
-                          <Github className="w-3.5 h-3.5 text-neutral-400 group-hover:text-white" />
+                          <Github className="w-3.5 h-3.5 text-[#5b5a57]" />
                           <span>Source Code</span>
                         </a>
                       </div>
@@ -298,17 +294,17 @@ export default function ProjectsPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#0c0c11]/90 backdrop-blur-xl relative overflow-hidden"
+          className="p-8 sm:p-10 rounded-2xl border border-[#deddd8] bg-[#eeede9] relative overflow-hidden"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <span className="text-[10px] uppercase font-mono tracking-widest text-white/70 font-bold block mb-2">
+              <span className="text-[10px] uppercase font-mono tracking-widest text-[#5b5a57] font-bold block mb-2">
                 Need a Custom System Built?
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+              <h3 className="text-2xl sm:text-3xl font-black text-[#141414] tracking-tight mb-2">
                 Let&apos;s engineer your next milestone.
               </h3>
-              <p className="text-sm text-neutral-400 font-light max-w-xl">
+              <p className="text-sm text-[#5b5a57] font-light max-w-xl">
                 From technical discovery and PRD writing to distributed microservices and LLM orchestrations.
               </p>
             </div>
@@ -316,7 +312,7 @@ export default function ProjectsPage() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="mailto:priyanshurawat.business@gmail.com"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-neutral-200 text-black text-xs font-bold transition-all shadow-[0_0_20px_rgba(255,255,255,0.25)]"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#141414] hover:bg-[#141414]/90 text-[#f8f7f4] text-xs font-bold transition-all shadow-[0_8px_20px_rgba(20,20,20,0.14)]"
               >
                 <span>Initiate Discussion</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -324,7 +320,7 @@ export default function ProjectsPage() {
 
               <button
                 onClick={() => navigateTo('home')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:border-white/40 hover:bg-white/[0.08] text-white text-xs font-semibold transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#deddd8] bg-[#f7f4f0] hover:border-[#141414]/40 hover:bg-[#e3e2dd] text-[#141414] text-xs font-semibold transition-all cursor-pointer"
               >
                 <span>Back to Home</span>
               </button>
