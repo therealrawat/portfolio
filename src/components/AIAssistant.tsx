@@ -382,7 +382,8 @@ Your Role & Contact Policy:
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="w-9 h-9 rounded-full border border-[var(--line)] bg-[var(--sc-surface)]/70 hover:bg-[var(--surface-strong)] text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sc-ink)]/30 flex items-center justify-center transition-colors cursor-pointer"
+                  onMouseUp={(e) => e.currentTarget.blur()}
+                  className="w-9 h-9 rounded-full border border-[var(--line)] bg-[var(--sc-surface)]/70 hover:bg-[var(--surface-strong)] text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] focus:outline-none flex items-center justify-center transition-colors cursor-pointer"
                   aria-label="Close AI Assistant"
                 >
                   <X className="w-4 h-4" />

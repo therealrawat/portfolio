@@ -79,7 +79,8 @@ export default function Footer() {
 
           <button
             onClick={scrollToTop}
-            className="group flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors font-bold"
+            onMouseUp={(e) => e.currentTarget.blur()}
+            className="group flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] focus:outline-none transition-colors font-bold"
           >
             BACK TO TOP
             <div className="w-8 h-8 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] group-hover:border-[var(--sc-ink)]/40 group-hover:bg-[var(--surface-strong)] flex items-center justify-center transition-colors">
