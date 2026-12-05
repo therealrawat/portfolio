@@ -7,6 +7,8 @@ interface ExperienceItem {
   role: string;
   location: string;
   period: string;
+  tag?: string;
+  isCurrent?: boolean;
   bullets: string[];
   moreBullets?: string[];
 }
@@ -17,6 +19,8 @@ const experiences: ExperienceItem[] = [
     role: 'Software Engineer',
     location: 'Chandigarh, IN',
     period: '2024 - Present',
+    tag: 'Current role',
+    isCurrent: true,
     bullets: [
       'Driving end-to-end delivery of client-facing projects while building AI-powered internal products that shape organizational capability.',
       'Architected resilient, high-throughput microservices and integrated AI agent workflows for enterprise clients including Intermex, S&S Activewear, and Premium Health US, eliminating manual operational friction.',
@@ -25,6 +29,21 @@ const experiences: ExperienceItem[] = [
       'Spearheaded client demonstrations, technical discovery sessions, and PRD definitions with multinational stakeholders to align architectural roadmaps with business milestones.',
       'Built internal AI orchestration tooling that automated repetitive operational processes and accelerated cross-functional developer delivery cycles.',
       'Optimized data retrieval pathways and microservice query latencies across distributed environments, ensuring fault-tolerant production rollouts.',
+    ],
+  },
+  {
+    company: 'Freelance & Independent Builds',
+    role: 'Full-Stack & AI Engineer (Part-time)',
+    location: 'Remote',
+    period: 'Ongoing',
+    tag: 'Ongoing • Part-time',
+    bullets: [
+      'Partnering part-time with founders and early-stage teams to scope crisp PRDs, design clean product interfaces, and ship full-stack web applications in React, Next.js, and TypeScript.',
+      'Designing custom AI workflows, stateless LLM integrations, and resilient backend APIs (.NET Core, FastAPI, Node.js, PostgreSQL) from technical discovery to production launch.',
+    ],
+    moreBullets: [
+      'Delivering end-to-end MVPs, internal automation tools, and high-throughput web platforms tailored around measurable client business goals.',
+      'Managing rapid iteration cycles, architecture handoffs, and responsive UI polish directly alongside client stakeholders.',
     ],
   },
   {
@@ -84,7 +103,7 @@ export default function Experience() {
               2022 — Present
             </span>
             <p className="text-sm text-[var(--sc-ink-soft)] leading-relaxed max-w-xs">
-              4+ years architecting distributed microservices, AI agent workflows, and enterprise client systems.
+              4+ years architecting distributed microservices, AI workflows, and part-time freelance client builds.
             </p>
           </div>
 
@@ -97,16 +116,26 @@ export default function Experience() {
                   <div key={exp.company} className="flex gap-6 sm:gap-8 lg:gap-10 group">
                     {/* Timeline Node & Dashed Line */}
                     <div className="flex flex-col items-center shrink-0">
-                      {/* Concentric Node Circle */}
-                      <div className="w-[22px] h-[22px] rounded-full border-2 border-[var(--sc-ink)]/80 bg-[var(--sc-canvas)] flex items-center justify-center shrink-0 mt-1.5 transition-transform duration-300 group-hover:scale-110 group-hover:border-[var(--sc-ink)]">
-                        <div className="w-2.5 h-2.5 rounded-full bg-[var(--sc-ink)]" />
-                      </div>
+                      {/* Active Current Node vs Concentric Milestone Node */}
+                      {exp.isCurrent ? (
+                        <div className="w-[22px] h-[22px] rounded-full bg-[var(--sc-ink)] flex items-center justify-center shrink-0 mt-1.5 shadow-[0_0_0_4px_rgba(var(--sc-ink-rgb),0.1)] transition-transform duration-300 group-hover:scale-110" />
+                      ) : (
+                        <div className="w-[22px] h-[22px] rounded-full border-2 border-[var(--sc-ink)]/80 bg-[var(--sc-canvas)] flex items-center justify-center shrink-0 mt-1.5 transition-transform duration-300 group-hover:scale-110 group-hover:border-[var(--sc-ink)]">
+                          <div className="w-2.5 h-2.5 rounded-full bg-[var(--sc-ink)]" />
+                        </div>
+                      )}
                       {/* Vertical Dashed Line */}
                       <div className="w-0 flex-1 border-l border-dashed border-[var(--line)] my-2.5" />
                     </div>
 
                     {/* Content */}
                     <div className="pb-16 sm:pb-20 flex-1 pt-0.5">
+                      {exp.tag && (
+                        <span className="inline-block mb-3 px-2.5 py-1 rounded-md bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] text-[11px] font-semibold tracking-wide">
+                          {exp.tag}
+                        </span>
+                      )}
+
                       <h3 className="text-2xl sm:text-3xl font-semibold text-[var(--sc-ink)] tracking-tight">
                         {exp.company}
                       </h3>
