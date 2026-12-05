@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -12,44 +11,44 @@
   --font-mono: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
 }
 
+:root {
+  color-scheme: light;
+  --sc-canvas: #f7f4f0;
+  --sc-surface: #eeede9;
+  --sc-ink: #141414;
+  --sc-ink-soft: #5b5a57;
+  --sc-accent: #141414;
+  --sc-accent-ink: #f8f7f4;
+  --sc-font-display: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
+  --sc-font-text: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
+  --sc-font-mono: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
+  --line: #deddd8;
+  --surface-strong: #e3e2dd;
+  --accent-wash: #e4e3de;
+  --sc-ink-rgb: 20, 20, 20;
+  --sc-canvas-rgb: 247, 244, 240;
+  --background: var(--sc-canvas);
+  --foreground: var(--sc-ink);
+}
+
+html.dark {
+  color-scheme: dark;
+  --sc-canvas: #070709;
+  --sc-surface: #0e0e12;
+  --sc-ink: #f8f7f4;
+  --sc-ink-soft: #9e9d99;
+  --sc-accent: #f8f7f4;
+  --sc-accent-ink: #141414;
+  --line: #232329;
+  --surface-strong: #17171d;
+  --accent-wash: #1c1c23;
+  --sc-ink-rgb: 248, 247, 244;
+  --sc-canvas-rgb: 7, 7, 9;
+  --background: var(--sc-canvas);
+  --foreground: var(--sc-ink);
+}
+
 @layer base {
-  :root {
-    color-scheme: light;
-    --sc-canvas: #f7f4f0;
-    --sc-surface: #eeede9;
-    --sc-ink: #141414;
-    --sc-ink-soft: #5b5a57;
-    --sc-accent: #141414;
-    --sc-accent-ink: #f8f7f4;
-    --sc-font-display: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
-    --sc-font-text: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
-    --sc-font-mono: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
-    --line: #deddd8;
-    --surface-strong: #e3e2dd;
-    --accent-wash: #e4e3de;
-    --sc-ink-rgb: 20, 20, 20;
-    --sc-canvas-rgb: 247, 244, 240;
-    --background: var(--sc-canvas);
-    --foreground: var(--sc-ink);
-  }
-
-  html.dark {
-    color-scheme: dark;
-    --sc-canvas: #070709;
-    --sc-surface: #0e0e12;
-    --sc-ink: #f8f7f4;
-    --sc-ink-soft: #9e9d99;
-    --sc-accent: #f8f7f4;
-    --sc-accent-ink: #141414;
-    --line: #232329;
-    --surface-strong: #17171d;
-    --accent-wash: #1c1c23;
-    --sc-ink-rgb: 248, 247, 244;
-    --sc-canvas-rgb: 7, 7, 9;
-    --background: var(--sc-canvas);
-    --foreground: var(--sc-ink);
-  }
-
   body {
     font-family: var(--sc-font-text);
     -webkit-font-smoothing: antialiased;

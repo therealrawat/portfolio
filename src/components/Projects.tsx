@@ -1,13 +1,10 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowRight } from 'lucide-react';
-import SpotlightCard from './reactbits/SpotlightCard';
-import DecryptedText from './reactbits/DecryptedText';
-import ProjectImageStack from './reactbits/ProjectImageStack';
+import { ArrowUpRight } from 'lucide-react';
 import { navigateTo } from '../utils/navigation';
 
 interface Project {
   title: string;
-  description: string;
+  subtitle: string;
   liveUrl: string;
   images: [string, string, string]; // [backLeft, frontCenter, backRight]
 }
@@ -15,7 +12,7 @@ interface Project {
 const projects: Project[] = [
   {
     title: 'Immoral Combat',
-    description: '3D WebGL stress-relief arcade fighter featuring real-time physics, comical dialogue bubbles, dynamic health bars, and instant K.O. combat mechanics.',
+    subtitle: '3D WebGL Arcade Fighter',
     liveUrl: 'https://immoral-combat.netlify.app/',
     images: [
       'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop',
@@ -25,7 +22,7 @@ const projects: Project[] = [
   },
   {
     title: 'SyncScripts',
-    description: 'Meeting intelligence pipeline transforming post-call transcripts into structured actionable insights with Gemini 1.5 Flash in a zero-retention privacy architecture.',
+    subtitle: 'AI Meeting Intelligence',
     liveUrl: 'https://syncscripts.netlify.app/',
     images: [
       'https://pub-fb31e6086d984a29beb2f72346b229ec.r2.dev/images/ss1.png',
@@ -35,7 +32,7 @@ const projects: Project[] = [
   },
   {
     title: 'EchoMap',
-    description: 'Diagnostic AI speech recognition engine identifying subtle phonetic anomalies in English pronunciation with real-time spectrogram analysis.',
+    subtitle: 'Diagnostic Speech AI',
     liveUrl: 'https://echo-map.netlify.app/',
     images: [
       'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop',
@@ -44,18 +41,8 @@ const projects: Project[] = [
     ],
   },
   {
-    title: 'AI Agent Orchestrator',
-    description: 'Multi-agent autonomous infrastructure eliminating operational debt by resolving manual incident runs and enterprise support tickets.',
-    liveUrl: 'https://syncscripts.netlify.app/',
-    images: [
-      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop',
-    ],
-  },
-  {
-    title: '4Her Health Platform',
-    description: 'Predictive wellness analytics with strict client-side data dignity, hormonal cycle forecasting algorithms, and encrypted personal logs.',
+    title: '4Her Health',
+    subtitle: 'Predictive Wellness Platform',
     liveUrl: 'https://the4her.netlify.app/',
     images: [
       'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=800&auto=format&fit=crop',
@@ -65,88 +52,137 @@ const projects: Project[] = [
   },
 ];
 
+function ProjectFolderCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.55, delay: index * 0.08 }}
+    >
+      <a
+        href={project.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block focus:outline-none"
+      >
+        {/* Folder Stage with top headroom for pop-out documents */}
+        <div className="relative pt-12">
+          {/* Back Folder Shell */}
+          <div className="relative h-44 sm:h-46">
+            {/* Back Top-Left Tab */}
+            <div className="absolute -top-3.5 left-0 w-[38%] h-5 rounded-t-xl bg-[var(--surface-strong)] shadow-sm transition-colors duration-300" />
+
+            {/* Back Main Plate */}
+            <div className="absolute inset-0 rounded-2xl rounded-tl-none bg-[var(--surface-strong)] shadow-[0_8px_20px_-8px_rgba(var(--sc-ink-rgb),0.1)] dark:shadow-[0_8px_20px_-8px_rgba(0,0,0,0.45)] transition-colors duration-300" />
+
+            {/* Peeking Inner Documents / Preview Sheets */}
+            {/* Sheet 1 (Back-Left Document Card) */}
+            <div className="absolute left-3 right-12 top-2 h-32 rounded-xl bg-[var(--sc-canvas)] border border-[var(--line)] shadow-sm p-3 transition-all duration-300 ease-out translate-y-2 -rotate-2 group-hover:-translate-y-8 group-hover:-translate-x-2 group-hover:-rotate-6 z-[5]">
+              <div className="text-[10px] font-medium text-[var(--sc-ink-soft)] truncate">
+                Details &amp; live
+              </div>
+              <div className="mt-2 space-y-1.5 opacity-60">
+                <div className="h-1.5 w-3/4 rounded-full bg-[var(--line)]" />
+                <div className="h-1.5 w-1/2 rounded-full bg-[var(--line)]" />
+              </div>
+            </div>
+
+            {/* Sheet 2 (Right Accent / Preview Card) */}
+            <div className="absolute left-10 right-3 top-1 h-34 rounded-xl overflow-hidden bg-[var(--sc-accent)] border border-[var(--line)] shadow-md transition-all duration-300 ease-out translate-y-2.5 rotate-2 group-hover:-translate-y-11 group-hover:translate-x-2 group-hover:rotate-3 group-hover:shadow-xl z-[8]">
+              <img
+                src={project.images[1]}
+                alt={`${project.title} preview`}
+                loading="lazy"
+                className="w-full h-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
+            </div>
+
+            {/* Sheet 3 (Foreground Mini Document Card) */}
+            <div className="absolute left-5 right-7 top-4 h-28 rounded-xl bg-[var(--sc-canvas)] border border-[var(--line)] shadow-sm p-3 transition-all duration-300 ease-out translate-y-3 group-hover:-translate-y-5 group-hover:-rotate-2 z-[12]">
+              <div className="text-[10px] font-semibold text-[var(--sc-ink)] truncate">
+                {project.title}
+              </div>
+              <p className="mt-1 text-[10px] text-[var(--sc-ink-soft)] truncate">
+                {project.subtitle}
+              </p>
+            </div>
+
+            {/* Front Folder Flap / Pocket (Frosted Glassmorphism) */}
+            <div className="absolute inset-x-0 bottom-0 top-5 z-20 origin-bottom transition-all duration-300 ease-out group-hover:[transform:perspective(900px)_rotateX(-14deg)_translateY(2px)]">
+              {/* Front Pocket Top-Left Tab */}
+              <div className="absolute -top-3.5 left-0 w-[34%] h-4 rounded-t-lg bg-[var(--sc-surface)]/70 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]" />
+
+              {/* Front Pocket Body */}
+              <div
+                className="h-full w-full rounded-2xl rounded-tl-none bg-gradient-to-b from-[var(--sc-surface)]/75 via-[var(--sc-surface)]/65 to-[var(--surface-strong)]/85 backdrop-blur-xl p-5 flex items-end justify-between gap-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_14px_28px_-12px_rgba(var(--sc-ink-rgb),0.16)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_14px_28px_-12px_rgba(0,0,0,0.5)] group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_22px_40px_-12px_rgba(var(--sc-ink-rgb),0.22)] dark:group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_22px_40px_-12px_rgba(0,0,0,0.65)] transition-all duration-300"
+              >
+                <h3 className="text-base sm:text-lg font-bold text-[var(--sc-ink)] tracking-tight leading-snug">
+                  {project.title}
+                </h3>
+
+                <span
+                  aria-hidden="true"
+                  className="w-8 h-8 rounded-lg bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105"
+                >
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer Metadata Row Below Folder */}
+        <div className="mt-3.5 flex items-center justify-between gap-3 px-0.5 text-xs">
+          <span className="text-[var(--sc-ink-soft)] truncate">
+            {project.subtitle}
+          </span>
+          <span className="inline-flex items-center gap-1 font-semibold text-[var(--sc-ink)] shrink-0">
+            <span>View project</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+        </div>
+      </a>
+    </motion.div>
+  );
+}
+
 export default function Projects() {
   return (
-    <section id="projects" className="py-32 px-6 md:px-20 relative bg-[var(--sc-canvas)] transition-colors duration-300">
+    <section id="projects" className="py-28 sm:py-32 px-6 md:px-20 relative bg-[var(--sc-canvas)] transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
-        {/* Header & 'More Projects' Button */}
+        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[var(--sc-ink-soft)] mb-4 font-bold">
-              <span className="w-12 h-[1px] bg-[var(--line)]" />
-              Engineering Portfolio
-            </div>
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black text-[var(--sc-ink)] tracking-tighter">
-              <DecryptedText
-                text="SELECTED PROJECTS."
-                speed={35}
-                maxIterations={8}
-                encryptedClassName="text-[var(--sc-ink-soft)]"
-              />
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[var(--sc-ink)] tracking-tight leading-[1.03]">
+              Featured
+              <br />
+              Projects
             </h2>
+            <p className="mt-4 text-sm sm:text-[15px] text-[var(--sc-ink-soft)] max-w-md leading-relaxed font-normal">
+              Independent projects and engineering work. Open a folder to explore a project or case study.
+            </p>
           </div>
 
-          {/* More Projects Button */}
+          {/* Top-right Action */}
           <button
+            type="button"
             onClick={() => navigateTo('projects')}
-            className="self-start md:self-end group inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-300 hover:opacity-90 hover:shadow-[0_8px_24px_rgba(var(--sc-ink-rgb),0.16)] shrink-0 cursor-pointer"
+            className="self-start md:self-center group inline-flex items-center gap-2 text-xs font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors cursor-pointer"
           >
             <span>More Projects</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <span className="w-6 h-6 rounded-md border border-[var(--line)] bg-[var(--sc-surface)] group-hover:border-[var(--sc-ink)]/40 group-hover:bg-[var(--surface-strong)] flex items-center justify-center transition-colors">
+              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--sc-ink)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
           </button>
         </div>
 
-        {/* 5-Card Grid: Top Row = 2 Wide Cards, Bottom Row = 3 Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
-          {projects.map((project, index) => {
-            // First 2 cards: span 3 columns each (half-width top row)
-            // Next 3 cards: span 2 columns each (one-third width bottom row)
-            const colSpanClass = index < 2 ? 'lg:col-span-3' : 'lg:col-span-2';
-
-            return (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.08 }}
-                key={project.title}
-                className={`col-span-1 md:col-span-1 ${colSpanClass} h-full`}
-              >
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block h-full group"
-                >
-                  <SpotlightCard
-                    spotlightColor="rgba(var(--sc-ink-rgb), 0.06)"
-                    spotlightSize={340}
-                    className="p-5 sm:p-6 flex flex-col justify-between h-full cursor-pointer"
-                  >
-                    <div>
-                      {/* Top Preview Stage: 3 Layered Images (2 in background, 1 centered in front) */}
-                      <div className="mb-5">
-                        <ProjectImageStack images={project.images} title={project.title} />
-                      </div>
-
-                      {/* Title & Diagonal Arrow */}
-                      <div className="flex items-center justify-between mb-2">
-                        <h3 className="text-lg sm:text-xl font-bold text-[var(--sc-ink)] transition-colors">
-                          {project.title}
-                        </h3>
-                        <ArrowUpRight className="w-4 h-4 text-[var(--sc-ink-soft)] group-hover:text-[var(--sc-ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                      </div>
-
-                      {/* Clean 2-Line Description */}
-                      <p className="text-[var(--sc-ink-soft)] text-xs sm:text-[13px] leading-relaxed font-light">
-                        {project.description}
-                      </p>
-                    </div>
-                  </SpotlightCard>
-                </a>
-              </motion.div>
-            );
-          })}
+        {/* 4-Folder Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+          {projects.map((project, index) => (
+            <ProjectFolderCard key={project.title} project={project} index={index} />
+          ))}
         </div>
       </div>
     </section>
