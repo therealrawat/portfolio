@@ -37,8 +37,8 @@ const detailedProjects: DetailedProject[] = [
     pmPhilosophy:
       'Solved Meeting Debt and post-call information overload. Rather than forcing teams into 30-minute recap sessions, SyncScripts automatically extracts structured decisions, blocker registries, and assigned action items.',
     engineeringArch:
-      'Stateless, ephemeral client-side pipeline built with React and TypeScript. Integrates Gemini 1.5 Flash for high-throughput context processing with strict zero data-retention guarantees.',
-    techStack: ['Gemini 1.5 Flash', 'React', 'TypeScript', 'Tailwind CSS', 'Netlify Edge'],
+      'Stateless, ephemeral client-side pipeline built with React and TypeScript. Integrates Gemini 3 Pro for high-throughput context processing with strict zero data-retention guarantees.',
+    techStack: ['Gemini 3 Pro', 'React', 'TypeScript', 'Tailwind CSS', 'Netlify Edge'],
     liveUrl: 'https://syncscripts.netlify.app/',
     githubUrl: 'https://github.com/therealrawat',
     prdUrl: 'https://drive.google.com/file/d/1xxIGKOABNoZG3CJZFtJGcnBue6ZnAqBX/view?usp=drive_link',
@@ -334,11 +334,10 @@ export default function ProjectsPage() {
                     type="button"
                     aria-label={`Preview screen ${idx + 1} of ${featuredProject.images.length}`}
                     onClick={() => setFeaturedImgIdx(idx)}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      featuredImgIdx === idx
-                        ? 'w-4 bg-[var(--sc-ink)]'
-                        : 'w-1.5 bg-[var(--line)] hover:bg-[var(--sc-ink-soft)]'
-                    }`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${featuredImgIdx === idx
+                      ? 'w-4 bg-[var(--sc-ink)]'
+                      : 'w-1.5 bg-[var(--line)] hover:bg-[var(--sc-ink-soft)]'
+                      }`}
                   />
                 ))}
               </div>
@@ -559,11 +558,10 @@ export default function ProjectsPage() {
                   key={project.id}
                   type="button"
                   onClick={() => setSelectedDemoId(project.id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] border border-[var(--sc-accent)]'
-                      : 'bg-[var(--sc-surface)] text-[var(--sc-ink-soft)] border border-[var(--line)] hover:text-[var(--sc-ink)] hover:bg-[var(--surface-strong)]'
-                  }`}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${isSelected
+                    ? 'bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] border border-[var(--sc-accent)]'
+                    : 'bg-[var(--sc-surface)] text-[var(--sc-ink-soft)] border border-[var(--line)] hover:text-[var(--sc-ink)] hover:bg-[var(--surface-strong)]'
+                    }`}
                 >
                   {project.title}
                 </button>
