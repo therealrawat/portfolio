@@ -39,7 +39,7 @@ export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getCurrentRoute);
   const { theme, toggleTheme } = useTheme();
-  const logo = theme === 'dark' ? logoLight : logoDark;
+  const logo = theme === 'dark' ? logoDark : logoLight;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -128,11 +128,8 @@ export default function Navigation() {
         style={{ scaleX: scrollProgress / 100 }}
       />
 
-      {/* Floating Header Container */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 flex flex-col items-center pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled ? 'pt-3 md:pt-4 px-4' : 'pt-0 px-0'
-          }`}
-      >
+      {/* Floating Header Container (inverted polarity: dark in light mode, light in dark mode) */}
+      <header className="fixed top-0 left-0 right-0 z-50 flex flex-col items-center pointer-events-none pt-3 md:pt-4 px-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
         <motion.div
           layout
           transition={{
@@ -140,9 +137,9 @@ export default function Navigation() {
             stiffness: 280,
             damping: 28,
           }}
-          className={`pointer-events-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled || currentRoute === 'about'
-            ? 'w-full max-w-4xl py-2 px-3 sm:px-4 bg-[var(--sc-surface)]/90 backdrop-blur-xl border border-[var(--line)] rounded-2xl shadow-[0_12px_32px_rgba(var(--sc-ink-rgb),0.08)]'
-            : 'w-full max-w-7xl py-5 px-6 md:px-12 bg-transparent border border-transparent'
+          className={`pointer-events-auto flex items-center justify-between bg-[#141414]/95 dark:bg-[#f7f4f0]/95 backdrop-blur-xl border border-[#232329] dark:border-[#deddd8] rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.22)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled || currentRoute === 'about'
+            ? 'w-full max-w-4xl py-2 px-3 sm:px-4'
+            : 'w-full max-w-5xl py-2.5 px-4 sm:px-5'
             }`}
         >
           {/* Left: Brand + Slash + Nav Links */}
@@ -159,15 +156,15 @@ export default function Navigation() {
                   alt="Priyanshu Rawat Logo"
                   className="h-4 sm:h-[1.15rem] w-auto opacity-95 transition-transform duration-300 group-hover:scale-110"
                 />
-                <span className="absolute -inset-1 rounded-full bg-[var(--sc-ink)]/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
+                <span className="absolute -inset-1 rounded-full bg-white/10 dark:bg-[#141414]/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <span className="text-sm sm:text-base font-black tracking-tight text-[var(--sc-ink)] leading-none whitespace-nowrap">
-                Priyanshu<span className="text-[var(--sc-ink-soft)]">.</span>
+              <span className="text-sm sm:text-base font-black tracking-tight text-[#f8f7f4] dark:text-[#141414] leading-none whitespace-nowrap">
+                Priyanshu<span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
               </span>
             </button>
 
             {/* Subtle Divider Slash */}
-            <span className="text-[var(--line)] text-sm font-light select-none hidden sm:inline">/</span>
+            <span className="text-[#2e2e36] dark:text-[#deddd8] text-sm font-light select-none hidden sm:inline">/</span>
 
             {/* Desktop Navigation Links */}
             <nav className="hidden md:flex items-center gap-1 sm:gap-1.5" aria-label="Main Navigation">
@@ -180,8 +177,8 @@ export default function Navigation() {
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
                     className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer ${isActive
-                      ? 'bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] border border-[var(--sc-accent)]'
-                      : 'text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] hover:bg-[var(--surface-strong)]/70'
+                      ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
+                      : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
                       }`}
                   >
                     {item.label}
@@ -199,7 +196,7 @@ export default function Navigation() {
               onClick={toggleTheme}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] hover:border-[var(--sc-ink)]/40 hover:bg-[var(--surface-strong)] text-[var(--sc-ink)] transition-all shadow-sm shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] transition-all shadow-sm shrink-0 cursor-pointer"
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4 transition-transform duration-300" />
@@ -214,9 +211,9 @@ export default function Navigation() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] hover:border-[var(--sc-ink)]/40 hover:bg-[var(--surface-strong)] text-xs font-medium text-[var(--sc-ink)] transition-all shadow-sm shrink-0"
+              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-xs font-medium text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] transition-all shadow-sm shrink-0"
             >
-              <LinkedinFilledIcon className="w-3.5 h-3.5 text-[var(--sc-ink-soft)]" />
+              <LinkedinFilledIcon className="w-3.5 h-3.5 text-[#a8a7a3] dark:text-[#5b5a57]" />
               <span>LinkedIn</span>
             </a>
 
@@ -224,12 +221,12 @@ export default function Navigation() {
             <button
               onClick={handleDownload}
               disabled={downloadState === 'loading'}
-              className="inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl text-xs font-semibold text-[var(--sc-accent-ink)] bg-[var(--sc-accent)] hover:opacity-90 shadow-[0_6px_18px_rgba(var(--sc-ink-rgb),0.14)] transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl text-xs font-semibold text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
             >
               {downloadState === 'loading' ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : downloadState === 'completed' ? (
-                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--sc-accent-ink)]" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#141414] dark:text-[#f8f7f4]" />
               ) : (
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               )}
@@ -239,7 +236,7 @@ export default function Navigation() {
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden w-9 h-9 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] flex items-center justify-center text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)]"
+              className="md:hidden w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] text-[#a8a7a3] hover:text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:text-[#5b5a57] dark:hover:text-[#141414] flex items-center justify-center"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -255,7 +252,7 @@ export default function Navigation() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-auto w-[94%] max-w-sm mt-2 p-3 bg-[var(--sc-canvas)]/95 backdrop-blur-2xl border border-[var(--line)] rounded-2xl shadow-[0_16px_40px_rgba(var(--sc-ink-rgb),0.12)] flex flex-col gap-1 md:hidden"
+              className="pointer-events-auto w-[94%] max-w-sm mt-2 p-3 bg-[#141414]/95 dark:bg-[#f7f4f0]/95 backdrop-blur-2xl border border-[#232329] dark:border-[#deddd8] rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.35)] flex flex-col gap-1 md:hidden"
             >
               {navItems.map((item) => {
                 const isActive =
@@ -266,8 +263,8 @@ export default function Navigation() {
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
                     className={`flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isActive
-                      ? 'bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] border border-[var(--sc-accent)]'
-                      : 'text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] hover:bg-[var(--surface-strong)]'
+                      ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
+                      : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]'
                       }`}
                   >
                     {item.label}
@@ -275,12 +272,12 @@ export default function Navigation() {
                 );
               })}
 
-              <div className="pt-2 mt-1 border-t border-[var(--line)] flex items-center justify-between px-2">
+              <div className="pt-2 mt-1 border-t border-white/10 dark:border-[#deddd8] flex items-center justify-between px-2">
                 <a
                   href="https://linkedin.com/in/rawat-priyanshu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] py-1"
+                  className="flex items-center gap-1.5 text-xs text-[#a8a7a3] hover:text-[#f8f7f4] dark:text-[#5b5a57] dark:hover:text-[#141414] py-1"
                 >
                   <LinkedinFilledIcon className="w-3.5 h-3.5" />
                   <span>LinkedIn Profile</span>
