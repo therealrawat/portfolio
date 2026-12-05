@@ -30,7 +30,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="min-h-screen flex flex-col justify-center relative overflow-hidden px-6 md:px-20 pt-28 pb-16 bg-[var(--sc-canvas)] transition-colors duration-300">
+    <section className="min-h-[100dvh] flex flex-col justify-center relative overflow-x-clip px-6 md:px-20 pt-28 pb-16 bg-[var(--sc-canvas)] transition-colors duration-300">
       <motion.div
         variants={containerVariants}
         initial="hidden"

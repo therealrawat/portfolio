@@ -49,6 +49,11 @@ html.dark {
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     font-family: var(--sc-font-text);
     -webkit-font-smoothing: antialiased;
@@ -56,7 +61,6 @@ html.dark {
     background-color: var(--sc-canvas);
     color: var(--sc-ink);
     transition: background-color 0.35s ease, color 0.35s ease;
-    overflow-x: hidden;
   }
 
   a,
