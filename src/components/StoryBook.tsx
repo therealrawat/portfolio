@@ -1,14 +1,18 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Mail,
   RotateCcw,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { navigateTo } from '../utils/navigation';
+import logoDark from '../assets/pr-dark.svg';
+import logoLight from '../assets/pr-light.svg';
+import { useTheme } from '../context/theme';
 
 export interface StoryChapter {
   id: string;
@@ -92,26 +96,183 @@ export default function StoryBook({ chapters }: StoryBookProps) {
   // Desktop leaf index: 0 = cover closed, 1 = spread 1 (Prologue | Ch1), 2 = spread 2 (Ch2 | Ch3),
   // 3 = spread 3 (Ch4 | Ch5), 4 = back cover closed.
   const totalLeaves = 4;
+  const { theme } = useTheme();
+  const coverLogo = theme === 'dark' ? logoDark : logoLight;
   const [flippedCount, setFlippedCount] = useState<number>(0);
   const [activeLeaf, setActiveLeaf] = useState<number | null>(null);
   const [mobilePageIdx, setMobilePageIdx] = useState<number>(0);
   const [mobileDir, setMobileDir] = useState<number>(1);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const flipTimerRef = useRef<number | null>(null);
   const pointerStartX = useRef<number | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
 
   useEffect(() => {
     return () => {
       if (flipTimerRef.current !== null) {
         window.clearTimeout(flipTimerRef.current);
       }
+      audioCtxRef.current?.close().catch(() => {});
     };
   }, []);
+
+  // Synthesize two clearly distinct acoustics:
+  // 1) Cover (isCover=true): heavy damped hardcover board thud + subtle cloth spine friction
+  // 2) Inner page (isCover=false): crisp, airy dual-stage paper flick & high-frequency swish
+  const playPageSound = useCallback(
+    (isCover: boolean, direction: 'next' | 'prev') => {
+      if (!soundEnabled || typeof window === 'undefined') return;
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as Window & { webkitAudioContext?: typeof AudioContext })
+            .webkitAudioContext;
+        if (!AudioCtx) return;
+
+        if (!audioCtxRef.current) {
+          audioCtxRef.current = new AudioCtx();
+        }
+        const ctx = audioCtxRef.current;
+        if (ctx.state === 'suspended') {
+          void ctx.resume();
+        }
+
+        const now = ctx.currentTime;
+
+        if (isCover) {
+          // ── Hardcover: deep weighted board thump + muffled cloth slide ──
+          const thudOsc = ctx.createOscillator();
+          const thudFilter = ctx.createBiquadFilter();
+          const thudGain = ctx.createGain();
+          thudOsc.type = 'triangle';
+          const impactTime = now + (direction === 'next' ? 0.05 : 0.14);
+          thudOsc.frequency.setValueAtTime(direction === 'next' ? 105 : 92, impactTime);
+          thudOsc.frequency.exponentialRampToValueAtTime(34, impactTime + 0.13);
+
+          thudFilter.type = 'lowpass';
+          thudFilter.frequency.setValueAtTime(280, impactTime);
+
+          thudGain.gain.setValueAtTime(0.001, impactTime);
+          thudGain.gain.linearRampToValueAtTime(0.26, impactTime + 0.012);
+          thudGain.gain.exponentialRampToValueAtTime(0.001, impactTime + 0.16);
+
+          thudOsc.connect(thudFilter);
+          thudFilter.connect(thudGain);
+          thudGain.connect(ctx.destination);
+          thudOsc.start(impactTime);
+          thudOsc.stop(impactTime + 0.18);
+
+          // Secondary woody spine/hinge knock
+          const knockOsc = ctx.createOscillator();
+          const knockGain = ctx.createGain();
+          knockOsc.type = 'sine';
+          const knockTime = direction === 'next' ? now + 0.02 : impactTime + 0.015;
+          knockOsc.frequency.setValueAtTime(175, knockTime);
+          knockOsc.frequency.exponentialRampToValueAtTime(68, knockTime + 0.05);
+          knockGain.gain.setValueAtTime(0.001, knockTime);
+          knockGain.gain.linearRampToValueAtTime(0.11, knockTime + 0.006);
+          knockGain.gain.exponentialRampToValueAtTime(0.001, knockTime + 0.06);
+
+          knockOsc.connect(knockGain);
+          knockGain.connect(ctx.destination);
+          knockOsc.start(knockTime);
+          knockOsc.stop(knockTime + 0.07);
+
+          // Soft low-passed cloth spine friction (no bright paper hiss)
+          const clothLen = Math.floor(ctx.sampleRate * 0.24);
+          const clothBuf = ctx.createBuffer(1, clothLen, ctx.sampleRate);
+          const clothData = clothBuf.getChannelData(0);
+          for (let i = 0; i < clothLen; i++) {
+            const w = Math.random() * 2 - 1;
+            clothData[i] = i > 0 ? clothData[i - 1] * 0.78 + w * 0.22 : w;
+          }
+          const clothSrc = ctx.createBufferSource();
+          clothSrc.buffer = clothBuf;
+          const clothFilter = ctx.createBiquadFilter();
+          clothFilter.type = 'lowpass';
+          clothFilter.frequency.setValueAtTime(420, now);
+          const clothGain = ctx.createGain();
+          clothGain.gain.setValueAtTime(0.001, now);
+          clothGain.gain.linearRampToValueAtTime(0.07, now + 0.06);
+          clothGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+          clothSrc.connect(clothFilter);
+          clothFilter.connect(clothGain);
+          clothGain.connect(ctx.destination);
+          clothSrc.start(now);
+          clothSrc.stop(now + 0.24);
+        } else {
+          // ── Paper Page: crisp corner flick followed by airy high-frequency sweep ──
+          const flickLen = Math.floor(ctx.sampleRate * 0.045);
+          const flickBuf = ctx.createBuffer(1, flickLen, ctx.sampleRate);
+          const flickData = flickBuf.getChannelData(0);
+          for (let i = 0; i < flickLen; i++) {
+            flickData[i] = Math.random() * 2 - 1;
+          }
+          const flickSrc = ctx.createBufferSource();
+          flickSrc.buffer = flickBuf;
+          const flickFilter = ctx.createBiquadFilter();
+          flickFilter.type = 'highpass';
+          flickFilter.frequency.setValueAtTime(2400, now);
+          const flickGain = ctx.createGain();
+          flickGain.gain.setValueAtTime(0.001, now);
+          flickGain.gain.linearRampToValueAtTime(0.065, now + 0.006);
+          flickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+          flickSrc.connect(flickFilter);
+          flickFilter.connect(flickGain);
+          flickGain.connect(ctx.destination);
+          flickSrc.start(now);
+          flickSrc.stop(now + 0.045);
+
+          // Main airy paper swish
+          const swipeStart = now + 0.032;
+          const swipeDur = 0.17;
+          const swipeLen = Math.floor(ctx.sampleRate * swipeDur);
+          const swipeBuf = ctx.createBuffer(1, swipeLen, ctx.sampleRate);
+          const swipeData = swipeBuf.getChannelData(0);
+          for (let i = 0; i < swipeLen; i++) {
+            swipeData[i] = Math.random() * 2 - 1;
+          }
+          const swipeSrc = ctx.createBufferSource();
+          swipeSrc.buffer = swipeBuf;
+          const swipeFilter = ctx.createBiquadFilter();
+          swipeFilter.type = 'bandpass';
+          swipeFilter.Q.setValueAtTime(2.1, swipeStart);
+          swipeFilter.frequency.setValueAtTime(
+            direction === 'next' ? 1700 : 4200,
+            swipeStart
+          );
+          swipeFilter.frequency.exponentialRampToValueAtTime(
+            direction === 'next' ? 4600 : 1500,
+            swipeStart + swipeDur
+          );
+
+          const swipeGain = ctx.createGain();
+          swipeGain.gain.setValueAtTime(0.001, swipeStart);
+          swipeGain.gain.linearRampToValueAtTime(0.11, swipeStart + 0.035);
+          swipeGain.gain.exponentialRampToValueAtTime(0.001, swipeStart + swipeDur);
+
+          swipeSrc.connect(swipeFilter);
+          swipeFilter.connect(swipeGain);
+          swipeGain.connect(ctx.destination);
+          swipeSrc.start(swipeStart);
+          swipeSrc.stop(swipeStart + swipeDur);
+        }
+      } catch {
+        // Ignore audio errors on restricted devices
+      }
+    },
+    [soundEnabled]
+  );
 
   const triggerLeafAnimation = (leafIdx: number, nextCount: number) => {
     if (flipTimerRef.current !== null) {
       window.clearTimeout(flipTimerRef.current);
     }
+    const direction = nextCount > flippedCount ? 'next' : 'prev';
+    playPageSound(leafIdx === 0 || leafIdx === totalLeaves - 1, direction);
     setActiveLeaf(leafIdx);
     setFlippedCount(nextCount);
     flipTimerRef.current = window.setTimeout(() => {
@@ -156,16 +317,22 @@ export default function StoryBook({ chapters }: StoryBookProps) {
     else if (dx > 55) flipPrev();
   };
 
+  const goToMobilePage = (targetIdx: number) => {
+    if (targetIdx === mobilePageIdx || targetIdx < 0 || targetIdx >= chapters.length) return;
+    const dir: 'next' | 'prev' = targetIdx > mobilePageIdx ? 'next' : 'prev';
+    setMobileDir(dir === 'next' ? 1 : -1);
+    playPageSound(false, dir);
+    setMobilePageIdx(targetIdx);
+  };
+
   const handleMobileSwipeEnd = (e: React.PointerEvent) => {
     if (pointerStartX.current === null) return;
     const dx = e.clientX - pointerStartX.current;
     pointerStartX.current = null;
     if (dx < -45 && mobilePageIdx < chapters.length - 1) {
-      setMobileDir(1);
-      setMobilePageIdx((p) => p + 1);
+      goToMobilePage(mobilePageIdx + 1);
     } else if (dx > 45 && mobilePageIdx > 0) {
-      setMobileDir(-1);
-      setMobilePageIdx((p) => p - 1);
+      goToMobilePage(mobilePageIdx - 1);
     }
   };
 
@@ -286,15 +453,11 @@ export default function StoryBook({ chapters }: StoryBookProps) {
                 <div className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/20 via-white/5 to-transparent" />
                 <div className="pointer-events-none absolute inset-y-4 left-4 right-4 border border-[var(--sc-accent-ink)]/15 rounded-xl" />
 
-                <div className="relative z-10 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.35em] opacity-70">
-                  <span>EDITION 01</span>
-                  <span>AUTOBIOGRAPHY</span>
+                <div className="relative z-10 w-8 h-8 flex items-center justify-start">
+                  <img src={coverLogo} alt="Priyanshu Rawat logo" className="w-full h-full object-contain" />
                 </div>
 
                 <div className="relative z-10 space-y-4">
-                  <div className="w-10 h-10 rounded-xl border border-[var(--sc-accent-ink)]/25 flex items-center justify-center">
-                    <BookOpen className="w-4 h-4" />
-                  </div>
                   <h3 className="text-4xl lg:text-5xl font-black tracking-tighter leading-[0.96]">
                     THE LONG
                     <br />
@@ -531,15 +694,31 @@ export default function StoryBook({ chapters }: StoryBookProps) {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={flipNext}
-            disabled={flippedCount >= totalLeaves}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] hover:bg-[var(--surface-strong)] text-xs font-semibold text-[var(--sc-ink)] disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
-          >
-            <span>Next Page</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSoundEnabled((prev) => !prev)}
+              aria-label={soundEnabled ? 'Mute page flip sounds' : 'Enable page flip sounds'}
+              title={soundEnabled ? 'Sound on' : 'Sound muted'}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] hover:bg-[var(--surface-strong)] text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors cursor-pointer"
+            >
+              {soundEnabled ? (
+                <Volume2 className="w-3.5 h-3.5" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={flipNext}
+              disabled={flippedCount >= totalLeaves}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] hover:bg-[var(--surface-strong)] text-xs font-semibold text-[var(--sc-ink)] disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
+            >
+              <span>Next Page</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -600,12 +779,7 @@ export default function StoryBook({ chapters }: StoryBookProps) {
         <div className="mt-5 flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => {
-              if (mobilePageIdx > 0) {
-                setMobileDir(-1);
-                setMobilePageIdx((p) => p - 1);
-              }
-            }}
+            onClick={() => goToMobilePage(mobilePageIdx - 1)}
             disabled={mobilePageIdx === 0}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] text-xs font-semibold text-[var(--sc-ink)] disabled:opacity-35 cursor-pointer"
           >
@@ -613,33 +787,40 @@ export default function StoryBook({ chapters }: StoryBookProps) {
             <span>Prev</span>
           </button>
 
-          <div className="flex items-center gap-1.5">
-            {chapters.map((ch, idx) => (
-              <button
-                key={ch.id}
-                type="button"
-                aria-label={`Go to chapter ${idx + 1}`}
-                onClick={() => {
-                  setMobileDir(idx >= mobilePageIdx ? 1 : -1);
-                  setMobilePageIdx(idx);
-                }}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  mobilePageIdx === idx
-                    ? 'w-5 bg-[var(--sc-ink)]'
-                    : 'w-1.5 bg-[var(--line)]'
-                }`}
-              />
-            ))}
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
+              {chapters.map((ch, idx) => (
+                <button
+                  key={ch.id}
+                  type="button"
+                  aria-label={`Go to chapter ${idx + 1}`}
+                  onClick={() => goToMobilePage(idx)}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    mobilePageIdx === idx
+                      ? 'w-5 bg-[var(--sc-ink)]'
+                      : 'w-1.5 bg-[var(--line)]'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSoundEnabled((prev) => !prev)}
+              aria-label={soundEnabled ? 'Mute page flip sounds' : 'Enable page flip sounds'}
+              className="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-[var(--line)] bg-[var(--sc-surface)] text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] cursor-pointer"
+            >
+              {soundEnabled ? (
+                <Volume2 className="w-3 h-3" />
+              ) : (
+                <VolumeX className="w-3 h-3" />
+              )}
+            </button>
           </div>
 
           <button
             type="button"
-            onClick={() => {
-              if (mobilePageIdx < chapters.length - 1) {
-                setMobileDir(1);
-                setMobilePageIdx((p) => p + 1);
-              }
-            }}
+            onClick={() => goToMobilePage(mobilePageIdx + 1)}
             disabled={mobilePageIdx >= chapters.length - 1}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] text-xs font-semibold text-[var(--sc-ink)] disabled:opacity-35 cursor-pointer"
           >
