@@ -147,7 +147,8 @@ export default function Navigation() {
             {/* Brand Logo */}
             <button
               onClick={handleLogoClick}
-              className="flex items-center gap-2 group shrink-0 cursor-pointer"
+              onMouseUp={(e) => e.currentTarget.blur()}
+              className="flex items-center gap-2 group shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35 dark:focus-visible:ring-[#141414]/35 rounded-lg"
               aria-label="Home"
             >
               <div className="relative flex items-center justify-center">
@@ -176,7 +177,8 @@ export default function Navigation() {
                   <button
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
-                    className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer ${isActive
+                    onMouseUp={(e) => e.currentTarget.blur()}
+                    className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35 dark:focus-visible:ring-[#141414]/35 ${isActive
                       ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
                       : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
                       }`}
@@ -194,9 +196,10 @@ export default function Navigation() {
             <button
               type="button"
               onClick={toggleTheme}
+              onMouseUp={(e) => e.currentTarget.blur()}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] transition-all shadow-sm shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35 dark:focus-visible:ring-[#141414]/35 transition-all shadow-sm shrink-0 cursor-pointer"
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4 transition-transform duration-300" />
@@ -210,8 +213,9 @@ export default function Navigation() {
               href="https://linkedin.com/in/rawat-priyanshu"
               target="_blank"
               rel="noopener noreferrer"
+              onMouseUp={(e) => e.currentTarget.blur()}
               aria-label="LinkedIn Profile"
-              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-xs font-medium text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] transition-all shadow-sm shrink-0"
+              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-xs font-medium text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35 dark:focus-visible:ring-[#141414]/35 transition-all shadow-sm shrink-0"
             >
               <LinkedinFilledIcon className="w-3.5 h-3.5 text-[#a8a7a3] dark:text-[#5b5a57]" />
               <span>LinkedIn</span>
@@ -220,8 +224,9 @@ export default function Navigation() {
             {/* Primary Monochrome CTA */}
             <button
               onClick={handleDownload}
+              onMouseUp={(e) => e.currentTarget.blur()}
               disabled={downloadState === 'loading'}
-              className="inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl text-xs font-semibold text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl text-xs font-semibold text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35 dark:focus-visible:ring-[#141414]/35 transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
             >
               {downloadState === 'loading' ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -236,7 +241,8 @@ export default function Navigation() {
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] text-[#a8a7a3] hover:text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:text-[#5b5a57] dark:hover:text-[#141414] flex items-center justify-center"
+              onMouseUp={(e) => e.currentTarget.blur()}
+              className="md:hidden w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] text-[#a8a7a3] hover:text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:text-[#5b5a57] dark:hover:text-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35 dark:focus-visible:ring-[#141414]/35 flex items-center justify-center"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}

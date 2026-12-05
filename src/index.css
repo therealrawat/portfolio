@@ -68,6 +68,11 @@ html.dark {
     cursor: pointer;
   }
 
+  a:focus:not(:focus-visible),
+  button:focus:not(:focus-visible) {
+    outline: none;
+  }
+
   ::selection {
     background: rgba(var(--sc-ink-rgb), 0.16);
     color: var(--sc-ink);
