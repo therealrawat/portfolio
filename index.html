@@ -23,10 +23,14 @@
     (function () {
       try {
         var t = localStorage.getItem('portfolio-theme');
-        if (t === 'dark') {
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = t === 'dark' || t === 'light' ? t : (prefersDark ? 'dark' : 'light');
+        if (resolved === 'dark') {
           document.documentElement.classList.add('dark');
-          document.documentElement.style.colorScheme = 'dark';
+        } else {
+          document.documentElement.classList.remove('dark');
         }
+        document.documentElement.style.colorScheme = resolved;
       } catch (e) {}
     })();
   </script>
