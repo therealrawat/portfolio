@@ -13,7 +13,7 @@ export default function SpotlightCard({
   children,
   className = '',
   contentClassName = '',
-  spotlightColor = 'rgba(20, 20, 20, 0.05)',
+  spotlightColor = 'rgba(var(--sc-ink-rgb), 0.06)',
   spotlightSize = 340,
   onClick,
 }: SpotlightCardProps) {
@@ -45,14 +45,14 @@ export default function SpotlightCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
-      className={`relative overflow-hidden rounded-2xl border border-[#deddd8] bg-[#eeede9]/85 backdrop-blur-md transition-all duration-300 hover:border-[#141414]/35 hover:bg-[#eeede9] hover:shadow-[0_12px_32px_rgba(20,20,20,0.06)] ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--sc-surface)]/85 backdrop-blur-md transition-all duration-300 hover:border-[var(--sc-ink)]/35 hover:bg-[var(--sc-surface)] hover:shadow-[0_12px_32px_rgba(var(--sc-ink-rgb),0.08)] ${className}`}
     >
       {/* Border Glow Spotlight */}
       <div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 z-10"
         style={{
           opacity,
-          background: `radial-gradient(${spotlightSize * 0.7}px circle at ${position.x}px ${position.y}px, rgba(20, 20, 20, 0.25), transparent 70%)`,
+          background: `radial-gradient(${spotlightSize * 0.7}px circle at ${position.x}px ${position.y}px, rgba(var(--sc-ink-rgb), 0.28), transparent 70%)`,
           mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           WebkitMaskComposite: 'xor',

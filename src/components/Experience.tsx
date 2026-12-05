@@ -68,12 +68,12 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" className="py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 bg-[#f7f4f0] relative">
+    <section id="experience" className="py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 bg-[var(--sc-canvas)] relative transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Column */}
           <div className="lg:col-span-4 lg:sticky lg:top-36 self-start">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-tight text-[#141414] leading-[1.08]">
+            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-tight text-[var(--sc-ink)] leading-[1.08]">
               My work<br />experience
             </h2>
           </div>
@@ -88,32 +88,32 @@ export default function Experience() {
                     {/* Timeline Node & Dashed Line */}
                     <div className="flex flex-col items-center shrink-0">
                       {/* Concentric Node Circle */}
-                      <div className="w-[22px] h-[22px] rounded-full border-2 border-[#141414]/80 bg-[#f7f4f0] flex items-center justify-center shrink-0 mt-1.5 transition-transform duration-300 group-hover:scale-110 group-hover:border-[#141414]">
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#141414]" />
+                      <div className="w-[22px] h-[22px] rounded-full border-2 border-[var(--sc-ink)]/80 bg-[var(--sc-canvas)] flex items-center justify-center shrink-0 mt-1.5 transition-transform duration-300 group-hover:scale-110 group-hover:border-[var(--sc-ink)]">
+                        <div className="w-2.5 h-2.5 rounded-full bg-[var(--sc-ink)]" />
                       </div>
                       {/* Vertical Dashed Line */}
-                      <div className="w-0 flex-1 border-l border-dashed border-[#deddd8] my-2.5" />
+                      <div className="w-0 flex-1 border-l border-dashed border-[var(--line)] my-2.5" />
                     </div>
 
                     {/* Content */}
                     <div className="pb-16 sm:pb-20 flex-1 pt-0.5">
-                      <h3 className="text-2xl sm:text-3xl font-semibold text-[#141414] tracking-tight">
+                      <h3 className="text-2xl sm:text-3xl font-semibold text-[var(--sc-ink)] tracking-tight">
                         {exp.company}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-[#5b5a57] mt-2 mb-6 flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <strong className="text-[#141414] font-semibold">{exp.role}</strong>
-                        <span className="text-[#deddd8] select-none">•</span>
+                      <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] mt-2 mb-6 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <strong className="text-[var(--sc-ink)] font-semibold">{exp.role}</strong>
+                        <span className="text-[var(--line)] select-none">•</span>
                         <span>{exp.location}</span>
-                        <span className="text-[#deddd8] select-none">•</span>
+                        <span className="text-[var(--line)] select-none">•</span>
                         <span>{exp.period}</span>
                       </p>
 
                       <div className="space-y-4">
                         {exp.bullets.map((bullet, bIdx) => (
                           <div key={bIdx} className="flex items-start gap-3">
-                            <span className="text-[#5b5a57] select-none mt-1 leading-none text-base">•</span>
-                            <p className="text-sm sm:text-[15px] text-[#5b5a57] leading-relaxed font-light">
+                            <span className="text-[var(--sc-ink-soft)] select-none mt-1 leading-none text-base">•</span>
+                            <p className="text-sm sm:text-[15px] text-[var(--sc-ink-soft)] leading-relaxed font-light">
                               {bullet}
                             </p>
                           </div>
@@ -131,8 +131,8 @@ export default function Experience() {
                             >
                               {exp.moreBullets.map((bullet, bIdx) => (
                                 <div key={`more-${bIdx}`} className="flex items-start gap-3">
-                                  <span className="text-[#5b5a57] select-none mt-1 leading-none text-base">•</span>
-                                  <p className="text-sm sm:text-[15px] text-[#5b5a57] leading-relaxed font-light">
+                                  <span className="text-[var(--sc-ink-soft)] select-none mt-1 leading-none text-base">•</span>
+                                  <p className="text-sm sm:text-[15px] text-[var(--sc-ink-soft)] leading-relaxed font-light">
                                     {bullet}
                                   </p>
                                 </div>
@@ -147,7 +147,7 @@ export default function Experience() {
                             <button
                               type="button"
                               onClick={() => toggleExpand(index)}
-                              className="text-xs sm:text-sm text-[#5b5a57] hover:text-[#141414] transition-colors cursor-pointer inline-flex items-center gap-1 font-normal select-none"
+                              className="text-xs sm:text-sm text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors cursor-pointer inline-flex items-center gap-1 font-normal select-none"
                             >
                               {isExpanded ? 'Hide' : 'Read more...'}
                             </button>

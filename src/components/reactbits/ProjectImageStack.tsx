@@ -50,14 +50,14 @@ export default function ProjectImageStack({ images, title }: ProjectImageStackPr
       onMouseEnter={() => setIsHovered(true)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full h-52 sm:h-60 rounded-xl bg-[#e3e2dd] border border-[#deddd8] flex items-center justify-center overflow-hidden p-3 select-none perspective-[1000px]"
+      className="relative w-full h-52 sm:h-60 rounded-xl bg-[var(--surface-strong)] border border-[var(--line)] flex items-center justify-center overflow-hidden p-3 select-none perspective-[1000px]"
       style={{
-        background: 'radial-gradient(ellipse at 50% 25%, rgba(255,255,255,0.45) 0%, rgba(227,226,221,0.95) 100%)',
+        background: 'radial-gradient(ellipse at 50% 25%, rgba(var(--sc-ink-rgb), 0.03) 0%, var(--surface-strong) 100%)',
       }}
     >
       {/* Subtle Ambient Glow */}
       <div
-        className={`pointer-events-none absolute inset-0 bg-[#141414]/[0.03] blur-2xl transition-opacity duration-500 ${
+        className={`pointer-events-none absolute inset-0 bg-[var(--sc-ink)]/[0.03] blur-2xl transition-opacity duration-500 ${
           isHovered ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -79,7 +79,7 @@ export default function ProjectImageStack({ images, title }: ProjectImageStackPr
             opacity: isHovered ? 0.95 : 0.78,
           }}
           transition={springConfig}
-          className="absolute top-2 left-2 sm:left-3 w-[50%] h-[72%] rounded-lg overflow-hidden border border-[#deddd8] bg-[#eeede9] shadow-md shadow-black/15 z-10"
+          className="absolute top-2 left-2 sm:left-3 w-[50%] h-[72%] rounded-lg overflow-hidden border border-[var(--line)] bg-[var(--sc-surface)] shadow-md shadow-black/20 z-10"
         >
           <img
             src={images[0]}
@@ -87,7 +87,7 @@ export default function ProjectImageStack({ images, title }: ProjectImageStackPr
             className="w-full h-full object-cover filter brightness-95 transition-all duration-300"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
         </motion.div>
 
         {/* 2. Back-Right Card (Side-by-side upper right) */}
@@ -99,7 +99,7 @@ export default function ProjectImageStack({ images, title }: ProjectImageStackPr
             opacity: isHovered ? 0.95 : 0.78,
           }}
           transition={springConfig}
-          className="absolute top-2 right-2 sm:right-3 w-[50%] h-[72%] rounded-lg overflow-hidden border border-[#deddd8] bg-[#eeede9] shadow-md shadow-black/15 z-10"
+          className="absolute top-2 right-2 sm:right-3 w-[50%] h-[72%] rounded-lg overflow-hidden border border-[var(--line)] bg-[var(--sc-surface)] shadow-md shadow-black/20 z-10"
         >
           <img
             src={images[2]}
@@ -107,7 +107,7 @@ export default function ProjectImageStack({ images, title }: ProjectImageStackPr
             className="w-full h-full object-cover filter brightness-95 transition-all duration-300"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
         </motion.div>
 
         {/* 3. Center-Foreground Card (Lower-middle overlapping both background cards) */}
@@ -117,7 +117,7 @@ export default function ProjectImageStack({ images, title }: ProjectImageStackPr
             scale: isHovered ? 1.03 : 1,
           }}
           transition={springConfig}
-          className="absolute bottom-1 left-1/2 -translate-x-1/2 w-[66%] sm:w-[62%] h-[78%] rounded-xl overflow-hidden border border-[#141414]/15 group-hover:border-[#141414]/40 bg-[#f7f4f0] shadow-xl shadow-black/20 z-20 transition-colors duration-300"
+          className="absolute bottom-1 left-1/2 -translate-x-1/2 w-[66%] sm:w-[62%] h-[78%] rounded-xl overflow-hidden border border-[var(--sc-ink)]/15 group-hover:border-[var(--sc-ink)]/40 bg-[var(--sc-canvas)] shadow-xl shadow-black/25 z-20 transition-colors duration-300"
         >
           <img
             src={images[1]}

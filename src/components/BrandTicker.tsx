@@ -102,19 +102,19 @@ export default function BrandTicker() {
   const marqueeItems = [...brands, ...brands, ...brands];
 
   return (
-    <section className="py-14 bg-[#f7f4f0] relative overflow-hidden select-none">
+    <section className="py-14 bg-[var(--sc-canvas)] relative overflow-hidden select-none transition-colors duration-300">
       {/* Header Label */}
       <div className="max-w-7xl mx-auto px-8 mb-8 text-center">
-        <div className="flex items-center justify-center gap-4 text-[10px] uppercase tracking-[0.4em] text-[#5b5a57] font-bold">
-          <span className="w-8 md:w-16 h-[1px] bg-[#deddd8]" />
+        <div className="flex items-center justify-center gap-4 text-[10px] uppercase tracking-[0.4em] text-[var(--sc-ink-soft)] font-bold">
+          <span className="w-8 md:w-16 h-[1px] bg-[var(--line)]" />
           <span>Companies & Client Projects Contributed To</span>
-          <span className="w-8 md:w-16 h-[1px] bg-[#deddd8]" />
+          <span className="w-8 md:w-16 h-[1px] bg-[var(--line)]" />
         </div>
       </div>
 
       {/* Gradient Fades for Infinite Edge Blend */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-[#f7f4f0] via-[#f7f4f0]/85 to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-[#f7f4f0] via-[#f7f4f0]/85 to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-[var(--sc-canvas)] via-[var(--sc-canvas)]/85 to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-[var(--sc-canvas)] via-[var(--sc-canvas)]/85 to-transparent z-10 pointer-events-none" />
 
       {/* Ticker Track */}
       <div className="flex overflow-hidden">
@@ -132,23 +132,23 @@ export default function BrandTicker() {
             return (
               <div
                 key={`${brand.name}-${idx}`}
-                className="group flex items-center gap-4 px-6 py-3.5 rounded-xl border border-[#deddd8] bg-[#eeede9]/90 hover:border-[#141414]/40 hover:bg-[#e3e2dd] hover:shadow-[0_8px_24px_rgba(20,20,20,0.06)] transition-all duration-300 cursor-default shrink-0"
+                className="group flex items-center gap-4 px-6 py-3.5 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)]/90 hover:border-[var(--sc-ink)]/40 hover:bg-[var(--surface-strong)] hover:shadow-[0_8px_24px_rgba(var(--sc-ink-rgb),0.06)] transition-all duration-300 cursor-default shrink-0"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#f7f4f0] border border-[#deddd8] flex items-center justify-center p-2 group-hover:border-[#141414]/35 transition-all duration-300">
-                  <span className="w-full h-full text-[#5b5a57] group-hover:text-[#141414] transition-colors">
+                <div className="w-8 h-8 rounded-lg bg-[var(--sc-canvas)] border border-[var(--line)] flex items-center justify-center p-2 group-hover:border-[var(--sc-ink)]/35 transition-all duration-300">
+                  <span className="w-full h-full text-[var(--sc-ink-soft)] group-hover:text-[var(--sc-ink)] transition-colors">
                     <Icon />
                   </span>
                 </div>
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black tracking-widest text-[#141414] uppercase transition-colors">
+                    <span className="text-xs font-black tracking-widest text-[var(--sc-ink)] uppercase transition-colors">
                       {brand.name}
                     </span>
-                    <span className="text-[8px] uppercase tracking-wider text-[#5b5a57] px-1.5 py-0.5 rounded-lg border border-[#deddd8] font-bold group-hover:border-[#141414]/30 group-hover:text-[#141414]">
+                    <span className="text-[8px] uppercase tracking-wider text-[var(--sc-ink-soft)] px-1.5 py-0.5 rounded-lg border border-[var(--line)] font-bold group-hover:border-[var(--sc-ink)]/30 group-hover:text-[var(--sc-ink)]">
                       {brand.type}
                     </span>
                   </div>
-                  <span className="text-[9px] uppercase tracking-wider text-[#5b5a57] group-hover:text-[#141414] font-bold transition-colors">
+                  <span className="text-[9px] uppercase tracking-wider text-[var(--sc-ink-soft)] group-hover:text-[var(--sc-ink)] font-bold transition-colors">
                     {brand.role}
                   </span>
                 </div>

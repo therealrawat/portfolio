@@ -16,8 +16,8 @@ export default function ShinyText({
   return (
     <span
       className={`inline-block bg-clip-text text-transparent ${disabled
-        ? 'text-[#141414]'
-        : 'animate-shine bg-[linear-gradient(110deg,#5b5a57,45%,#141414,55%,#5b5a57)] bg-[length:250%_100%]'
+        ? 'text-[var(--sc-ink)]'
+        : 'animate-shine bg-[linear-gradient(110deg,var(--sc-ink-soft),45%,var(--sc-ink),55%,var(--sc-ink-soft))] bg-[length:250%_100%]'
         } ${className}`}
       style={{
         animationDuration,

@@ -49,7 +49,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen relative transition-colors duration-500 bg-[#f7f4f0] selection:bg-[#141414]/15 selection:text-[#141414] text-[#141414]">
+    <div className="min-h-screen relative transition-colors duration-300 bg-[var(--sc-canvas)] selection:bg-[var(--sc-ink)]/15 selection:text-[var(--sc-ink)] text-[var(--sc-ink)]">
       {/* Preloader */}
       {loading && <Preloader />}
 
@@ -93,7 +93,7 @@ export default function App() {
         <Suspense
           fallback={
             <div
-              className="fixed bottom-8 right-8 z-50 w-16 h-16 rounded-full bg-[#eeede9] border border-[#deddd8] pointer-events-none motion-safe:animate-pulse"
+              className="fixed bottom-8 right-8 z-50 w-16 h-16 rounded-full bg-[var(--sc-surface)] border border-[var(--line)] pointer-events-none motion-safe:animate-pulse"
               aria-hidden
             />
           }

@@ -8,7 +8,7 @@ export function TypeScriptIcon(props: IconProps) {
       <rect width="24" height="24" rx="4" fill="currentColor" fillOpacity="0.9" />
       <path
         d="M13.8 17.2c.6.4 1.4.7 2.3.7 1.3 0 2.1-.7 2.1-1.6 0-1-.6-1.5-2.1-2.1-2-.8-3.3-1.8-3.3-3.6 0-2 1.6-3.5 4.1-3.5 1.1 0 2 .3 2.7.7l-.7 1.7c-.6-.4-1.3-.6-2-.6-1.3 0-1.9.7-1.9 1.5 0 .9.6 1.4 2.2 2 2.1.8 3.3 1.9 3.3 3.7 0 2.1-1.6 3.6-4.4 3.6-1.3 0-2.4-.3-3.1-.8l.7-1.7zm-4-8.5v10.3H7.6V8.7H4.2V7.1h9.1v1.6H9.8z"
-        fill="#f7f4f0"
+        fill="var(--sc-canvas)"
       />
     </svg>
   );
@@ -38,7 +38,7 @@ export function ThreeJsIcon(props: IconProps) {
 export function NextJsIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className="w-4 h-4" {...props}>
-      <circle cx="12" cy="12" r="11" fill="#f7f4f0" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="12" cy="12" r="11" fill="var(--sc-canvas)" stroke="currentColor" strokeWidth="1.2" />
       <path
         d="M8.5 7.5v9h2.2v-5.2l5.4 5.2h2.4V7.5h-2.2v5.1L10.9 7.5H8.5z"
         fill="currentColor"
@@ -57,7 +57,7 @@ export function AngularIcon(props: IconProps) {
       />
       <path
         d="M12 4.6l5.7 12.8h-2.1l-1.1-2.9h-5l-1.1 2.9H6.3L12 4.6zm-1.8 8.1h3.6L12 7.8l-1.8 4.9z"
-        fill="#f7f4f0"
+        fill="var(--sc-canvas)"
       />
     </svg>
   );
@@ -93,7 +93,7 @@ export function WebGLIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className="w-4 h-4" {...props}>
       <path d="M2.5 19.5L12 3l9.5 16.5H2.5z" fill="currentColor" fillOpacity="0.9" />
-      <path d="M12 6.8l6.2 10.7H5.8L12 6.8z" fill="#f7f4f0" />
+      <path d="M12 6.8l6.2 10.7H5.8L12 6.8z" fill="var(--sc-canvas)" />
       <path d="M12 9.5l3.8 6.5H8.2L12 9.5z" fill="currentColor" />
     </svg>
   );
@@ -105,7 +105,7 @@ export function DotNetIcon(props: IconProps) {
       <circle cx="12" cy="12" r="10.5" fill="currentColor" fillOpacity="0.9" />
       <path
         d="M6 15.5V8.5h2.2l2.8 4.2V8.5h1.8v7h-2.1l-2.9-4.3v4.3H6zm8.8-5h2.5v1.6h-2.5v1.8h2.8v1.6H13V8.5h4.6v1.6h-2.8v.4zm3.8 5v-1.6h1.6v1.6h-1.6z"
-        fill="#f7f4f0"
+        fill="var(--sc-canvas)"
       />
     </svg>
   );
@@ -133,7 +133,7 @@ export function FastApiIcon(props: IconProps) {
       <circle cx="12" cy="12" r="10.5" fill="currentColor" fillOpacity="0.9" />
       <path
         d="M12.5 4.5L6.5 13.5h4.5l-1 6 7-9.5h-4.5z"
-        fill="#f7f4f0"
+        fill="var(--sc-canvas)"
       />
     </svg>
   );
@@ -149,7 +149,7 @@ export function NodeJsIcon(props: IconProps) {
       />
       <path
         d="M12 5.5l5.6 3.2v6.5L12 18.5l-5.6-3.3V8.7L12 5.5z"
-        fill="#f7f4f0"
+        fill="var(--sc-canvas)"
       />
       <path
         d="M10 9.5v3.8c0 .8.6 1.4 1.4 1.4s1.4-.6 1.4-1.4v-3.8h1.4v3.8c0 1.6-1.2 2.8-2.8 2.8s-2.8-1.2-2.8-2.8V9.5H10z"
@@ -255,7 +255,7 @@ export function SqlServerIcon(props: IconProps) {
       <ellipse cx="12" cy="6" rx="8" ry="3" fill="currentColor" />
       <path
         d="M4 10c0 1.7 3.6 3 8 3s8-1.3 8-3v2c0 1.7-3.6 3-8 3s-8-1.3-8-3v-2zm0 4c0 1.7 3.6 3 8 3s8-1.3 8-3v2c0 1.7-3.6 3-8 3s-8-1.3-8-3v-2z"
-        fill="#f7f4f0"
+        fill="var(--sc-canvas)"
         fillOpacity="0.55"
       />
     </svg>
@@ -279,7 +279,7 @@ export function GsapIcon(props: IconProps) {
       <circle cx="12" cy="12" r="10.5" fill="currentColor" fillOpacity="0.9" />
       <path
         d="M8.5 7.5c-2.2 0-3.5 1.5-3.5 3.5 0 2.2 1.6 3.5 3.8 3.5 1.4 0 2.3-.5 2.9-1.1v-1.8H9v-1.4h4.4v4.2c-1.2 1.1-2.8 1.7-4.7 1.7-3.2 0-5.5-2.2-5.5-5.1 0-2.9 2.1-5.1 5.3-5.1 1.8 0 3.2.6 4.2 1.6l-1.1 1.2c-.8-.8-1.8-1.2-3.1-1.2z"
-        fill="#f7f4f0"
+        fill="var(--sc-canvas)"
       />
     </svg>
   );

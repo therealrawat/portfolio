@@ -38,28 +38,28 @@ const realTestimonials: Testimonial[] = [
 function TestimonialCard({ item }: { item: Testimonial }) {
   return (
     <SpotlightCard
-      spotlightColor="rgba(20, 20, 20, 0.05)"
+      spotlightColor="rgba(var(--sc-ink-rgb), 0.06)"
       spotlightSize={280}
       className="p-6 md:p-7 flex flex-col justify-between group cursor-default transition-all duration-300"
     >
       {/* Quote Body */}
-      <p className="text-sm md:text-[15px] font-normal text-[#5b5a57] leading-relaxed mb-6 group-hover:text-[#141414] transition-colors">
+      <p className="text-sm md:text-[15px] font-normal text-[var(--sc-ink-soft)] leading-relaxed mb-6 group-hover:text-[var(--sc-ink)] transition-colors">
         &ldquo;{item.quote}&rdquo;
       </p>
 
       {/* Author Row */}
       <div className="flex items-center gap-3.5 pt-1">
         {/* Avatar Monogram */}
-        <div className="w-10 h-10 rounded-full bg-[#f7f4f0] border border-[#deddd8] flex items-center justify-center font-mono font-bold text-xs text-[#141414] shrink-0">
+        <div className="w-10 h-10 rounded-full bg-[var(--sc-canvas)] border border-[var(--line)] flex items-center justify-center font-mono font-bold text-xs text-[var(--sc-ink)] shrink-0">
           {item.initials}
         </div>
 
         {/* Name & Title */}
         <div className="flex flex-col min-w-0">
-          <span className="text-sm font-bold text-[#141414] tracking-tight truncate transition-colors">
+          <span className="text-sm font-bold text-[var(--sc-ink)] tracking-tight truncate transition-colors">
             {item.name}
           </span>
-          <span className="text-xs text-[#5b5a57] truncate">
+          <span className="text-xs text-[var(--sc-ink-soft)] truncate">
             {item.title}
           </span>
         </div>
@@ -80,15 +80,15 @@ export default function Testimonials() {
   const col2Items = [...col2, ...col2];
 
   return (
-    <section id="testimonials" className="py-32 px-6 md:px-16 bg-[#f7f4f0] relative overflow-hidden">
+    <section id="testimonials" className="py-32 px-6 md:px-16 bg-[var(--sc-canvas)] relative overflow-hidden transition-colors duration-300">
       <div className="max-w-6xl mx-auto relative z-10">
         {/* 2-Column Marquee Stage (Column 1 flows Up, Column 2 flows Down) */}
         <div className="relative h-[580px] md:h-[620px] overflow-hidden">
           {/* Top Fade Gradient Mask */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-36 bg-gradient-to-b from-[#f7f4f0] via-[#f7f4f0]/85 to-transparent z-20" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-36 bg-gradient-to-b from-[var(--sc-canvas)] via-[var(--sc-canvas)]/85 to-transparent z-20" />
 
           {/* Bottom Fade Gradient Mask */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-36 bg-gradient-to-t from-[#f7f4f0] via-[#f7f4f0]/85 to-transparent z-20" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 md:h-36 bg-gradient-to-t from-[var(--sc-canvas)] via-[var(--sc-canvas)]/85 to-transparent z-20" />
 
           {/* Columns Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 h-full max-w-5xl mx-auto">

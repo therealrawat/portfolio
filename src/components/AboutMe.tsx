@@ -71,7 +71,7 @@ const STORY_CHAPTERS: StoryChapter[] = [
 
 export default function AboutMe() {
   return (
-    <div className="min-h-screen bg-[#f7f4f0] text-[#141414] relative selection:bg-[#141414]/15 selection:text-[#141414]">
+    <div className="min-h-screen bg-[var(--sc-canvas)] text-[var(--sc-ink)] relative selection:bg-[var(--sc-ink)]/15 selection:text-[var(--sc-ink)] transition-colors duration-300">
       {/* Full-screen 3D Lanyard Hero hanging directly from the very top of the screen */}
       <div className="w-full h-screen relative z-10">
         <Lanyard
@@ -102,18 +102,18 @@ export default function AboutMe() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-8"
         >
-          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[#5b5a57] font-bold">
-            <span className="w-10 h-[1px] bg-[#deddd8]" />
+          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[var(--sc-ink-soft)] font-bold">
+            <span className="w-10 h-[1px] bg-[var(--line)]" />
             The quick version
           </div>
 
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#141414] tracking-tight leading-[1.05]">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[var(--sc-ink)] tracking-tight leading-[1.05]">
             Hey, I'm Priyanshu.
           </h2>
 
-          <div className="space-y-6 text-lg sm:text-xl md:text-2xl text-[#5b5a57] font-light leading-relaxed">
+          <div className="space-y-6 text-lg sm:text-xl md:text-2xl text-[var(--sc-ink-soft)] font-light leading-relaxed">
             <p>
-              I've been fascinated by how things work on the web for as long as I can remember. These days I'm a <span className="text-[#141414] font-normal">Senior Software Engineer</span>  at TestingXperts. After hours, I partner with founders and businesses to design, validate, and build web apps from scratch.
+              I've been fascinated by how things work on the web for as long as I can remember. These days I'm a <span className="text-[var(--sc-ink)] font-normal">Senior Software Engineer</span>  at TestingXperts. After hours, I partner with founders and businesses to design, validate, and build web apps from scratch.
             </p>
             <p>
               In my spare time I build small things online, write, and help people pressure-test their product ideas before they spend a year building the wrong thing. I also post the odd thing on{' '}
@@ -121,7 +121,7 @@ export default function AboutMe() {
                 href="https://youtube.com/@lowwhiskey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/yt inline-flex items-center gap-0.5 text-[#141414] font-normal underline underline-offset-4 decoration-[#deddd8] hover:decoration-[#141414] transition-all"
+                className="group/yt inline-flex items-center gap-0.5 text-[var(--sc-ink)] font-normal underline underline-offset-4 decoration-[var(--line)] hover:decoration-[var(--sc-ink)] transition-all"
               >
                 <span>You Tube</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover/yt:translate-x-0.5 group-hover/yt:-translate-y-0.5" />
@@ -140,10 +140,10 @@ export default function AboutMe() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-20 sm:mb-28 border-t border-[#deddd8] pt-16 sm:pt-20"
+          className="mb-20 sm:mb-28 border-t border-[var(--line)] pt-16 sm:pt-20"
         >
-          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[#5b5a57] font-bold mb-4">
-            <span className="w-10 h-[1px] bg-[#deddd8]" />
+          <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-[var(--sc-ink-soft)] font-bold mb-4">
+            <span className="w-10 h-[1px] bg-[var(--line)]" />
             The Long Version
           </div>
         </motion.div>
@@ -164,16 +164,16 @@ export default function AboutMe() {
               >
                 {/* Text Column */}
                 <div className={`space-y-5 ${isEven ? 'md:order-2' : 'md:order-1'}`}>
-                  <div className="inline-flex items-center gap-2 text-[10px] uppercase font-mono tracking-widest text-[#5b5a57] font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-[#141414]" />
+                  <div className="inline-flex items-center gap-2 text-[10px] uppercase font-mono tracking-widest text-[var(--sc-ink-soft)] font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-[var(--sc-ink)]" />
                     {chapter.badge}
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#141414] tracking-tight leading-[1.15]">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[var(--sc-ink)] tracking-tight leading-[1.15]">
                     {chapter.title}
                   </h3>
 
-                  <div className="space-y-4 text-base sm:text-lg text-[#5b5a57] font-light leading-relaxed">
+                  <div className="space-y-4 text-base sm:text-lg text-[var(--sc-ink-soft)] font-light leading-relaxed">
                     {chapter.content.map((p, pIdx) => (
                       <p key={pIdx}>{p}</p>
                     ))}
@@ -185,7 +185,7 @@ export default function AboutMe() {
                           You can check out some of my{' '}
                           <button
                             onClick={() => navigateTo('projects')}
-                            className="text-[#141414] font-normal underline underline-offset-4 decoration-[#deddd8] hover:decoration-[#141414] transition-all cursor-pointer"
+                            className="text-[var(--sc-ink)] font-normal underline underline-offset-4 decoration-[var(--line)] hover:decoration-[var(--sc-ink)] transition-all cursor-pointer"
                           >
                             past work here
                           </button>
@@ -194,7 +194,7 @@ export default function AboutMe() {
                             href="https://linkedin.com/in/rawat-priyanshu"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 text-[#141414] font-normal underline underline-offset-4 decoration-[#deddd8] hover:decoration-[#141414] transition-all"
+                            className="inline-flex items-center gap-0.5 text-[var(--sc-ink)] font-normal underline underline-offset-4 decoration-[var(--line)] hover:decoration-[var(--sc-ink)] transition-all"
                           >
                             <span>LinkedIn</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -202,7 +202,7 @@ export default function AboutMe() {
                           . Have an idea you want to bring to life?{' '}
                           <a
                             href="mailto:priyanshurawat.business@gmail.com"
-                            className="text-[#141414] font-medium underline underline-offset-4 decoration-[#deddd8] hover:decoration-[#141414] transition-all"
+                            className="text-[var(--sc-ink)] font-medium underline underline-offset-4 decoration-[var(--line)] hover:decoration-[var(--sc-ink)] transition-all"
                           >
                             Let&apos;s talk and get it built
                           </a>
@@ -212,7 +212,7 @@ export default function AboutMe() {
                         <div className="pt-4 flex flex-wrap items-center gap-3">
                           <a
                             href="mailto:priyanshurawat.business@gmail.com"
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#141414] hover:bg-[#141414]/90 text-[#f8f7f4] text-xs sm:text-sm font-semibold transition-all shadow-[0_4px_14px_rgba(20,20,20,0.12)] hover:shadow-[0_6px_20px_rgba(20,20,20,0.18)] hover:-translate-y-0.5 cursor-pointer"
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--sc-accent)] hover:opacity-90 text-[var(--sc-accent-ink)] text-xs sm:text-sm font-semibold transition-all shadow-[0_4px_14px_rgba(var(--sc-ink-rgb),0.12)] hover:-translate-y-0.5 cursor-pointer"
                           >
                             <Mail className="w-4 h-4" />
                             <span>Let&apos;s Talk &amp; Build</span>
@@ -220,7 +220,7 @@ export default function AboutMe() {
 
                           <button
                             onClick={() => navigateTo('projects')}
-                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[#deddd8] hover:border-[#141414] bg-[#eeede9] hover:bg-[#e3e2dd] text-[#141414] text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer"
+                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--line)] hover:border-[var(--sc-ink)] bg-[var(--sc-surface)] hover:bg-[var(--surface-strong)] text-[var(--sc-ink)] text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer"
                           >
                             <span>Explore Projects</span>
                             <ArrowUpRight className="w-4 h-4" />
@@ -235,7 +235,7 @@ export default function AboutMe() {
                 <div className={`${isEven ? 'md:order-1' : 'md:order-2'}`}>
                   <div className="relative group mx-auto max-w-[480px]">
                     {/* Doodle Card Container */}
-                    <div className="relative rounded-3xl overflow-hidden bg-[#eeede9] border border-[#deddd8] shadow-[0_8px_30px_rgba(20,20,20,0.04)] p-4 sm:p-6 transition-all duration-500 group-hover:border-[#141414]/30 group-hover:shadow-[0_16px_40px_rgba(20,20,20,0.08)]">
+                    <div className="relative rounded-3xl overflow-hidden bg-[var(--sc-surface)] border border-[var(--line)] shadow-[0_8px_30px_rgba(var(--sc-ink-rgb),0.04)] p-4 sm:p-6 transition-all duration-500 group-hover:border-[var(--sc-ink)]/30 group-hover:shadow-[0_16px_40px_rgba(var(--sc-ink-rgb),0.08)]">
                       <img
                         src={chapter.image}
                         alt={chapter.imageAlt}

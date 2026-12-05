@@ -19,7 +19,7 @@ export default function DecryptedText({
   animateOn = 'view',
   revealDirection = 'start',
   className = '',
-  encryptedClassName = 'text-[#5b5a57]',
+  encryptedClassName = 'text-[var(--sc-ink-soft)]',
 }: DecryptedTextProps) {
   const [displayText, setDisplayText] = useState(text);
   const [isHovered, setIsHovered] = useState(false);

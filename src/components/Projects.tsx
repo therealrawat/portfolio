@@ -67,21 +67,21 @@ const projects: Project[] = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-32 px-6 md:px-20 relative bg-[#f7f4f0]">
+    <section id="projects" className="py-32 px-6 md:px-20 relative bg-[var(--sc-canvas)] transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         {/* Header & 'More Projects' Button */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[#5b5a57] mb-4 font-bold">
-              <span className="w-12 h-[1px] bg-[#deddd8]" />
+            <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-[var(--sc-ink-soft)] mb-4 font-bold">
+              <span className="w-12 h-[1px] bg-[var(--line)]" />
               Engineering Portfolio
             </div>
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#141414] tracking-tighter">
+            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black text-[var(--sc-ink)] tracking-tighter">
               <DecryptedText
                 text="SELECTED PROJECTS."
                 speed={35}
                 maxIterations={8}
-                encryptedClassName="text-[#5b5a57]"
+                encryptedClassName="text-[var(--sc-ink-soft)]"
               />
             </h2>
           </div>
@@ -89,7 +89,7 @@ export default function Projects() {
           {/* More Projects Button */}
           <button
             onClick={() => navigateTo('projects')}
-            className="self-start md:self-end group inline-flex items-center gap-2.5 px-6 py-3 bg-[#141414] text-[#f8f7f4] text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-300 hover:bg-[#141414]/90 hover:shadow-[0_8px_24px_rgba(20,20,20,0.16)] shrink-0 cursor-pointer"
+            className="self-start md:self-end group inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-300 hover:opacity-90 hover:shadow-[0_8px_24px_rgba(var(--sc-ink-rgb),0.16)] shrink-0 cursor-pointer"
           >
             <span>More Projects</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -119,7 +119,7 @@ export default function Projects() {
                   className="block h-full group"
                 >
                   <SpotlightCard
-                    spotlightColor="rgba(20, 20, 20, 0.05)"
+                    spotlightColor="rgba(var(--sc-ink-rgb), 0.06)"
                     spotlightSize={340}
                     className="p-5 sm:p-6 flex flex-col justify-between h-full cursor-pointer"
                   >
@@ -131,14 +131,14 @@ export default function Projects() {
 
                       {/* Title & Diagonal Arrow */}
                       <div className="flex items-center justify-between mb-2">
-                        <h3 className="text-lg sm:text-xl font-bold text-[#141414] transition-colors">
+                        <h3 className="text-lg sm:text-xl font-bold text-[var(--sc-ink)] transition-colors">
                           {project.title}
                         </h3>
-                        <ArrowUpRight className="w-4 h-4 text-[#5b5a57] group-hover:text-[#141414] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                        <ArrowUpRight className="w-4 h-4 text-[var(--sc-ink-soft)] group-hover:text-[var(--sc-ink)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
 
                       {/* Clean 2-Line Description */}
-                      <p className="text-[#5b5a57] text-xs sm:text-[13px] leading-relaxed font-light">
+                      <p className="text-[var(--sc-ink-soft)] text-xs sm:text-[13px] leading-relaxed font-light">
                         {project.description}
                       </p>
                     </div>
