@@ -23,6 +23,8 @@ export interface LanyardProps {
   elasticity?: number;
   breeze?: number;
   interactive?: boolean;
+  passthrough?: boolean;
+  extendCanvas?: boolean;
   intro?: boolean;
   className?: string;
   style?: React.CSSProperties;
@@ -744,6 +746,8 @@ export default function Lanyard({
   elasticity = 0.5,
   breeze = 0.5,
   interactive = true,
+  passthrough = false,
+  extendCanvas = false,
   intro = true,
   className = '',
   style
@@ -772,6 +776,8 @@ export default function Lanyard({
     elasticity,
     breeze,
     interactive,
+    passthrough,
+    extendCanvas,
     intro
   };
 
@@ -936,7 +942,10 @@ export default function Lanyard({
 
     const frameView = () => {
       const s = settingsRef.current;
-      const aspect = view.width / view.height;
+      // When extendCanvas is enabled, preserve 100vh Hero framing while extending the canvas downward
+      // via setViewOffset so pulling/swinging the card below Hero never clips at the section seam.
+      const fullHeight = s.extendCanvas ? Math.min(view.height, window.innerHeight || view.height) : view.height;
+      const aspect = view.width / fullHeight;
       let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
       const minimumWidth = layout.width / 0.72;
       if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
@@ -944,6 +953,11 @@ export default function Lanyard({
       camera.aspect = aspect;
       camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
       camera.lookAt(0, 0, 0);
+      if (view.height > fullHeight + 1) {
+        camera.setViewOffset(view.width, fullHeight, 0, 0, view.width, view.height);
+      } else {
+        camera.clearViewOffset();
+      }
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
@@ -977,7 +991,7 @@ export default function Lanyard({
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = '';
       }
-      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}|${s.extendCanvas ? window.innerHeight : 0}`;
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
@@ -1033,6 +1047,11 @@ export default function Lanyard({
         clampMesh.geometry = buildClampGeometry(strapScale);
       }
       canvas.style.touchAction = s.interactive ? 'pan-y' : 'auto';
+      if (s.passthrough && !sim.grab && !hovering) {
+        canvas.style.pointerEvents = 'none';
+      } else if (!s.passthrough) {
+        canvas.style.pointerEvents = 'auto';
+      }
 
       applied = { layoutKey, framingKey, imageKey, faceKey, strapColor: s.strapColor, strapScale };
       start();
@@ -1210,8 +1229,30 @@ export default function Lanyard({
       body.angular.addScaledVector(up, FLIP_SPIN * direction);
     };
 
+    const isInsideCanvas = (clientX: number, clientY: number) => {
+      const rect = canvas.getBoundingClientRect();
+      return (
+        rect.width > 0 &&
+        rect.height > 0 &&
+        clientX >= rect.left &&
+        clientX <= rect.right &&
+        clientY >= rect.top &&
+        clientY <= rect.bottom
+      );
+    };
+
+    const syncPassthroughPointer = () => {
+      if (settingsRef.current.passthrough) {
+        canvas.style.pointerEvents = sim.grab || hovering ? 'auto' : 'none';
+      }
+    };
+
     const onPointerDown = (event: PointerEvent) => {
       if (!settingsRef.current.interactive || event.button > 0) return;
+      if (settingsRef.current.passthrough && sim.grab) return;
+      const targetEl = event.target as HTMLElement | null;
+      if (settingsRef.current.passthrough && targetEl?.closest('nav')) return;
+      if (settingsRef.current.passthrough && !isInsideCanvas(event.clientX, event.clientY)) return;
       toPointer(event);
       const hit = pickCard();
       if (!hit) return;
@@ -1229,7 +1270,10 @@ export default function Lanyard({
         target: hit.point.clone()
       };
       press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
-      canvas.setPointerCapture?.(event.pointerId);
+      syncPassthroughPointer();
+      if (!settingsRef.current.passthrough) {
+        canvas.setPointerCapture?.(event.pointerId);
+      }
       setCursor('grabbing');
       event.preventDefault();
       start();
@@ -1237,6 +1281,15 @@ export default function Lanyard({
 
     const onPointerMove = (event: PointerEvent) => {
       if (!settingsRef.current.interactive) return;
+      if (settingsRef.current.passthrough && event.target === canvas && event.currentTarget === canvas) return;
+      if (!sim.grab && settingsRef.current.passthrough && !isInsideCanvas(event.clientX, event.clientY)) {
+        if (hovering) {
+          hovering = false;
+          setCursor('');
+          syncPassthroughPointer();
+        }
+        return;
+      }
       toPointer(event);
       if (sim.grab) {
         if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
@@ -1247,8 +1300,18 @@ export default function Lanyard({
         return;
       }
       if (event.pointerType === 'touch') return;
+      const targetEl = event.target as HTMLElement | null;
+      if (settingsRef.current.passthrough && targetEl?.closest('nav')) {
+        if (hovering) {
+          hovering = false;
+          setCursor('');
+          syncPassthroughPointer();
+        }
+        return;
+      }
       hovering = !!pickCard();
       setCursor(hovering ? 'grab' : '');
+      syncPassthroughPointer();
     };
 
     const onPointerUp = (event: PointerEvent) => {
@@ -1256,14 +1319,21 @@ export default function Lanyard({
       sim.grab = null;
       if (press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
       press = null;
-      canvas.releasePointerCapture?.(event.pointerId);
+      if (!settingsRef.current.passthrough) {
+        canvas.releasePointerCapture?.(event.pointerId);
+      }
       setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
+      syncPassthroughPointer();
       start();
     };
 
     const onTouchStart = (event: TouchEvent) => {
       if (!settingsRef.current.interactive || event.touches.length !== 1) return;
-      toPointer(event.touches[0]);
+      const touch = event.touches[0];
+      const targetEl = event.target as HTMLElement | null;
+      if (settingsRef.current.passthrough && targetEl?.closest('nav')) return;
+      if (settingsRef.current.passthrough && !isInsideCanvas(touch.clientX, touch.clientY)) return;
+      toPointer(touch);
       if (pickCard()) event.preventDefault();
     };
 
@@ -1278,6 +1348,31 @@ export default function Lanyard({
     canvas.addEventListener('lostpointercapture', onPointerUp);
     canvas.addEventListener('touchstart', onTouchStart, { passive: false });
     canvas.addEventListener('touchmove', onTouchMove, { passive: false });
+
+    // Window listeners allow full-hero passthrough overlays to detect card grabs/drags
+    // even when pointer-events on empty canvas regions pass through to Hero buttons/text.
+    const onWinPointerDown = (event: PointerEvent) => {
+      if (settingsRef.current.passthrough && event.target !== canvas) onPointerDown(event);
+    };
+    const onWinPointerMove = (event: PointerEvent) => {
+      if (settingsRef.current.passthrough) onPointerMove(event);
+    };
+    const onWinPointerUp = (event: PointerEvent) => {
+      if (settingsRef.current.passthrough) onPointerUp(event);
+    };
+    const onWinTouchStart = (event: TouchEvent) => {
+      if (settingsRef.current.passthrough && event.target !== canvas) onTouchStart(event);
+    };
+    const onWinTouchMove = (event: TouchEvent) => {
+      if (settingsRef.current.passthrough && sim.grab) onTouchMove(event);
+    };
+
+    window.addEventListener('pointerdown', onWinPointerDown);
+    window.addEventListener('pointermove', onWinPointerMove);
+    window.addEventListener('pointerup', onWinPointerUp);
+    window.addEventListener('pointercancel', onWinPointerUp);
+    window.addEventListener('touchstart', onWinTouchStart, { passive: false });
+    window.addEventListener('touchmove', onWinTouchMove, { passive: false });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
@@ -1317,6 +1412,12 @@ export default function Lanyard({
       canvas.removeEventListener('lostpointercapture', onPointerUp);
       canvas.removeEventListener('touchstart', onTouchStart);
       canvas.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('pointerdown', onWinPointerDown);
+      window.removeEventListener('pointermove', onWinPointerMove);
+      window.removeEventListener('pointerup', onWinPointerUp);
+      window.removeEventListener('pointercancel', onWinPointerUp);
+      window.removeEventListener('touchstart', onWinTouchStart);
+      window.removeEventListener('touchmove', onWinTouchMove);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());

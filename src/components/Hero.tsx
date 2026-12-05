@@ -1,9 +1,22 @@
+import { useEffect, useState } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { MoveUpRight } from 'lucide-react';
 import DecryptedText from './reactbits/DecryptedText';
 import BlurText from './reactbits/BlurText';
+import Lanyard from './reactbits/Lanyard';
 
 export default function Hero() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: 'smooth' });
@@ -30,12 +43,36 @@ export default function Hero() {
   };
 
   return (
-    <section className="min-h-[100dvh] flex flex-col justify-center relative overflow-x-clip px-6 md:px-20 pt-28 pb-16 bg-[var(--sc-canvas)] transition-colors duration-300">
+    <section className="min-h-[100dvh] flex flex-col justify-center relative z-20 px-6 md:px-20 pt-28 pb-16 bg-[var(--sc-canvas)] transition-colors duration-300">
+      {/* 3D Interactive Profile Card anchored at top-right of the landing page with extended unclipped canvas */}
+      <div className="order-2 lg:order-none relative w-full h-[360px] sm:h-[420px] mt-8 lg:mt-0 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:h-[180dvh] z-30 pointer-events-none">
+        <Lanyard
+          frontImage="/card-front.jpeg"
+          backImage="/card-back.png"
+          strapImage="/strap.png"
+          cardColor="#f8f7f4"
+          strapColor="#141414"
+          finish="matte"
+          metal="silver"
+          orientation="portrait"
+          anchor={isDesktop ? 'right' : 'center'}
+          size={0.62}
+          strapLength={0.3}
+          breeze={0.35}
+          elasticity={0.45}
+          damping={0.45}
+          interactive={true}
+          passthrough={true}
+          extendCanvas={isDesktop}
+          intro={true}
+        />
+      </div>
+
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 max-w-7xl mx-auto w-full"
+        className="order-1 lg:order-none relative z-10 max-w-7xl mx-auto w-full"
       >
         {/* Impact Headline with ReactBits Decrypted Text */}
         <motion.div variants={itemVariants} className="mb-8 select-none">
@@ -86,11 +123,11 @@ export default function Hero() {
             />
           </motion.div>
 
-          <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-4 pointer-events-auto">
+          <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-4 pointer-events-auto shrink-0">
             {/* Primary CTA */}
             <button
               onClick={() => scrollToSection('contact')}
-              className="group relative px-8 py-4 sm:px-10 sm:py-5 bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] font-bold uppercase text-xs tracking-widest overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_12px_30px_rgba(var(--sc-ink-rgb),0.18)] rounded-xl"
+              className="group relative px-8 py-4 sm:px-10 sm:py-5 bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] font-bold uppercase text-xs tracking-widest overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_12px_30px_rgba(var(--sc-ink-rgb),0.18)] rounded-xl cursor-pointer"
             >
               <span className="relative z-10 flex items-center gap-2">
                 Let's Connect
@@ -102,9 +139,11 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      {/* Decorative Monogram */}
-      <div className="absolute -bottom-16 -right-10 text-[18vw] font-black text-[var(--sc-ink)]/[0.03] pointer-events-none select-none z-0">
-        PM+ENG
+      {/* Decorative Monogram (contained inside its own overflow wrapper so Lanyard never clips vertically) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
+        <div className="absolute -bottom-16 -right-10 text-[18vw] font-black text-[var(--sc-ink)]/[0.03]">
+          PM+ENG
+        </div>
       </div>
     </section>
   );
