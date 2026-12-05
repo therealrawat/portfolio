@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, Loader2, ArrowUpRight, Menu, X, Sun, Moon } from 'lucide-react';
+// import { CheckCircle2, Loader2 } from 'lucide-react';
+import { ArrowUpRight, Menu, X, Sun, Moon } from 'lucide-react';
 import logoDark from '../assets/pr-dark.svg';
 import logoLight from '../assets/pr-light.svg';
 import { navigateTo, getCurrentRoute, type PageRoute } from '../utils/navigation';
@@ -34,7 +35,7 @@ const navItems: NavItem[] = [
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [downloadState, setDownloadState] = useState<'idle' | 'loading' | 'completed'>('idle');
+  // const [downloadState, setDownloadState] = useState<'idle' | 'loading' | 'completed'>('idle');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getCurrentRoute);
@@ -106,7 +107,17 @@ export default function Navigation() {
     }
   };
 
-  const handleDownload = () => {
+  const handleConnectClick = () => {
+    setMobileMenuOpen(false);
+    const element = document.getElementById('contact');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigateTo('home', 'contact');
+    }
+  };
+
+  /* const handleDownload = () => {
     setDownloadState('loading');
     setTimeout(() => {
       const link = document.createElement('a');
@@ -118,7 +129,7 @@ export default function Navigation() {
       setDownloadState('completed');
       setTimeout(() => setDownloadState('idle'), 3000);
     }, 1000);
-  };
+  }; */
 
   return (
     <>
@@ -223,6 +234,16 @@ export default function Navigation() {
 
             {/* Primary Monochrome CTA */}
             <button
+              onClick={handleConnectClick}
+              onMouseUp={(e) => e.currentTarget.blur()}
+              className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 h-9 px-3 sm:px-4 rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35 dark:focus-visible:ring-[#141414]/35 transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+            >
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span>Let&apos;s Connect</span>
+            </button>
+
+            {/* Resume CTA (commented out for now)
+            <button
               onClick={handleDownload}
               onMouseUp={(e) => e.currentTarget.blur()}
               disabled={downloadState === 'loading'}
@@ -237,6 +258,7 @@ export default function Navigation() {
               )}
               <span>{downloadState === 'loading' ? 'Opening...' : 'Resume'}</span>
             </button>
+            */}
 
             {/* Mobile Menu Toggle Button */}
             <button
