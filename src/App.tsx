@@ -93,7 +93,7 @@ export default function App() {
         <Suspense
           fallback={
             <div
-              className="fixed bottom-8 right-8 z-50 w-16 h-16 rounded-full bg-[var(--sc-surface)] border border-[var(--line)] pointer-events-none motion-safe:animate-pulse"
+              className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-24 h-10 rounded-xl bg-[var(--sc-surface)] border border-[var(--line)] pointer-events-none motion-safe:animate-pulse"
               aria-hidden
             />
           }
