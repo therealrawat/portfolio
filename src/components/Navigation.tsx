@@ -232,11 +232,21 @@ export default function Navigation() {
               <span>LinkedIn</span>
             </a>
 
-            {/* Primary Monochrome CTA */}
+            {/* Mobile Quick Pill: About Me (replaces Let's Connect in top bar on small screens) */}
+            <button
+              onClick={() => handleNavClick('about')}
+              onMouseUp={(e) => e.currentTarget.blur()}
+              className="md:hidden group inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl text-[11px] font-semibold whitespace-nowrap text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+            >
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span>About Me</span>
+            </button>
+
+            {/* Primary Monochrome CTA (Desktop) */}
             <button
               onClick={handleConnectClick}
               onMouseUp={(e) => e.currentTarget.blur()}
-              className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 h-9 px-3 sm:px-4 rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+              className="hidden md:inline-flex group items-center justify-center gap-2 h-9 px-4 rounded-xl text-xs font-semibold whitespace-nowrap text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
             >
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               <span>Let&apos;s Connect</span>
@@ -282,34 +292,42 @@ export default function Navigation() {
               transition={{ duration: 0.2 }}
               className="pointer-events-auto w-[94%] max-w-sm mt-2 p-3 bg-[#141414]/95 dark:bg-[#f7f4f0]/95 backdrop-blur-2xl border border-[#232329] dark:border-[#deddd8] rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.35)] flex flex-col gap-1 md:hidden"
             >
-              {navItems.map((item) => {
-                const isActive =
-                  (currentRoute === 'about' && item.id === 'about') ||
-                  (currentRoute === 'projects' && item.id === 'projects');
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => handleNavClick(item.id)}
-                    className={`flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isActive
-                      ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
-                      : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]'
-                      }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+              {navItems
+                .filter((item) => item.id !== 'about')
+                .map((item) => {
+                  const isActive = currentRoute === 'projects' && item.id === 'projects';
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => handleNavClick(item.id)}
+                      className={`flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isActive
+                        ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
+                        : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]'
+                        }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
 
-              <div className="pt-2 mt-1 border-t border-white/10 dark:border-[#deddd8] flex items-center justify-between px-2">
+              <div className="pt-2 mt-1 border-t border-white/10 dark:border-[#deddd8] flex items-center justify-between gap-2 px-1.5">
                 <a
                   href="https://linkedin.com/in/rawat-priyanshu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-[#a8a7a3] hover:text-[#f8f7f4] dark:text-[#5b5a57] dark:hover:text-[#141414] py-1"
+                  className="flex items-center gap-1.5 text-xs text-[#a8a7a3] hover:text-[#f8f7f4] dark:text-[#5b5a57] dark:hover:text-[#141414] py-1.5 px-2"
                 >
                   <LinkedinFilledIcon className="w-3.5 h-3.5" />
-                  <span>LinkedIn Profile</span>
+                  <span>LinkedIn</span>
                 </a>
+
+                <button
+                  onClick={handleConnectClick}
+                  className="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-xl text-[11px] font-semibold text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 cursor-pointer transition-colors"
+                >
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span>Let&apos;s Connect</span>
+                </button>
               </div>
             </motion.div>
           )}

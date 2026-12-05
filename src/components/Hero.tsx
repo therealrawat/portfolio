@@ -44,35 +44,37 @@ export default function Hero() {
 
   return (
     <section className="min-h-[100dvh] flex flex-col justify-center relative z-20 px-6 md:px-20 pt-28 pb-16 bg-[var(--sc-canvas)] transition-colors duration-300">
-      {/* 3D Interactive Profile Card anchored at top-right of the landing page with extended unclipped canvas */}
-      <div className="order-2 lg:order-none relative w-full h-[360px] sm:h-[420px] mt-8 lg:mt-0 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:h-[180dvh] z-30 pointer-events-none">
-        <Lanyard
-          frontImage="/card-front.jpeg"
-          backImage="/card-back.png"
-          strapImage="/strap.png"
-          cardColor="#f8f7f4"
-          strapColor="#141414"
-          finish="matte"
-          metal="silver"
-          orientation="portrait"
-          anchor={isDesktop ? 'right' : 'center'}
-          size={0.62}
-          strapLength={0.3}
-          breeze={0.35}
-          elasticity={0.45}
-          damping={0.45}
-          interactive={true}
-          passthrough={true}
-          extendCanvas={isDesktop}
-          intro={true}
-        />
-      </div>
+      {/* 3D Interactive Profile Card on desktop only (omitted on small devices) */}
+      {isDesktop && (
+        <div className="hidden lg:block lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:h-[180dvh] z-30 pointer-events-none">
+          <Lanyard
+            frontImage="/card-front.jpeg"
+            backImage="/card-back.png"
+            strapImage="/strap.png"
+            cardColor="#f8f7f4"
+            strapColor="#141414"
+            finish="matte"
+            metal="silver"
+            orientation="portrait"
+            anchor="right"
+            size={0.62}
+            strapLength={0.3}
+            breeze={0.35}
+            elasticity={0.45}
+            damping={0.45}
+            interactive={true}
+            passthrough={true}
+            extendCanvas={true}
+            intro={true}
+          />
+        </div>
+      )}
 
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="order-1 lg:order-none relative z-10 max-w-7xl mx-auto w-full"
+        className="relative z-10 max-w-7xl mx-auto w-full"
       >
         {/* Impact Headline with ReactBits Decrypted Text */}
         <motion.div variants={itemVariants} className="mb-8 select-none">
