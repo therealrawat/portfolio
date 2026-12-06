@@ -27,16 +27,16 @@ const STORY_CHAPTERS: StoryChapter[] = [
     badge: '03 / Scale',
     title: 'Engineering at Scale',
     content: [
-      'After graduating, I jumped into professional software engineering—first at smartData Enterprises in Dehradun, and later in Chandigarh as a Full-Stack Software Engineer at TestingXperts. Working across enterprise systems—modernizing remittance platforms, building internal browser tools, and architecting AI-driven reporting engines—gave me a grounded, end-to-end view of how reliable software gets shipped.',
+      'After graduating, I jumped into professional software engineering—first at smartData Enterprises in Dehradun, and later in Chandigarh as a Senior Software Engineer at TestingXperts. Working across enterprise systems—modernizing remittance platforms, building internal browser tools, and architecting AI-driven reporting engines—gave me a grounded, end-to-end view of how reliable software gets shipped.',
       'I’ve spent plenty of time in the weeds with .NET, React, Angular, SQL, and AI workflows. Having that deep engineering foundation gives my clients a massive advantage: I know what’s actually feasible, how to avoid expensive technical debt, and how to take an idea from a napkin sketch to production without bloated timelines.'
     ]
   },
   {
     id: 'product',
     badge: '04 / Philosophy',
-    title: 'A Product Manager Who Happens to Code',
+    title: 'An Engineer Growing Into Product',
     content: [
-      'While engineering is my profession, Product Management is what I genuinely love. Building my own side projects taught me a hard lesson that pure coding never does: building the thing is the easy part; building the right thing is what makes money.',
+      'While engineering is my profession, Product Management is what I genuinely love — and the direction I am actively moving toward. Building my own side projects taught me a hard lesson that pure coding never does: building the thing is the easy part; building the right thing is what makes money.',
       "Most developers will blindly build whatever spec sheet you hand them. I don't. In my off-hours, I work with founders and clients to pressure-test their ideas first—stripping away the fluff, identifying the core user problem, and shipping lean, high-impact web apps fast. When I'm not building for clients, I write about what I learn and post the odd video on YouTube."
     ]
   },

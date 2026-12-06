@@ -1,5 +1,5 @@
 export const PORTFOLIO_CONTEXT = {
-  about: "Priyanshu Rawat, Software Engineer with over 4 years of experience in architecting scalable solutions and a proven track record of transitioning technical features into business value. Currently, at TestingXperts, driving end-to-end delivery of client-facing projects while building AI-powered internal products that shape organizational capability. His approach to engineering is rooted in Product Thinking. he don’t just build backend modules; He identify bottlenecks—like data retrieval delays—and orchestrate intelligent agent solutions to solve them. Whether he is designing dynamic microservices for travel insurance carriers or pitching product demonstrations to multinational clients, his goal is to ensure that every line of code serves a strategic business objective. With an MCA (8.93 CGPA) and a background recommended by the AirForce Selection Board, I bring a disciplined, leadership-oriented mindset to cross-functional collaboration, Agile roadmapping, and stakeholder management..",
+  about: "Priyanshu Rawat is a Senior Software Engineer with over 4 years of experience — a full-stack & AI engineer moving into product management. Currently at TestingXperts, he drives end-to-end delivery of client-facing projects while building AI-powered internal tools. His approach is rooted in product thinking: identifying bottlenecks like data retrieval delays and orchestrating reliable engineering and AI workflows to solve them. Whether designing distributed microservices for enterprise clients or scoping PRDs and leading stakeholder demos, every line of code serves a clear business outcome. With an MCA (8.93 CGPA) and an Air Force Selection Board (1 AFSB) recommendation, he brings calm under ambiguity and ownership across Agile roadmapping and delivery.",
 
   pm_philosophy: "I believe in 'Engineering with Intent'. PRDs are the foundation of every successful product. My approach follows a structured methodology: Discovery → PRD → Architecture → Build → Iteration. This ensures we're solving the right problem with the right solution, validated through data-driven improvements.",
 
@@ -45,7 +45,7 @@ export const PORTFOLIO_CONTEXT = {
     linkedin: "https://linkedin.com/in/rawat-priyanshu",
     instagram: "https://instagram.com/lowwhiskey",
     github: "https://github.com/therealrawat",
-    availability: "Actively open to software engineering, product roles, consulting, and client collaborations."
+    availability: "Open to freelance builds and full-time roles (engineering and product)."
   },
 
   companies_and_clients: [
@@ -81,7 +81,7 @@ export function getContextForSection(section: SectionContext): string {
       const emailList = Array.isArray(PORTFOLIO_CONTEXT.contact.email)
         ? PORTFOLIO_CONTEXT.contact.email.join(', ')
         : PORTFOLIO_CONTEXT.contact.email;
-      return `${PORTFOLIO_CONTEXT.about}\n\nContact Details:\n- Email: ${emailList}\n- LinkedIn: ${PORTFOLIO_CONTEXT.contact.linkedin}\n- Instagram: ${PORTFOLIO_CONTEXT.contact.instagram} (@lowwhiskey)\n- GitHub: ${PORTFOLIO_CONTEXT.contact.github}\n\nOpen to collaborations, strategic engineering roles, product opportunities, and hiring discussions.`;
+      return `${PORTFOLIO_CONTEXT.about}\n\nContact Details:\n- Email: ${emailList}\n- LinkedIn: ${PORTFOLIO_CONTEXT.contact.linkedin}\n- Instagram: ${PORTFOLIO_CONTEXT.contact.instagram} (@lowwhiskey)\n- GitHub: ${PORTFOLIO_CONTEXT.contact.github}\n\nOpen to freelance builds and full-time roles (engineering and product).`;
     }
     default:
       return PORTFOLIO_CONTEXT.about;

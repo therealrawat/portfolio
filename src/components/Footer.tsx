@@ -20,7 +20,7 @@ export default function Footer() {
             <SectionHeading
               eyebrow="Get In Touch"
               title="LET'S BUILD TOGETHER."
-              description="Open for strategic engineering, product management roles, and technical consulting partnerships."
+              description="Open to freelance builds and full-time roles (engineering and product)."
               className="mb-0"
               descriptionClassName="text-base sm:text-lg leading-relaxed font-light text-[var(--sc-ink-soft)] mt-6 max-w-md"
             />

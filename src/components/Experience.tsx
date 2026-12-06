@@ -16,7 +16,7 @@ interface ExperienceItem {
 const experiences: ExperienceItem[] = [
   {
     company: 'TestingXperts',
-    role: 'Software Engineer',
+    role: 'Senior Software Engineer',
     location: 'Chandigarh, IN',
     period: '2024 - Present',
     tag: 'Current role',

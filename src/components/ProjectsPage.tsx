@@ -168,7 +168,7 @@ const serviceLines = [
 const projectQuestions = [
   {
     q: 'Are you open to both freelance and full-time roles?',
-    a: 'Yes. I partner with founders and companies on focused freelance product builds and AI integrations, and I am also open to full-time Senior Software Engineer or Product-Minded Engineering roles.',
+    a: 'Yes. Open to freelance builds and full-time roles (engineering and product) — building scalable systems while actively moving into product management.',
   },
   {
     q: 'How do you approach a new client project?',
@@ -251,7 +251,7 @@ export default function ProjectsPage() {
 
           <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <p className="text-sm sm:text-[15px] text-[var(--sc-ink-soft)] max-w-md leading-relaxed font-normal">
-              I&apos;m Priyanshu Rawat, a Senior Software Engineer with 4+ years of experience building scalable full-stack products, microservices, and AI workflows. Available for freelance builds and full-time engineering or product roles.
+              I&apos;m Priyanshu Rawat, a Senior Software Engineer (4+ years) &mdash; full-stack &amp; AI engineer moving into product management. Open to freelance builds and full-time roles (engineering and product).
             </p>
 
             <button

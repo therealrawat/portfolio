@@ -30,7 +30,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: 'About Me', id: 'about' },
   { label: 'Projects', id: 'projects' },
-  { label: 'Review', id: 'testimonials' },
+  { label: 'Testimonials', id: 'testimonials' },
 ];
 
 export default function Navigation() {
@@ -41,13 +41,26 @@ export default function Navigation() {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getCurrentRoute);
   const [isBrandHovered, setIsBrandHovered] = useState(false);
   const [isPeriodicRawat, setIsPeriodicRawat] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
   const { theme, toggleTheme } = useTheme();
   const logo = theme === 'dark' ? logoDark : logoLight;
-  const showRawat = isBrandHovered || isPeriodicRawat;
+  const showRawat = !prefersReducedMotion && (isBrandHovered || isPeriodicRawat);
   const brandWord = showRawat ? 'Rawat' : 'Priyanshu';
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // Periodically animate navbar brand from "Priyanshu." to "Rawat." while browsing
   useEffect(() => {
+    if (prefersReducedMotion) return;
     let revertTimer: number | null = null;
     const cycleTimer = window.setInterval(() => {
       if (document.hidden) return;
@@ -62,7 +75,7 @@ export default function Navigation() {
       window.clearInterval(cycleTimer);
       if (revertTimer !== null) window.clearTimeout(revertTimer);
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -178,38 +191,54 @@ export default function Navigation() {
           {/* Left: Brand + Slash + Nav Links */}
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             {/* Brand Logo */}
-            <button
-              onClick={handleLogoClick}
-              onMouseEnter={() => setIsBrandHovered(true)}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                handleLogoClick();
+              }}
+              onMouseEnter={() => {
+                if (!prefersReducedMotion) setIsBrandHovered(true);
+              }}
               onMouseLeave={() => setIsBrandHovered(false)}
               onMouseUp={(e) => e.currentTarget.blur()}
-              className="flex items-center gap-2 group shrink-0 cursor-pointer focus:outline-none rounded-lg"
-              aria-label="Home"
+              className="flex items-center gap-2 group shrink-0 cursor-pointer rounded-lg"
+              aria-label="Priyanshu Rawat, home"
             >
               <div className="relative flex items-center justify-center">
                 <img
                   src={logo}
-                  alt="Priyanshu Rawat Logo"
+                  alt=""
+                  aria-hidden="true"
                   className="h-4 sm:h-[1.15rem] w-auto opacity-95 transition-transform duration-300 group-hover:scale-110"
                 />
                 <span className="absolute -inset-1 rounded-full bg-white/10 dark:bg-[#141414]/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <span className="relative inline-flex items-center overflow-hidden h-[1.2em] min-w-[76px] sm:min-w-[86px] text-sm sm:text-base font-black tracking-tight text-[#f8f7f4] dark:text-[#141414] leading-none whitespace-nowrap">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={brandWord}
-                    initial={{ y: showRawat ? '100%' : '-100%', opacity: 0, filter: 'blur(3px)' }}
-                    animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-                    exit={{ y: showRawat ? '-100%' : '100%', opacity: 0, filter: 'blur(3px)' }}
-                    transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="inline-flex items-center"
-                  >
-                    {brandWord}
-                    <span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
-                  </motion.span>
-                </AnimatePresence>
+              <span
+                aria-hidden="true"
+                className="relative inline-flex items-center overflow-hidden h-[1.2em] min-w-[78px] sm:min-w-[88px] text-sm sm:text-base font-black tracking-tight text-[#f8f7f4] dark:text-[#141414] leading-none whitespace-nowrap"
+              >
+                {prefersReducedMotion ? (
+                  <span className="inline-flex items-center">
+                    Priyanshu<span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
+                  </span>
+                ) : (
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={brandWord}
+                      initial={{ y: showRawat ? '100%' : '-100%', opacity: 0, filter: 'blur(3px)' }}
+                      animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+                      exit={{ y: showRawat ? '-100%' : '100%', opacity: 0, filter: 'blur(3px)' }}
+                      transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="inline-flex items-center"
+                    >
+                      {brandWord}
+                      <span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
+                    </motion.span>
+                  </AnimatePresence>
+                )}
               </span>
-            </button>
+            </a>
 
             {/* Subtle Divider Slash */}
             <span className="text-[#2e2e36] dark:text-[#deddd8] text-sm font-light select-none hidden sm:inline">/</span>
@@ -268,13 +297,15 @@ export default function Navigation() {
               <span>LinkedIn</span>
             </a>
 
-            {/* Mobile Quick Pill: About Me (replaces Let's Connect in top bar on small screens) */}
+            {/* Mobile Quick Link: About Me (regular internal nav styling, never primary CTA) */}
             <button
               onClick={() => handleNavClick('about')}
               onMouseUp={(e) => e.currentTarget.blur()}
-              className="md:hidden group inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl text-[11px] font-semibold whitespace-nowrap text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+              className={`md:hidden inline-flex items-center justify-center h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${currentRoute === 'about'
+                  ? 'bg-[#f8f7f4]/15 text-[#f8f7f4] dark:bg-[#141414]/10 dark:text-[#141414]'
+                  : 'text-[#d4d3cf] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#4e4d4a] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
+                }`}
             >
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               <span>About Me</span>
             </button>
 

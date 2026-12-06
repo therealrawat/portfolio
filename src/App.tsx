@@ -22,9 +22,42 @@ const Testimonials = lazy(loadTestimonials);
 const Experience = lazy(loadExperience);
 const Footer = lazy(loadFooter);
 
+const ROUTE_META: Record<
+  PageRoute,
+  { title: string; description: string; canonical: string }
+> = {
+  home: {
+    title: 'Priyanshu Rawat | Senior Full-Stack & AI Engineer',
+    description:
+      'Senior full-stack and AI engineer moving into product management. Building scalable products, microservices and AI workflows. Open to freelance builds and full-time roles.',
+    canonical: 'https://priyanshurawat.co.in/',
+  },
+  about: {
+    title: 'About | Priyanshu Rawat — Senior Software Engineer',
+    description:
+      'Learn about Priyanshu Rawat — Senior Software Engineer moving into product management, helping founders pressure-test ideas and ship scalable systems.',
+    canonical: 'https://priyanshurawat.co.in/about',
+  },
+  projects: {
+    title: 'Projects | Priyanshu Rawat — Senior Full-Stack & AI Engineer',
+    description:
+      'Selected full-stack and AI projects by Priyanshu Rawat, including SyncScripts, EchoMap, 4Her Health, and AI workflow systems.',
+    canonical: 'https://priyanshurawat.co.in/projects',
+  },
+};
+
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getCurrentRoute);
+
+  useEffect(() => {
+    const meta = ROUTE_META[currentRoute] ?? ROUTE_META.home;
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', meta.canonical);
+  }, [currentRoute]);
 
   useEffect(() => {
     const timer = setTimeout(() => {

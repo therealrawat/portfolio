@@ -16,7 +16,7 @@
   --sc-canvas: #f7f4f0;
   --sc-surface: #eeede9;
   --sc-ink: #141414;
-  --sc-ink-soft: #5b5a57;
+  --sc-ink-soft: #4e4d4a;
   --sc-accent: #141414;
   --sc-accent-ink: #f8f7f4;
   --sc-font-display: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
@@ -36,7 +36,7 @@ html.dark {
   --sc-canvas: #070709;
   --sc-surface: #0e0e12;
   --sc-ink: #f8f7f4;
-  --sc-ink-soft: #9e9d99;
+  --sc-ink-soft: #adaca8;
   --sc-accent: #f8f7f4;
   --sc-accent-ink: #141414;
   --line: #232329;
@@ -49,6 +49,7 @@ html.dark {
 }
 
 @layer base {
+
   html,
   body {
     overflow-x: clip;
@@ -72,13 +73,17 @@ html.dark {
     cursor: pointer;
   }
 
-  a:focus,
+  a:focus:not(:focus-visible),
+  button:focus:not(:focus-visible),
+  [role="button"]:focus:not(:focus-visible) {
+    outline: none;
+  }
+
   a:focus-visible,
-  button:focus,
   button:focus-visible,
-  [role="button"]:focus,
   [role="button"]:focus-visible {
-    outline: none !important;
+    outline: 2px solid var(--sc-ink);
+    outline-offset: 2px;
   }
 
   ::selection {
@@ -110,6 +115,7 @@ html.dark {
   0% {
     transform: translateY(0%);
   }
+
   100% {
     transform: translateY(-50%);
   }
@@ -119,6 +125,7 @@ html.dark {
   0% {
     transform: translateY(-50%);
   }
+
   100% {
     transform: translateY(0%);
   }
