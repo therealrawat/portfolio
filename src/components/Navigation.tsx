@@ -301,10 +301,11 @@ export default function Navigation() {
             <button
               onClick={() => handleNavClick('about')}
               onMouseUp={(e) => e.currentTarget.blur()}
-              className={`md:hidden inline-flex items-center justify-center h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${currentRoute === 'about'
+              className={`md:hidden inline-flex items-center justify-center h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+                currentRoute === 'about'
                   ? 'bg-[#f8f7f4]/15 text-[#f8f7f4] dark:bg-[#141414]/10 dark:text-[#141414]'
                   : 'text-[#d4d3cf] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#4e4d4a] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
-                }`}
+              }`}
             >
               <span>About Me</span>
             </button>
