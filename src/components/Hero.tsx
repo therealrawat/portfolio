@@ -76,6 +76,15 @@ export default function Hero() {
         animate="visible"
         className="relative z-10 max-w-7xl mx-auto w-full"
       >
+        {/* Role & Direction Eyebrow */}
+        <motion.div
+          variants={itemVariants}
+          className="flex items-center gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[var(--sc-ink-soft)] font-medium mb-6 select-none"
+        >
+          <span className="w-6 sm:w-8 h-[1px] bg-[var(--line)] shrink-0" />
+          <span>Senior Software Engineer &middot; Moving Into Product</span>
+        </motion.div>
+
         {/* Impact Headline with ReactBits Decrypted Text */}
         <motion.div variants={itemVariants} className="mb-8 select-none">
           <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[var(--sc-ink)] leading-[0.92] tracking-tighter">
