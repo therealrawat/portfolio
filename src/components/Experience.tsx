@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface ExperienceItem {
   company: string;
@@ -143,9 +143,12 @@ function RollingYear({
 
 export default function Experience() {
   const timelineRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const progressLineRef = useRef<HTMLDivElement>(null);
+  const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [reachedIndex, setReachedIndex] = useState(0);
   const [scrollDirection, setScrollDirection] = useState(1);
   const [expanded, setExpanded] = useState<Record<number, boolean>>({});
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
@@ -161,65 +164,82 @@ export default function Experience() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 55%', 'end 65%'],
-  });
-
-  const lineProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
-  // Track which milestone is closest to the viewport focus line (~40% down)
+  // Synchronize the 1px vertical progress line, solid/hollow dot states, and left rolling year
   useEffect(() => {
     let raf = 0;
+    let currentPx = 0;
+    let initialized = false;
 
-    const updateActiveMilestone = () => {
+    const measureAndRender = () => {
       raf = 0;
-      const focusY = window.innerHeight * 0.4;
-      let bestIdx = 0;
-      let bestDist = Infinity;
+      const trackEl = trackRef.current;
+      const lineEl = progressLineRef.current;
+      if (!trackEl || !lineEl) return;
 
-      itemRefs.current.forEach((el, idx) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        // Distance from focusY to the item's vertical span (0 if focusY is inside the item)
-        const dist =
-          focusY < rect.top
-            ? rect.top - focusY
-            : focusY > rect.bottom
-              ? focusY - rect.bottom
-              : 0;
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = idx;
+      const trackRect = trackEl.getBoundingClientRect();
+      const focusY = window.innerHeight * 0.48;
+      const targetPx = Math.min(
+        trackRect.height,
+        Math.max(0, focusY - trackRect.top)
+      );
+
+      if (!initialized || prefersReducedMotion) {
+        currentPx = targetPx;
+        initialized = true;
+      } else {
+        const diff = targetPx - currentPx;
+        currentPx = Math.abs(diff) < 0.4 ? targetPx : currentPx + diff * 0.28;
+      }
+
+      lineEl.style.height = `${currentPx.toFixed(2)}px`;
+
+      let lastReached = -1;
+      dotRefs.current.forEach((dotEl, idx) => {
+        if (!dotEl) return;
+        const dotRect = dotEl.getBoundingClientRect();
+        const dotCenterInTrack = dotRect.top + dotRect.height / 2 - trackRect.top;
+        if (currentPx >= dotCenterInTrack - 0.5) {
+          lastReached = idx;
         }
       });
 
+      setReachedIndex(lastReached);
+      const nextActive = Math.max(0, lastReached);
       setActiveIndex((prev) => {
-        if (prev !== bestIdx) {
-          setScrollDirection(bestIdx > prev ? 1 : -1);
+        if (prev !== nextActive) {
+          setScrollDirection(nextActive > prev ? 1 : -1);
         }
-        return bestIdx;
+        return nextActive;
       });
+
+      if (!prefersReducedMotion && Math.abs(targetPx - currentPx) >= 0.4) {
+        raf = requestAnimationFrame(measureAndRender);
+      }
     };
 
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(updateActiveMilestone);
+    const scheduleUpdate = () => {
+      if (!raf) raf = requestAnimationFrame(measureAndRender);
     };
 
-    updateActiveMilestone();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    measureAndRender();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && timelineRef.current
+        ? new ResizeObserver(scheduleUpdate)
+        : null;
+    if (resizeObserver && timelineRef.current) {
+      resizeObserver.observe(timelineRef.current);
+    }
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      resizeObserver?.disconnect();
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
   const toggleExpand = (index: number) => {
     setExpanded((prev) => ({
@@ -266,52 +286,44 @@ export default function Experience() {
 
           {/* Right Scrollable Timeline Column */}
           <div ref={timelineRef} className="lg:col-span-7 relative pl-8 sm:pl-12">
-            {/* Base Vertical Track */}
+            {/* Base 1px Vertical Track & Exact-Height Progress Fill */}
             <div
+              ref={trackRef}
               aria-hidden="true"
-              className="absolute left-[7px] sm:left-[9px] top-3 bottom-12 w-[2px] bg-[var(--line)]"
-            />
-
-            {/* Animated Accent Progress Rail */}
-            {!prefersReducedMotion && (
-              <motion.div
-                aria-hidden="true"
-                className="absolute left-[7px] sm:left-[9px] top-3 bottom-12 w-[2px] origin-top bg-[var(--sc-ink)]"
-                style={{ scaleY: lineProgress }}
+              className="absolute left-[4px] top-0 bottom-0 w-[1px] bg-[var(--line)] overflow-hidden"
+            >
+              <div
+                ref={progressLineRef}
+                className="w-full bg-[var(--sc-ink)]"
+                style={{ height: '0px' }}
               />
-            )}
+            </div>
 
             <div className="space-y-16 sm:space-y-24">
               {experiences.map((exp, index) => {
                 const isExpanded = !!expanded[index];
-                const isReached = index <= activeIndex;
+                const isReached = index <= reachedIndex;
                 const isActive = index === activeIndex;
 
                 return (
                   <div
                     key={exp.company}
-                    ref={(el) => {
-                      itemRefs.current[index] = el;
-                    }}
                     className={`relative transition-opacity duration-500 ${isActive
                         ? 'opacity-100'
                         : 'lg:opacity-55 lg:hover:opacity-90 opacity-100'
                       }`}
                   >
-                    {/* Timeline Node Dot */}
+                    {/* Timeline Node Dot: solid when reached, hollow ring when unreached */}
                     <span
+                      ref={(el) => {
+                        dotRefs.current[index] = el;
+                      }}
                       aria-hidden="true"
-                      className={`absolute -left-8 sm:-left-12 top-1.5 flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded-full transition-all duration-300 ${isActive
-                          ? 'bg-[var(--sc-ink)] scale-110'
-                          : isReached
-                            ? 'bg-[var(--sc-ink)]/80'
-                            : 'bg-[var(--sc-surface)] border-2 border-[var(--line)]'
+                      className={`absolute -left-8 sm:-left-12 top-2 w-[9px] h-[9px] rounded-full transition-colors duration-200 ${isReached
+                          ? 'bg-[var(--sc-ink)]'
+                          : 'bg-[var(--sc-canvas)] border border-[var(--sc-ink-soft)]/60'
                         }`}
-                    >
-                      {!isReached && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-ink-soft)]/50" />
-                      )}
-                    </span>
+                    />
 
                     {/* Metadata Row */}
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs mb-3">

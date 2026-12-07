@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Lanyard from './reactbits/Lanyard';
-import StoryBook, { type StoryChapter } from './StoryBook';
+import Experience from './Experience';
+// import StoryBook, { type StoryChapter } from './StoryBook';
 
+/*
 const STORY_CHAPTERS: StoryChapter[] = [
   {
     id: 'roots',
@@ -49,6 +51,7 @@ const STORY_CHAPTERS: StoryChapter[] = [
     ]
   }
 ];
+*/
 
 export default function AboutMe() {
   return (
@@ -113,9 +116,10 @@ export default function AboutMe() {
         </motion.div>
       </section>
 
-      {/* The Long Version — Interactive Flip Book */}
+      <Experience />
+
+      {/* The Long Version — Interactive Flip Book
       <section className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 md:px-16 pt-8 pb-32">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -140,6 +144,7 @@ export default function AboutMe() {
 
         <StoryBook chapters={STORY_CHAPTERS} />
       </section>
+      */}
     </div>
   );
 }
