@@ -41,6 +41,7 @@ export default function Navigation() {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getCurrentRoute);
   const [isBrandHovered, setIsBrandHovered] = useState(false);
   const [isPeriodicRawat, setIsPeriodicRawat] = useState(false);
+  const [hasToggledTheme, setHasToggledTheme] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -271,17 +272,32 @@ export default function Navigation() {
             {/* Theme Toggle Button */}
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={(e) => {
+                setHasToggledTheme(true);
+                toggleTheme(e.currentTarget);
+              }}
               onMouseUp={(e) => e.currentTarget.blur()}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0 cursor-pointer"
             >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 transition-transform duration-300" />
-              ) : (
-                <Moon className="w-4 h-4 transition-transform duration-300" />
-              )}
+              <motion.span
+                key={theme}
+                initial={
+                  hasToggledTheme && !prefersReducedMotion
+                    ? { rotate: -90, scale: 0.6, opacity: 0.25 }
+                    : false
+                }
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
+                }
+                className="inline-flex items-center justify-center"
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </motion.span>
             </button>
 
             {/* LinkedIn Profile Button */}
