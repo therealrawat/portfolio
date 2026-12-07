@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 // import ValueProp from './components/ValueProp';
@@ -48,7 +48,16 @@ const ROUTE_META: Record<
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [showPreloader, setShowPreloader] = useState(true);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getCurrentRoute);
+
+  const handlePreloaderReady = useCallback(() => {
+    setLoading(false);
+  }, []);
+
+  const handlePreloaderComplete = useCallback(() => {
+    setShowPreloader(false);
+  }, []);
 
   useEffect(() => {
     const meta = ROUTE_META[currentRoute] ?? ROUTE_META.home;
@@ -58,14 +67,6 @@ export default function App() {
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.setAttribute('href', meta.canonical);
   }, [currentRoute]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const syncRoute = () => {
@@ -84,7 +85,9 @@ export default function App() {
   return (
     <div className="min-h-screen relative transition-colors duration-300 bg-[var(--sc-canvas)] selection:bg-[var(--sc-ink)]/15 selection:text-[var(--sc-ink)] text-[var(--sc-ink)]">
       {/* Preloader */}
-      {loading && <Preloader />}
+      {showPreloader && (
+        <Preloader onReady={handlePreloaderReady} onComplete={handlePreloaderComplete} />
+      )}
 
       <Navigation />
 

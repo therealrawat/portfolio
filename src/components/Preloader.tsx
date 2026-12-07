@@ -1,73 +1,94 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import DecryptedText from './reactbits/DecryptedText';
+import { useTheme } from '../context/theme';
+import SplitFlapText from './reactbits/SplitFlapText';
 
-export default function Preloader() {
+interface PreloaderProps {
+  onReady?: () => void;
+  onComplete?: () => void;
+}
+
+const BOARD_WORDS = ['RAWAT', 'PRIYANSHU'];
+const LOCKED_AT_MS = 1700;
+const EXIT_AT_MS = 2150;
+const REDUCED_EXIT_AT_MS = 950;
+
+export default function Preloader({ onReady, onComplete }: PreloaderProps) {
+  const { theme } = useTheme();
+  const [locked, setLocked] = useState(false);
   const [complete, setComplete] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setComplete(true);
-    }, 2000);
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const lockDelay = reducedMotion ? 450 : LOCKED_AT_MS;
+    const exitDelay = reducedMotion ? REDUCED_EXIT_AT_MS : EXIT_AT_MS;
 
-    return () => clearTimeout(timer);
-  }, []);
+    const lockTimer = window.setTimeout(() => {
+      setLocked(true);
+    }, lockDelay);
+
+    const exitTimer = window.setTimeout(() => {
+      setComplete(true);
+      onReady?.();
+    }, exitDelay);
+
+    return () => {
+      window.clearTimeout(lockTimer);
+      window.clearTimeout(exitTimer);
+    };
+  }, [onReady]);
+
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={onComplete}>
       {!complete && (
         <motion.div
-          initial={{ opacity: 1 }}
-          exit={{ 
+          key="split-flap-preloader"
+          initial={{ opacity: 1, y: 0 }}
+          exit={{
             y: '-100%',
-            transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] }
+            transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--sc-canvas)]"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--sc-canvas)] px-4 sm:px-8 select-none"
         >
-          <div className="relative overflow-hidden px-8">
-            <motion.div
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="flex items-baseline gap-4"
-            >
-              <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-[var(--sc-ink)]">
-                <DecryptedText text="PRIYANSHU." speed={30} maxIterations={6} encryptedClassName="text-[var(--sc-ink-soft)]" />
-              </h1>
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ delay: 0.4, duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-                className="h-1 w-12 md:w-20 bg-[var(--sc-ink)] origin-left"
-              />
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8, duration: 0.5 }}
-              className="mt-4 flex justify-between items-center text-[10px] uppercase tracking-[0.3em] text-[var(--sc-ink-soft)] font-medium font-mono"
-            >
-              <span>Portfolio {new Date().getFullYear()}</span>
-              <span className="text-[var(--sc-ink)] font-bold">● Initializing Suite</span>
-            </motion.div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="w-fit max-w-full"
+          >
 
-          {/* Decorative vertical corner bars */}
-          <motion.div 
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            transition={{ delay: 1.2, duration: 0.5 }}
-            className="absolute bottom-10 left-10 w-[1px] h-20 bg-[var(--line)]"
-          />
-          <motion.div 
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            transition={{ delay: 1.2, duration: 0.5 }}
-            className="absolute top-10 right-10 w-[1px] h-20 bg-[var(--line)]"
-          />
-        </motion.div>
-      )}
-    </AnimatePresence>
+
+            {/* Mechanical split-flap housing */}
+            <div className="rounded-2xl border border-[var(--line)] bg-[var(--sc-surface)]/80 px-3 py-3 sm:px-5 sm:py-4 shadow-[0_20px_50px_rgba(var(--sc-ink-rgb),0.06)]">
+              <SplitFlapText
+                words={BOARD_WORDS}
+                flipDuration={0.065}
+                stagger={0.035}
+                cycleDelay={420}
+                charset="alphanumeric"
+                flipsPerChar={4}
+                order="left"
+                align="center"
+                tileStyle="board"
+                tileColor={theme === 'dark' ? '#17171d' : '#141414'}
+                textColor="#f8f7f4"
+                glare={0.16}
+                depth={0.65}
+                tileRadius={8}
+                gap="clamp(4px, 0.8vw, 8px)"
+                fontSize="clamp(26px, 6.2vw, 56px)"
+                loop={false}
+                padTo={10}
+                intro
+              />
+            </div>
+
+
+          </motion.div>
+        </motion.div >
+      )
+      }
+    </AnimatePresence >
   );
 }
