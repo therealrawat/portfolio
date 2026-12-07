@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Lanyard from './reactbits/Lanyard';
 import Experience from './Experience';
+import CodeBackdrop from './CodeBackdrop';
+import aboutMeSource from './AboutMe.tsx?raw';
 // import StoryBook, { type StoryChapter } from './StoryBook';
 
 /*
@@ -57,24 +59,27 @@ export default function AboutMe() {
   return (
     <div className="min-h-screen bg-[var(--sc-canvas)] text-[var(--sc-ink)] relative selection:bg-[var(--sc-ink)]/15 selection:text-[var(--sc-ink)] transition-colors duration-300">
       {/* Full-screen 3D Lanyard Hero hanging directly from the very top of the screen */}
-      <div className="w-full h-screen relative z-10">
-        <Lanyard
-          frontImage="/card-front.jpeg"
-          backImage="/card-back.png"
-          strapImage="/strap.png"
-          cardColor="#f8f7f4"
-          strapColor="#141414"
-          finish="matte"
-          metal="silver"
-          orientation="portrait"
-          size={0.65}
-          strapLength={0.32}
-          breeze={0.35}
-          elasticity={0.45}
-          damping={0.45}
-          interactive={true}
-          intro={true}
-        />
+      <div className="w-full h-screen relative overflow-hidden">
+        <CodeBackdrop code={aboutMeSource} className="absolute inset-0 z-0" />
+        <div className="relative z-10 w-full h-full">
+          <Lanyard
+            frontImage="/card-front.jpeg"
+            backImage="/card-back.png"
+            strapImage="/strap.png"
+            cardColor="#f8f7f4"
+            strapColor="#141414"
+            finish="matte"
+            metal="silver"
+            orientation="portrait"
+            size={0.65}
+            strapLength={0.32}
+            breeze={0.35}
+            elasticity={0.45}
+            damping={0.45}
+            interactive={true}
+            intro={true}
+          />
+        </div>
       </div>
 
       {/* Quick Version Section */}
