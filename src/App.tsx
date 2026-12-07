@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
-import ValueProp from './components/ValueProp';
+// import ValueProp from './components/ValueProp';
 import Preloader from './components/Preloader';
 import { getCurrentRoute, type PageRoute } from './utils/navigation';
 
@@ -102,7 +102,7 @@ export default function App() {
         ) : (
           <>
             <Hero />
-            <ValueProp />
+            {/* <ValueProp /> */}
             <Suspense fallback={null}>
               <TechStack />
             </Suspense>
