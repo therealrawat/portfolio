@@ -1,8 +1,12 @@
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Linkedin, Github, Mail, ArrowUp, Instagram } from 'lucide-react';
 import SectionHeading from './SectionHeading';
+import ProximityText from './ProximityText';
 
 export default function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -11,6 +15,7 @@ export default function Footer() {
 
   return (
     <footer
+      ref={footerRef}
       id="contact"
       className="relative py-24 px-6 md:px-20 bg-[var(--sc-canvas)] border-t border-[var(--line)] transition-colors duration-300"
     >
@@ -49,7 +54,7 @@ export default function Footer() {
                 <div className="flex items-center gap-4">
                   <social.icon className="w-5 h-5 text-[var(--sc-ink-soft)] group-hover:text-[var(--sc-ink)] transition-colors" />
                   <span className="text-[11px] uppercase tracking-[0.3em] text-[var(--sc-ink)] transition-colors font-bold">
-                    {social.label}
+                    <ProximityText label={social.label} variant="label" containerRef={footerRef} />
                   </span>
                 </div>
                 <ArrowUp className="w-4 h-4 rotate-45 text-[var(--sc-ink-soft)] group-hover:text-[var(--sc-ink)] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -60,7 +65,11 @@ export default function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 pt-10 border-t border-[var(--line)]">
           <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--sc-ink-soft)] font-bold">
-            © {currentYear} PRIYANSHU RAWAT. ALL RIGHTS RESERVED.
+            <ProximityText
+              label={`© ${currentYear} PRIYANSHU RAWAT. ALL RIGHTS RESERVED.`}
+              variant="label"
+              containerRef={footerRef}
+            />
           </p>
 
           <button
@@ -68,7 +77,7 @@ export default function Footer() {
             onMouseUp={(e) => e.currentTarget.blur()}
             className="group flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] focus:outline-none transition-colors font-bold"
           >
-            BACK TO TOP
+            <ProximityText label="BACK TO TOP" variant="label" containerRef={footerRef} />
             <div className="w-8 h-8 rounded-xl border border-[var(--line)] bg-[var(--sc-surface)] group-hover:border-[var(--sc-ink)]/40 group-hover:bg-[var(--surface-strong)] flex items-center justify-center transition-colors">
               <ArrowUp className="w-3.5 h-3.5 text-[var(--sc-ink-soft)] group-hover:text-[var(--sc-ink)] transition-all group-hover:-translate-y-0.5" />
             </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Cpu,
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import SpotlightCard from './reactbits/SpotlightCard';
 import SectionHeading from './SectionHeading';
+import ProximityText from './ProximityText';
 import {
   TypeScriptIcon,
   ReactIcon,
@@ -353,6 +354,7 @@ const categories: Category[] = [
 ];
 
 export default function TechStack() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeCategory, setActiveCategory] = useState<string>('frontend');
   const [selectedTech, setSelectedTech] = useState<string>('React');
 
@@ -366,43 +368,22 @@ export default function TechStack() {
   };
 
   return (
-    <section id="tech" className="py-28 md:py-32 px-6 md:px-20 bg-[var(--sc-canvas)] relative overflow-hidden transition-colors duration-300">
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
-        <SectionHeading
-          eyebrow="Tech Stack & Capabilities"
-          title="TECHNOLOGY SOLUTIONS."
-          description="Specialising in modern tech stacks with a focus on distributed microservices, AI orchestration, and high-performance WebGL systems, I engineer tailored digital solutions that combine architectural rigor, high velocity, and business impact."
-          className="mb-14 md:mb-18"
-        />
+      <section
+        ref={sectionRef}
+        id="tech"
+        className="py-28 md:py-32 px-6 md:px-20 bg-[var(--sc-canvas)] relative overflow-hidden transition-colors duration-300"
+      >
+        <div className="max-w-7xl mx-auto relative z-10">
+          {/* Section Header */}
+          <SectionHeading
+            eyebrow="Tech Stack & Capabilities"
+            title="TECHNOLOGY SOLUTIONS."
+            description="Specialising in modern tech stacks with a focus on distributed microservices, AI orchestration, and high-performance WebGL systems, I engineer tailored digital solutions that combine architectural rigor, high velocity, and business impact."
+            className="mb-14 md:mb-18"
+          />
 
-        {/* Mobile Horizontal Tabs */}
-        <div className="lg:hidden flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-hide">
-          {categories.map((cat) => {
-            const isActive = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(cat.id);
-                  setSelectedTech(cat.techs[0].name);
-                }}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all cursor-pointer ${isActive
-                  ? 'bg-[var(--sc-accent)] border border-[var(--sc-accent)] text-[var(--sc-accent-ink)] font-semibold'
-                  : 'bg-[var(--sc-surface)] border border-[var(--line)] text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)]'
-                  }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Main Content Layout: Sidebar + Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Desktop Left Sidebar: Vertical Category Tabs */}
-          <div className="hidden lg:flex lg:col-span-4 flex-col gap-5 pt-2">
+          {/* Mobile Horizontal Tabs */}
+          <div className="lg:hidden flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-hide">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
               return (
@@ -413,102 +394,130 @@ export default function TechStack() {
                     setActiveCategory(cat.id);
                     setSelectedTech(cat.techs[0].name);
                   }}
-                  className="group flex items-center gap-3 text-left transition-all cursor-pointer select-none py-1.5"
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all cursor-pointer ${isActive
+                    ? 'bg-[var(--sc-accent)] border border-[var(--sc-accent)] text-[var(--sc-accent-ink)] font-semibold'
+                    : 'bg-[var(--sc-surface)] border border-[var(--line)] text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)]'
+                    }`}
                 >
-                  {/* Active Indicator Bar */}
-                  <div
-                    className={`w-[2px] h-5 rounded-full transition-all duration-300 ${isActive
-                      ? 'bg-[var(--sc-ink)]'
-                      : 'bg-transparent group-hover:bg-[var(--sc-ink)]/25'
-                      }`}
-                  />
-                  <span
-                    className={`text-base sm:text-lg transition-colors duration-200 ${isActive
-                      ? 'text-[var(--sc-ink)] font-semibold'
-                      : 'text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] font-normal'
-                      }`}
-                  >
-                    {cat.label}
-                  </span>
+                  <ProximityText label={cat.label} variant="label" containerRef={sectionRef} />
                 </button>
               );
             })}
           </div>
 
-          {/* Right Column: Grid of Tech Cards using ReactBits SpotlightCard */}
-          <div className="lg:col-span-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCategory}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.28, ease: 'easeInOut' }}
-                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"
-              >
-                {currentCategory.techs.map((tech) => {
-                  const isSelected = selectedTech === tech.name;
-                  return (
-                    <SpotlightCard
-                      key={tech.name}
-                      spotlightColor="rgba(var(--sc-ink-rgb), 0.06)"
-                      spotlightSize={260}
-                      onClick={() => setSelectedTech(tech.name)}
-                      className={`group h-20 sm:h-22 cursor-pointer transition-all duration-300 border ${isSelected
-                        ? 'border-[var(--sc-ink)] bg-[var(--surface-strong)] shadow-[0_8px_24px_rgba(var(--sc-ink-rgb),0.08)]'
-                        : 'border-[var(--line)] bg-[var(--sc-surface)]/85 hover:border-[var(--sc-ink)]/40 hover:bg-[var(--surface-strong)]'
+          {/* Main Content Layout: Sidebar + Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Desktop Left Sidebar: Vertical Category Tabs */}
+            <div className="hidden lg:flex lg:col-span-4 flex-col gap-5 pt-2">
+              {categories.map((cat) => {
+                const isActive = activeCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveCategory(cat.id);
+                      setSelectedTech(cat.techs[0].name);
+                    }}
+                    className="group flex items-center gap-3 text-left transition-all cursor-pointer select-none py-1.5"
+                  >
+                    {/* Active Indicator Bar */}
+                    <div
+                      className={`w-[2px] h-5 rounded-full transition-all duration-300 ${isActive
+                        ? 'bg-[var(--sc-ink)]'
+                        : 'bg-transparent group-hover:bg-[var(--sc-ink)]/25'
                         }`}
-                      contentClassName="flex items-center justify-center w-full h-full px-4 py-3"
+                    />
+                    <span
+                      className={`text-base sm:text-lg transition-colors duration-200 ${isActive
+                        ? 'text-[var(--sc-ink)] font-semibold'
+                        : 'text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] font-normal'
+                        }`}
                     >
-                      <div className="flex items-center justify-center gap-2.5 sm:gap-3">
-                        <div className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center shrink-0 text-[var(--sc-ink)] transition-transform duration-300 group-hover:scale-110">
-                          {tech.icon}
+                      <ProximityText label={cat.label} variant="subheading" containerRef={sectionRef} />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Column: Grid of Tech Cards using ReactBits SpotlightCard */}
+            <div className="lg:col-span-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeCategory}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.28, ease: 'easeInOut' }}
+                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"
+                >
+                  {currentCategory.techs.map((tech) => {
+                    const isSelected = selectedTech === tech.name;
+                    return (
+                      <SpotlightCard
+                        key={tech.name}
+                        spotlightColor="rgba(var(--sc-ink-rgb), 0.06)"
+                        spotlightSize={260}
+                        onClick={() => setSelectedTech(tech.name)}
+                        className={`group h-20 sm:h-22 cursor-pointer transition-all duration-300 border ${isSelected
+                          ? 'border-[var(--sc-ink)] bg-[var(--surface-strong)] shadow-[0_8px_24px_rgba(var(--sc-ink-rgb),0.08)]'
+                          : 'border-[var(--line)] bg-[var(--sc-surface)]/85 hover:border-[var(--sc-ink)]/40 hover:bg-[var(--surface-strong)]'
+                          }`}
+                        contentClassName="flex items-center justify-center w-full h-full px-4 py-3"
+                      >
+                        <div className="flex items-center justify-center gap-2.5 sm:gap-3">
+                          <div className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center shrink-0 text-[var(--sc-ink)] transition-transform duration-300 group-hover:scale-110">
+                            {tech.icon}
+                          </div>
+                          <span className="text-xs sm:text-sm font-semibold text-[var(--sc-ink)] tracking-tight transition-colors whitespace-nowrap">
+                            <ProximityText label={tech.name} variant="label" containerRef={sectionRef} />
+                          </span>
                         </div>
-                        <span className="text-xs sm:text-sm font-semibold text-[var(--sc-ink)] tracking-tight transition-colors whitespace-nowrap">
-                          {tech.name}
-                        </span>
-                      </div>
-                    </SpotlightCard>
-                  );
-                })}
-              </motion.div>
-            </AnimatePresence>
+                      </SpotlightCard>
+                    );
+                  })}
+                </motion.div>
+              </AnimatePresence>
 
-            {/* Interactive Inspector Strip */}
-            <motion.div
-              layout
-              key={activeDetail.name}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="mt-8 p-5 sm:p-6 rounded-2xl border border-[var(--line)] bg-[var(--sc-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-            >
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--sc-ink)] font-bold px-2 py-0.5 rounded-md border border-[var(--line)] bg-[var(--sc-canvas)]">
-                    {activeDetail.category}
-                  </span>
-                  <span className="text-[var(--line)] text-xs">•</span>
-                  <span className="text-xs font-mono text-[var(--sc-ink-soft)]">
-                    Proven in: <strong className="text-[var(--sc-ink)] font-semibold">{activeDetail.usedIn}</strong>
-                  </span>
+              {/* Interactive Inspector Strip */}
+              <motion.div
+                layout
+                key={activeDetail.name}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="mt-8 p-5 sm:p-6 rounded-2xl border border-[var(--line)] bg-[var(--sc-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--sc-ink)] font-bold px-2 py-0.5 rounded-md border border-[var(--line)] bg-[var(--sc-canvas)]">
+                      <ProximityText label={activeDetail.category} variant="label" containerRef={sectionRef} />
+                    </span>
+                    <span className="text-[var(--line)] text-xs">•</span>
+                    <span className="text-xs font-mono text-[var(--sc-ink-soft)]">
+                      <ProximityText label="Proven in: " variant="body" containerRef={sectionRef} />
+                      <strong className="text-[var(--sc-ink)] font-semibold">
+                        <ProximityText label={activeDetail.usedIn} variant="subheading" containerRef={sectionRef} />
+                      </strong>
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-[var(--sc-ink)] tracking-tight flex items-center gap-2">
+                    <ProximityText label={activeDetail.name} variant="heading" containerRef={sectionRef} />
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] font-light leading-relaxed max-w-3xl">
+                    <ProximityText label={activeDetail.impact} variant="body" containerRef={sectionRef} />
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-[var(--sc-ink)] tracking-tight flex items-center gap-2">
-                  {activeDetail.name}
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] font-light leading-relaxed max-w-3xl">
-                  {activeDetail.impact}
-                </p>
-              </div>
 
-              <div className="shrink-0 flex items-center gap-1.5 text-xs font-mono text-[var(--sc-ink)] bg-[var(--sc-canvas)] border border-[var(--line)] px-3 py-1.5 rounded-xl self-start sm:self-center">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--sc-ink)]" />
-                Production Rigor
-              </div>
-            </motion.div>
+                <div className="shrink-0 flex items-center gap-1.5 text-xs font-mono text-[var(--sc-ink)] bg-[var(--sc-canvas)] border border-[var(--line)] px-3 py-1.5 rounded-xl self-start sm:self-center">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--sc-ink)]" />
+                  <ProximityText label="Production Rigor" variant="label" containerRef={sectionRef} />
+                </div>
+              </motion.div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  );
+      </section>
+      );
 }

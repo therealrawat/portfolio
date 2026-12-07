@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import ProjectImageStack from './reactbits/ProjectImageStack';
 import { navigateTo } from '../utils/navigation';
+import ProximityText from './ProximityText';
 
 interface DetailedProject {
   id: string;
@@ -185,6 +186,7 @@ const projectQuestions = [
 ];
 
 export default function ProjectsPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
   const [selectedDemoId, setSelectedDemoId] = useState<string>(detailedProjects[1].id);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [featuredImgIdx, setFeaturedImgIdx] = useState<number>(1);
@@ -217,441 +219,464 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sc-canvas)] text-[var(--sc-ink)] relative pt-28 pb-20 px-6 md:px-16 overflow-x-clip transition-colors duration-300">
-      <div className="max-w-5xl mx-auto relative z-10">
-        {/* Back Breadcrumb */}
-        <motion.div
-          initial={{ opacity: 0, x: -12 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.45 }}
-          className="mb-10 sm:mb-14"
-        >
-          <button
-            type="button"
-            onClick={() => navigateTo('home')}
-            className="inline-flex items-center gap-2 text-xs font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors group cursor-pointer"
+      <div
+        ref={pageRef}
+        className="min-h-screen bg-[var(--sc-canvas)] text-[var(--sc-ink)] relative pt-28 pb-20 px-6 md:px-16 overflow-x-clip transition-colors duration-300"
+      >
+        <div className="max-w-5xl mx-auto relative z-10">
+          {/* Back Breadcrumb */}
+          <motion.div
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45 }}
+            className="mb-10 sm:mb-14"
           >
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-            <span>Back to portfolio</span>
-          </button>
-        </motion.div>
-
-        {/* ─── 1. Hero Section ─────────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="mb-20 sm:mb-24"
-        >
-          <h1 className="text-4xl sm:text-6xl md:text-[64px] font-bold text-[var(--sc-ink)] tracking-tight leading-[1.03]">
-            Full-stack &amp; AI
-            <br />
-            engineer for hire.
-          </h1>
-
-          <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <p className="text-sm sm:text-[15px] text-[var(--sc-ink-soft)] max-w-md leading-relaxed font-normal">
-              I&apos;m Priyanshu Rawat, a Senior Software Engineer (4+ years) &mdash; full-stack &amp; AI engineer moving into product management. Open to freelance builds and full-time roles (engineering and product).
-            </p>
-
             <button
               type="button"
-              onClick={() => scrollToSection('contact')}
-              className="self-start md:self-center group inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] text-xs sm:text-sm font-semibold hover:opacity-90 shadow-[0_10px_24px_rgba(var(--sc-ink-rgb),0.14)] transition-all shrink-0 cursor-pointer"
+              onClick={() => navigateTo('home')}
+              className="inline-flex items-center gap-2 text-xs font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors group cursor-pointer"
             >
-              <span>Let&apos;s talk about your project</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
+              <ProximityText label="Back to portfolio" variant="label" containerRef={pageRef} />
             </button>
-          </div>
+          </motion.div>
 
-          {/* Horizontal Divider + Section Jump Links */}
-          <div className="mt-12 pt-5 border-t border-[var(--line)] flex flex-wrap items-center gap-x-8 gap-y-3">
-            {[
-              { label: 'Selected work', id: 'selected-work' },
-              { label: 'Services', id: 'services' },
-              { label: 'Demo collection', id: 'demo-collection' },
-              { label: 'Project questions', id: 'project-questions' },
-            ].map((anchor) => (
-              <button
-                key={anchor.id}
-                type="button"
-                onClick={() => scrollToSection(anchor.id)}
-                className="group inline-flex items-center gap-1.5 text-xs font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors cursor-pointer"
-              >
-                <span>{anchor.label}</span>
-                <ArrowDown className="w-3 h-3 transition-transform group-hover:translate-y-0.5" />
-              </button>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* ─── 2. Out in the world (Flagship Showcase) ─────────────────────── */}
-        <section id="selected-work" className="scroll-mt-24 mb-24 sm:mb-28">
-          <div className="flex items-end justify-between gap-4 mb-6">
-            <div>
-              <p className="text-xs text-[var(--sc-ink-soft)] mb-2">
-                Production systems. Built with intent.
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--sc-ink)] tracking-tight">
-                Out in the world.
-              </h2>
-            </div>
-            <span className="hidden sm:inline-block text-[10px] uppercase tracking-[0.22em] text-[var(--sc-ink-soft)] font-semibold">
-              Selected Project Work
-            </span>
-          </div>
-
-          {/* Browser-Framed Preview Window */}
+          {/* ─── 1. Hero Section ─────────────────────────────────────────────── */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            onMouseEnter={handlePreviewMouseEnter}
-            onMouseLeave={handlePreviewMouseLeave}
-            onClick={() =>
-              setFeaturedImgIdx((prev) => (prev + 1) % featuredProject.images.length)
-            }
-            className="group rounded-2xl border border-[var(--line)] bg-[var(--sc-surface)] overflow-hidden shadow-[0_14px_38px_-14px_rgba(var(--sc-ink-rgb),0.12)] cursor-pointer"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="mb-20 sm:mb-24"
           >
-            {/* Minimal Browser Chrome */}
-            <div className="px-4 py-2.5 border-b border-[var(--line)] bg-[var(--sc-canvas)] flex items-center justify-between gap-4">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--line)]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--line)]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--line)]" />
-              </div>
-              <span className="text-[11px] text-[var(--sc-ink-soft)] truncate">
-                {featuredProject.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-              </span>
-              <div
-                className="flex items-center gap-1.5"
-                onClick={(e) => e.stopPropagation()}
+            <h1 className="text-4xl sm:text-6xl md:text-[64px] font-bold text-[var(--sc-ink)] tracking-tight leading-[1.03]">
+              <ProximityText label="Full-stack & AI" variant="display" containerRef={pageRef} />
+              <br />
+              <ProximityText label="engineer for hire." variant="display" containerRef={pageRef} />
+            </h1>
+
+            <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <p className="text-sm sm:text-[15px] text-[var(--sc-ink-soft)] max-w-md leading-relaxed font-normal">
+                <ProximityText
+                  label="I'm Priyanshu Rawat, a Senior Software Engineer (4+ years) — full-stack & AI engineer moving into product management. Open to freelance builds and full-time roles (engineering and product)."
+                  variant="body"
+                  containerRef={pageRef}
+                />
+              </p>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact')}
+                className="self-start md:self-center group inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] text-xs sm:text-sm font-semibold hover:opacity-90 shadow-[0_10px_24px_rgba(var(--sc-ink-rgb),0.14)] transition-all shrink-0 cursor-pointer"
               >
-                {featuredProject.images.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    aria-label={`Preview screen ${idx + 1} of ${featuredProject.images.length}`}
-                    onClick={() => setFeaturedImgIdx(idx)}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${featuredImgIdx === idx
-                      ? 'w-4 bg-[var(--sc-ink)]'
-                      : 'w-1.5 bg-[var(--line)] hover:bg-[var(--sc-ink-soft)]'
-                      }`}
-                  />
-                ))}
-              </div>
+                <ProximityText label="Let's talk about your project" variant="label" containerRef={pageRef} />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
             </div>
 
-            <div className="relative aspect-[16/9] w-full bg-[var(--surface-strong)] overflow-hidden">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.img
-                  key={featuredProject.images[featuredImgIdx]}
-                  src={featuredProject.images[featuredImgIdx]}
-                  alt={`${featuredProject.title} preview ${featuredImgIdx + 1}`}
-                  initial={{ opacity: 0, y: 28, scale: 1.02 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -18, scale: 0.99 }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              </AnimatePresence>
+            {/* Horizontal Divider + Section Jump Links */}
+            <div className="mt-12 pt-5 border-t border-[var(--line)] flex flex-wrap items-center gap-x-8 gap-y-3">
+              {[
+                { label: 'Selected work', id: 'selected-work' },
+                { label: 'Services', id: 'services' },
+                { label: 'Demo collection', id: 'demo-collection' },
+                { label: 'Project questions', id: 'project-questions' },
+              ].map((anchor) => (
+                <button
+                  key={anchor.id}
+                  type="button"
+                  onClick={() => scrollToSection(anchor.id)}
+                  className="group inline-flex items-center gap-1.5 text-xs font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors cursor-pointer"
+                >
+                  <ProximityText label={anchor.label} variant="label" containerRef={pageRef} />
+                  <ArrowDown className="w-3 h-3 transition-transform group-hover:translate-y-0.5" />
+                </button>
+              ))}
             </div>
           </motion.div>
 
-          {/* Flagship Metadata Row */}
-          <div className="mt-6 pb-14 border-b border-[var(--line)] flex flex-col md:flex-row md:items-start justify-between gap-6">
-            <div className="max-w-lg">
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[var(--sc-ink-soft)] font-semibold block mb-1.5">
-                {featuredProject.category}
-              </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-[var(--sc-ink)] tracking-tight mb-2">
-                {featuredProject.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] leading-relaxed">
-                {featuredProject.pmPhilosophy}
-              </p>
-            </div>
-
-            <div className="flex flex-col items-start md:items-end gap-2 text-xs shrink-0">
-              <span className="text-[var(--sc-ink-soft)]">
-                {featuredProject.techStack.slice(0, 3).join(', ')}
-              </span>
-              <span className="text-[var(--sc-ink-soft)]">
-                {featuredProject.highlightMetric}
-              </span>
-              <div className="mt-1 flex items-center gap-4">
-                {featuredProject.prdUrl && (
-                  <a
-                    href={featuredProject.prdUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors"
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    <span>Read PRD</span>
-                  </a>
-                )}
-                <a
-                  href={featuredProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[var(--sc-ink)] hover:opacity-75 transition-opacity"
-                >
-                  <span>Visit live site</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+          {/* ─── 2. Out in the world (Flagship Showcase) ─────────────────────── */}
+          <section id="selected-work" className="scroll-mt-24 mb-24 sm:mb-28">
+            <div className="flex items-end justify-between gap-4 mb-6">
+              <div>
+                <p className="text-xs text-[var(--sc-ink-soft)] mb-2">
+                  <ProximityText label="Production systems. Built with intent." variant="body" containerRef={pageRef} />
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-[var(--sc-ink)] tracking-tight">
+                  <ProximityText label="Out in the world." variant="heading" containerRef={pageRef} />
+                </h2>
               </div>
+              <span className="hidden sm:inline-block text-[10px] uppercase tracking-[0.22em] text-[var(--sc-ink-soft)] font-semibold">
+                <ProximityText label="Selected Project Work" variant="label" containerRef={pageRef} />
+              </span>
             </div>
-          </div>
-        </section>
 
-        {/* ─── 3. Services & Capabilities (Hairline Rows) ──────────────────── */}
-        <section id="services" className="scroll-mt-24 mb-24 sm:mb-28">
-          <span className="text-[10px] uppercase tracking-[0.22em] text-[var(--sc-ink-soft)] font-semibold block mb-3">
-            What I Offer
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--sc-ink)] tracking-tight leading-[1.1] mb-10 max-w-md">
-            Websites, applications
-            <br />
-            and the systems behind them.
-          </h2>
+            {/* Browser-Framed Preview Window */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              onMouseEnter={handlePreviewMouseEnter}
+              onMouseLeave={handlePreviewMouseLeave}
+              onClick={() =>
+                setFeaturedImgIdx((prev) => (prev + 1) % featuredProject.images.length)
+              }
+              className="group rounded-2xl border border-[var(--line)] bg-[var(--sc-surface)] overflow-hidden shadow-[0_14px_38px_-14px_rgba(var(--sc-ink-rgb),0.12)] cursor-pointer"
+            >
+              {/* Minimal Browser Chrome */}
+              <div className="px-4 py-2.5 border-b border-[var(--line)] bg-[var(--sc-canvas)] flex items-center justify-between gap-4">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--line)]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--line)]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--line)]" />
+                </div>
+                <span className="text-[11px] text-[var(--sc-ink-soft)] truncate">
+                  <ProximityText
+                    label={featuredProject.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                    variant="label"
+                    containerRef={pageRef}
+                  />
+                </span>
+                <div
+                  className="flex items-center gap-1.5"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {featuredProject.images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-label={`Preview screen ${idx + 1} of ${featuredProject.images.length}`}
+                      onClick={() => setFeaturedImgIdx(idx)}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${featuredImgIdx === idx
+                        ? 'w-4 bg-[var(--sc-ink)]'
+                        : 'w-1.5 bg-[var(--line)] hover:bg-[var(--sc-ink-soft)]'
+                        }`}
+                    />
+                  ))}
+                </div>
+              </div>
 
-          <div className="border-t border-[var(--line)]">
-            {serviceLines.map((service) => (
-              <div
-                key={service.title}
-                className="py-6 border-b border-[var(--line)] grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start"
-              >
-                <h3 className="md:col-span-4 text-sm sm:text-[15px] font-semibold text-[var(--sc-ink)]">
-                  {service.title}
+              <div className="relative aspect-[16/9] w-full bg-[var(--surface-strong)] overflow-hidden">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.img
+                    key={featuredProject.images[featuredImgIdx]}
+                    src={featuredProject.images[featuredImgIdx]}
+                    alt={`${featuredProject.title} preview ${featuredImgIdx + 1}`}
+                    initial={{ opacity: 0, y: 28, scale: 1.02 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -18, scale: 0.99 }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                </AnimatePresence>
+              </div>
+            </motion.div>
+
+            {/* Flagship Metadata Row */}
+            <div className="mt-6 pb-14 border-b border-[var(--line)] flex flex-col md:flex-row md:items-start justify-between gap-6">
+              <div className="max-w-lg">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-[var(--sc-ink-soft)] font-semibold block mb-1.5">
+                  <ProximityText label={featuredProject.category} variant="label" containerRef={pageRef} />
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold text-[var(--sc-ink)] tracking-tight mb-2">
+                  <ProximityText label={featuredProject.title} variant="heading" containerRef={pageRef} />
                 </h3>
-                <p className="md:col-span-8 text-xs sm:text-sm text-[var(--sc-ink-soft)] leading-relaxed">
-                  {service.description}
+                <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] leading-relaxed">
+                  <ProximityText label={featuredProject.pmPhilosophy} variant="body" containerRef={pageRef} />
                 </p>
               </div>
-            ))}
-          </div>
 
-          <div className="mt-6">
-            <button
-              type="button"
-              onClick={() => scrollToSection('contact')}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--sc-ink)] hover:opacity-75 transition-opacity cursor-pointer"
-            >
-              <span>Discuss what you need built</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </section>
-
-        {/* ─── 4. Demo Collection (Interactive Project Switcher) ────────────── */}
-        <section id="demo-collection" className="scroll-mt-24 mb-24 sm:mb-28 pt-10 border-t border-[var(--line)]">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-              <p className="text-xs text-[var(--sc-ink-soft)] mb-2">
-                Explore the full system archive.
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--sc-ink)] tracking-tight">
-                Find your direction.
-              </h2>
+              <div className="flex flex-col items-start md:items-end gap-2 text-xs shrink-0">
+                <span className="text-[var(--sc-ink-soft)]">
+                  <ProximityText
+                    label={featuredProject.techStack.slice(0, 3).join(', ')}
+                    variant="body"
+                    containerRef={pageRef}
+                  />
+                </span>
+                <span className="text-[var(--sc-ink-soft)]">
+                  <ProximityText label={featuredProject.highlightMetric} variant="body" containerRef={pageRef} />
+                </span>
+                <div className="mt-1 flex items-center gap-4">
+                  {featuredProject.prdUrl && (
+                    <a
+                      href={featuredProject.prdUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <ProximityText label="Read PRD" variant="label" containerRef={pageRef} />
+                    </a>
+                  )}
+                  <a
+                    href={featuredProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[var(--sc-ink)] hover:opacity-75 transition-opacity"
+                  >
+                    <ProximityText label="Visit live site" variant="label" containerRef={pageRef} />
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
             </div>
-            <p className="text-xs text-[var(--sc-ink-soft)] max-w-xs sm:text-right">
-              Select a build below to inspect its product strategy, engineering stack, and live preview.
-            </p>
-          </div>
+          </section>
 
-          {/* Interactive Stage */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeDemo.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28 }}
-            >
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--sc-surface)] p-4 sm:p-8">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-                  <div className="lg:col-span-6 h-56 sm:h-64">
-                    <ProjectImageStack images={activeDemo.images} title={activeDemo.title} />
-                  </div>
+          {/* ─── 3. Services & Capabilities (Hairline Rows) ──────────────────── */}
+          <section id="services" className="scroll-mt-24 mb-24 sm:mb-28">
+            <span className="text-[10px] uppercase tracking-[0.22em] text-[var(--sc-ink-soft)] font-semibold block mb-3">
+              <ProximityText label="What I Offer" variant="label" containerRef={pageRef} />
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[var(--sc-ink)] tracking-tight leading-[1.1] mb-10 max-w-md">
+              <ProximityText label="Websites, applications" variant="heading" containerRef={pageRef} />
+              <br />
+              <ProximityText label="and the systems behind them." variant="heading" containerRef={pageRef} />
+            </h2>
 
-                  <div className="lg:col-span-6 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--sc-ink-soft)] font-semibold">
-                        {activeDemo.category}
-                      </span>
-                      <span className="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-lg border border-[var(--line)] bg-[var(--sc-canvas)] text-[var(--sc-ink)] font-semibold">
-                        {activeDemo.highlightMetric}
-                      </span>
+            <div className="border-t border-[var(--line)]">
+              {serviceLines.map((service) => (
+                <div
+                  key={service.title}
+                  className="py-6 border-b border-[var(--line)] grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start"
+                >
+                  <h3 className="md:col-span-4 text-sm sm:text-[15px] font-semibold text-[var(--sc-ink)]">
+                    <ProximityText label={service.title} variant="subheading" containerRef={pageRef} />
+                  </h3>
+                  <p className="md:col-span-8 text-xs sm:text-sm text-[var(--sc-ink-soft)] leading-relaxed">
+                    <ProximityText label={service.description} variant="body" containerRef={pageRef} />
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact')}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--sc-ink)] hover:opacity-75 transition-opacity cursor-pointer"
+              >
+                <ProximityText label="Discuss what you need built" variant="label" containerRef={pageRef} />
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </section>
+
+          {/* ─── 4. Demo Collection (Interactive Project Switcher) ────────────── */}
+          <section id="demo-collection" className="scroll-mt-24 mb-24 sm:mb-28 pt-10 border-t border-[var(--line)]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <p className="text-xs text-[var(--sc-ink-soft)] mb-2">
+                  <ProximityText label="Explore the full system archive." variant="body" containerRef={pageRef} />
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-[var(--sc-ink)] tracking-tight">
+                  <ProximityText label="Find your direction." variant="heading" containerRef={pageRef} />
+                </h2>
+              </div>
+              <p className="text-xs text-[var(--sc-ink-soft)] max-w-xs sm:text-right">
+                <ProximityText
+                  label="Select a build below to inspect its product strategy, engineering stack, and live preview."
+                  variant="body"
+                  containerRef={pageRef}
+                />
+              </p>
+            </div>
+
+            {/* Interactive Stage */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeDemo.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28 }}
+              >
+                <div className="rounded-2xl border border-[var(--line)] bg-[var(--sc-surface)] p-4 sm:p-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                    <div className="lg:col-span-6 h-56 sm:h-64">
+                      <ProjectImageStack images={activeDemo.images} title={activeDemo.title} />
                     </div>
 
-                    <div>
-                      <h3 className="text-2xl font-bold text-[var(--sc-ink)] tracking-tight">
-                        {activeDemo.title}
-                      </h3>
-                      <p className="text-xs text-[var(--sc-ink-soft)] mt-0.5">
-                        {activeDemo.subtitle}
-                      </p>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] leading-relaxed">
-                      {activeDemo.engineeringArch}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {activeDemo.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-[11px] px-2.5 py-1 rounded-lg border border-[var(--line)] bg-[var(--sc-canvas)] text-[var(--sc-ink-soft)]"
-                        >
-                          {tech}
+                    <div className="lg:col-span-6 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--sc-ink-soft)] font-semibold">
+                          <ProximityText label={activeDemo.category} variant="label" containerRef={pageRef} />
                         </span>
-                      ))}
-                    </div>
+                        <span className="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-lg border border-[var(--line)] bg-[var(--sc-canvas)] text-[var(--sc-ink)] font-semibold">
+                          <ProximityText label={activeDemo.highlightMetric} variant="label" containerRef={pageRef} />
+                        </span>
+                      </div>
 
-                    <div className="pt-2 flex flex-wrap items-center gap-3">
-                      <a
-                        href={activeDemo.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] text-xs font-semibold hover:opacity-90 transition-opacity"
-                      >
-                        <span>Live Prototype</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
+                      <div>
+                        <h3 className="text-2xl font-bold text-[var(--sc-ink)] tracking-tight">
+                          <ProximityText label={activeDemo.title} variant="heading" containerRef={pageRef} />
+                        </h3>
+                        <p className="text-xs text-[var(--sc-ink-soft)] mt-0.5">
+                          <ProximityText label={activeDemo.subtitle} variant="body" containerRef={pageRef} />
+                        </p>
+                      </div>
 
-                      <a
-                        href={activeDemo.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[var(--line)] bg-[var(--sc-canvas)] hover:bg-[var(--surface-strong)] text-[var(--sc-ink)] text-xs font-medium transition-colors"
-                      >
-                        <Github className="w-3.5 h-3.5 text-[var(--sc-ink-soft)]" />
-                        <span>Source Code</span>
-                      </a>
+                      <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] leading-relaxed">
+                        <ProximityText label={activeDemo.engineeringArch} variant="body" containerRef={pageRef} />
+                      </p>
 
-                      {activeDemo.prdUrl && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeDemo.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-[11px] px-2.5 py-1 rounded-lg border border-[var(--line)] bg-[var(--sc-canvas)] text-[var(--sc-ink-soft)]"
+                          >
+                            <ProximityText label={tech} variant="label" containerRef={pageRef} />
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="pt-2 flex flex-wrap items-center gap-3">
                         <a
-                          href={activeDemo.prdUrl}
+                          href={activeDemo.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] text-xs font-semibold hover:opacity-90 transition-opacity"
+                        >
+                          <ProximityText label="Live Prototype" variant="label" containerRef={pageRef} />
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+
+                        <a
+                          href={activeDemo.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[var(--line)] bg-[var(--sc-canvas)] hover:bg-[var(--surface-strong)] text-[var(--sc-ink)] text-xs font-medium transition-colors"
                         >
-                          <FileText className="w-3.5 h-3.5 text-[var(--sc-ink-soft)]" />
-                          <span>Read PRD</span>
+                          <Github className="w-3.5 h-3.5 text-[var(--sc-ink-soft)]" />
+                          <ProximityText label="Source Code" variant="label" containerRef={pageRef} />
                         </a>
-                      )}
+
+                        {activeDemo.prdUrl && (
+                          <a
+                            href={activeDemo.prdUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[var(--line)] bg-[var(--sc-canvas)] hover:bg-[var(--surface-strong)] text-[var(--sc-ink)] text-xs font-medium transition-colors"
+                          >
+                            <FileText className="w-3.5 h-3.5 text-[var(--sc-ink-soft)]" />
+                            <ProximityText label="Read PRD" variant="label" containerRef={pageRef} />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
 
-          {/* Selector Pill Tabs Below Stage */}
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            {detailedProjects.map((project) => {
-              const isSelected = project.id === activeDemo.id;
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  onClick={() => setSelectedDemoId(project.id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${isSelected
-                    ? 'bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] border border-[var(--sc-accent)]'
-                    : 'bg-[var(--sc-surface)] text-[var(--sc-ink-soft)] border border-[var(--line)] hover:text-[var(--sc-ink)] hover:bg-[var(--surface-strong)]'
-                    }`}
-                >
-                  {project.title}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ─── 5. Project Questions (2-Column Expandable Accordion) ─────────── */}
-        <section id="project-questions" className="scroll-mt-24 mb-24 sm:mb-28 pt-10 border-t border-[var(--line)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-4">
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--sc-ink)] tracking-tight">
-                Before I build.
-              </h2>
-            </div>
-
-            <div className="lg:col-span-8 border-t border-[var(--line)]">
-              {projectQuestions.map((item, idx) => {
-                const isOpen = openFaqIndex === idx;
+            {/* Selector Pill Tabs Below Stage */}
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              {detailedProjects.map((project) => {
+                const isSelected = project.id === activeDemo.id;
                 return (
-                  <div key={item.q} className="border-b border-[var(--line)]">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
-                    >
-                      <span className="text-sm sm:text-[15px] font-medium text-[var(--sc-ink)] group-hover:opacity-80 transition-opacity">
-                        {item.q}
-                      </span>
-                      <span className="shrink-0 text-[var(--sc-ink-soft)] group-hover:text-[var(--sc-ink)] transition-colors">
-                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                      </span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pb-5 text-xs sm:text-sm text-[var(--sc-ink-soft)] leading-relaxed pr-8">
-                            {item.a}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => setSelectedDemoId(project.id)}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${isSelected
+                      ? 'bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] border border-[var(--sc-accent)]'
+                      : 'bg-[var(--sc-surface)] text-[var(--sc-ink-soft)] border border-[var(--line)] hover:text-[var(--sc-ink)] hover:bg-[var(--surface-strong)]'
+                      }`}
+                  >
+                    <ProximityText label={project.title} variant="label" containerRef={pageRef} />
+                  </button>
                 );
               })}
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ─── 6. Centered Editorial Closing CTA ───────────────────────────── */}
-        <motion.section
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="py-12 sm:py-16 text-center flex flex-col items-center"
-        >
-          <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--sc-ink-soft)] font-semibold mb-3">
-            Ready When You Are
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-bold text-[var(--sc-ink)] tracking-tight leading-[1.06] mb-4">
-            Let&apos;s make it
-            <br />
-            your own.
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] max-w-sm leading-relaxed mb-7">
-            Whether you&apos;re hiring for a senior engineering role or scoping a custom build, let&apos;s start a conversation.
-          </p>
+          {/* ─── 5. Project Questions (2-Column Expandable Accordion) ─────────── */}
+          <section id="project-questions" className="scroll-mt-24 mb-24 sm:mb-28 pt-10 border-t border-[var(--line)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-4">
+                <h2 className="text-3xl sm:text-4xl font-bold text-[var(--sc-ink)] tracking-tight">
+                  <ProximityText label="Before I build." variant="heading" containerRef={pageRef} />
+                </h2>
+              </div>
 
-          <a
-            href="mailto:priyanshurawat.business@gmail.com"
-            className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] text-xs sm:text-sm font-semibold hover:opacity-90 shadow-[0_10px_24px_rgba(var(--sc-ink-rgb),0.14)] transition-all"
+              <div className="lg:col-span-8 border-t border-[var(--line)]">
+                {projectQuestions.map((item, idx) => {
+                  const isOpen = openFaqIndex === idx;
+                  return (
+                    <div key={item.q} className="border-b border-[var(--line)]">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                        className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                      >
+                        <span className="text-sm sm:text-[15px] font-medium text-[var(--sc-ink)] group-hover:opacity-80 transition-opacity">
+                          <ProximityText label={item.q} variant="subheading" containerRef={pageRef} />
+                        </span>
+                        <span className="shrink-0 text-[var(--sc-ink-soft)] group-hover:text-[var(--sc-ink)] transition-colors">
+                          {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                        </span>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <p className="pb-5 text-xs sm:text-sm text-[var(--sc-ink-soft)] leading-relaxed pr-8">
+                              <ProximityText label={item.a} variant="body" containerRef={pageRef} />
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* ─── 6. Centered Editorial Closing CTA ───────────────────────────── */}
+          <motion.section
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="py-12 sm:py-16 text-center flex flex-col items-center"
           >
-            <span>Start a conversation</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--sc-ink-soft)] font-semibold mb-3">
+              <ProximityText label="Ready When You Are" variant="label" containerRef={pageRef} />
+            </span>
+            <h2 className="text-4xl sm:text-5xl font-bold text-[var(--sc-ink)] tracking-tight leading-[1.06] mb-4">
+              <ProximityText label="Let's make it" variant="heading" containerRef={pageRef} />
+              <br />
+              <ProximityText label="your own." variant="heading" containerRef={pageRef} />
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] max-w-sm leading-relaxed mb-7">
+              <ProximityText
+                label="Whether you're hiring for a senior engineering role or scoping a custom build, let's start a conversation."
+                variant="body"
+                containerRef={pageRef}
+              />
+            </p>
 
-          <span className="mt-4 text-[11px] text-[var(--sc-ink-soft)]">
-            priyanshurawat.business@gmail.com
-          </span>
-        </motion.section>
+            <a
+              href="mailto:priyanshurawat.business@gmail.com"
+              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] text-xs sm:text-sm font-semibold hover:opacity-90 shadow-[0_10px_24px_rgba(var(--sc-ink-rgb),0.14)] transition-all"
+            >
+              <ProximityText label="Start a conversation" variant="label" containerRef={pageRef} />
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+
+            <span className="mt-4 text-[11px] text-[var(--sc-ink-soft)]">
+              <ProximityText label="priyanshurawat.business@gmail.com" variant="label" containerRef={pageRef} />
+            </span>
+          </motion.section>
+        </div>
       </div>
-    </div>
-  );
+      );
 }

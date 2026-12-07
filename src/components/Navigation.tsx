@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 // import { CheckCircle2, Loader2 } from 'lucide-react';
 import { ArrowUpRight, Menu, X, Sun, Moon } from 'lucide-react';
@@ -6,6 +6,7 @@ import logoDark from '../assets/pr-dark.svg';
 import logoLight from '../assets/pr-light.svg';
 import { navigateTo, getCurrentRoute, type PageRoute } from '../utils/navigation';
 import { useTheme } from '../context/theme';
+import ProximityText from './ProximityText';
 
 const LinkedinFilledIcon = ({ className = 'w-3.5 h-3.5' }: { className?: string }) => (
   <svg
@@ -34,6 +35,7 @@ const navItems: NavItem[] = [
 ];
 
 export default function Navigation() {
+  const headerRef = useRef<HTMLElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   // const [downloadState, setDownloadState] = useState<'idle' | 'loading' | 'completed'>('idle');
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -176,167 +178,167 @@ export default function Navigation() {
       />
 
       {/* Floating Header Container (inverted polarity: dark in light mode, light in dark mode) */}
-      <header className="fixed top-0 left-0 right-0 z-50 flex flex-col items-center pointer-events-none pt-3 md:pt-4 px-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
-        <motion.div
-          layout
-          transition={{
-            type: 'spring',
-            stiffness: 280,
-            damping: 28,
-          }}
-          className={`pointer-events-auto flex items-center justify-between bg-[#141414]/95 dark:bg-[#f7f4f0]/95 backdrop-blur-xl border border-[#232329] dark:border-[#deddd8] rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.22)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled || currentRoute === 'about'
-            ? 'w-full max-w-4xl py-2 px-3 sm:px-4'
-            : 'w-full max-w-5xl py-2.5 px-4 sm:px-5'
-            }`}
-        >
-          {/* Left: Brand + Slash + Nav Links */}
-          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
-            {/* Brand Logo */}
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLogoClick();
-              }}
-              onMouseEnter={() => {
-                if (!prefersReducedMotion) setIsBrandHovered(true);
-              }}
-              onMouseLeave={() => setIsBrandHovered(false)}
-              onMouseUp={(e) => e.currentTarget.blur()}
-              className="flex items-center gap-2 group shrink-0 cursor-pointer rounded-lg"
-              aria-label="Priyanshu Rawat, home"
-            >
-              <div className="relative flex items-center justify-center">
-                <img
-                  src={logo}
-                  alt=""
-                  aria-hidden="true"
-                  className="h-4 sm:h-[1.15rem] w-auto opacity-95 transition-transform duration-300 group-hover:scale-110"
-                />
-                <span className="absolute -inset-1 rounded-full bg-white/10 dark:bg-[#141414]/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
-              </div>
-              <span
-                aria-hidden="true"
-                className="relative inline-flex items-center overflow-hidden h-[1.2em] min-w-[78px] sm:min-w-[88px] text-sm sm:text-base font-black tracking-tight text-[#f8f7f4] dark:text-[#141414] leading-none whitespace-nowrap"
-              >
-                {prefersReducedMotion ? (
-                  <span className="inline-flex items-center">
-                    Priyanshu<span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
-                  </span>
-                ) : (
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.span
-                      key={brandWord}
-                      initial={{ y: showRawat ? '100%' : '-100%', opacity: 0, filter: 'blur(3px)' }}
-                      animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-                      exit={{ y: showRawat ? '-100%' : '100%', opacity: 0, filter: 'blur(3px)' }}
-                      transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-                      className="inline-flex items-center"
-                    >
-                      {brandWord}
-                      <span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
-                    </motion.span>
-                  </AnimatePresence>
-                )}
-              </span>
-            </a>
-
-            {/* Subtle Divider Slash */}
-            <span className="text-[#2e2e36] dark:text-[#deddd8] text-sm font-light select-none hidden sm:inline">/</span>
-
-            {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-1 sm:gap-1.5" aria-label="Main Navigation">
-              {navItems.map((item) => {
-                const isActive =
-                  (currentRoute === 'about' && item.id === 'about') ||
-                  (currentRoute === 'projects' && item.id === 'projects');
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => handleNavClick(item.id)}
-                    onMouseUp={(e) => e.currentTarget.blur()}
-                    className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer focus:outline-none ${isActive
-                      ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
-                      : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
-                      }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
-
-          {/* Right: Actions */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            {/* Theme Toggle Button */}
-            <button
-              type="button"
-              onClick={(e) => {
-                setHasToggledTheme(true);
-                toggleTheme(e.currentTarget);
-              }}
-              onMouseUp={(e) => e.currentTarget.blur()}
-              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0 cursor-pointer"
-            >
-              <motion.span
-                key={theme}
-                initial={
-                  hasToggledTheme && !prefersReducedMotion
-                    ? { rotate: -90, scale: 0.6, opacity: 0.25 }
-                    : false
-                }
-                animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                transition={
-                  prefersReducedMotion
-                    ? { duration: 0 }
-                    : { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
-                }
-                className="inline-flex items-center justify-center"
-              >
-                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </motion.span>
-            </button>
-
-            {/* LinkedIn Profile Button */}
-            <a
-              href="https://linkedin.com/in/rawat-priyanshu"
-              target="_blank"
-              rel="noopener noreferrer"
-              onMouseUp={(e) => e.currentTarget.blur()}
-              aria-label="LinkedIn Profile"
-              className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-xs font-medium text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0"
-            >
-              <LinkedinFilledIcon className="w-3.5 h-3.5 text-[#a8a7a3] dark:text-[#5b5a57]" />
-              <span>LinkedIn</span>
-            </a>
-
-            {/* Mobile Quick Link: About Me (regular internal nav styling, never primary CTA) */}
-            <button
-              onClick={() => handleNavClick('about')}
-              onMouseUp={(e) => e.currentTarget.blur()}
-              className={`md:hidden inline-flex items-center justify-center h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
-                currentRoute === 'about'
-                  ? 'bg-[#f8f7f4]/15 text-[#f8f7f4] dark:bg-[#141414]/10 dark:text-[#141414]'
-                  : 'text-[#d4d3cf] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#4e4d4a] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
+        <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 flex flex-col items-center pointer-events-none pt-3 md:pt-4 px-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+          <motion.div
+            layout
+            transition={{
+              type: 'spring',
+              stiffness: 280,
+              damping: 28,
+            }}
+            className={`pointer-events-auto flex items-center justify-between bg-[#141414]/95 dark:bg-[#f7f4f0]/95 backdrop-blur-xl border border-[#232329] dark:border-[#deddd8] rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.22)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled || currentRoute === 'about'
+              ? 'w-full max-w-4xl py-2 px-3 sm:px-4'
+              : 'w-full max-w-5xl py-2.5 px-4 sm:px-5'
               }`}
-            >
-              <span>About Me</span>
-            </button>
+          >
+            {/* Left: Brand + Slash + Nav Links */}
+            <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+              {/* Brand Logo */}
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLogoClick();
+                }}
+                onMouseEnter={() => {
+                  if (!prefersReducedMotion) setIsBrandHovered(true);
+                }}
+                onMouseLeave={() => setIsBrandHovered(false)}
+                onMouseUp={(e) => e.currentTarget.blur()}
+                className="flex items-center gap-2 group shrink-0 cursor-pointer rounded-lg"
+                aria-label="Priyanshu Rawat, home"
+              >
+                <div className="relative flex items-center justify-center">
+                  <img
+                    src={logo}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-4 sm:h-[1.15rem] w-auto opacity-95 transition-transform duration-300 group-hover:scale-110"
+                  />
+                  <span className="absolute -inset-1 rounded-full bg-white/10 dark:bg-[#141414]/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="relative inline-flex items-center overflow-hidden h-[1.2em] min-w-[78px] sm:min-w-[88px] text-sm sm:text-base font-black tracking-tight text-[#f8f7f4] dark:text-[#141414] leading-none whitespace-nowrap"
+                >
+                  {prefersReducedMotion ? (
+                    <span className="inline-flex items-center">
+                      <ProximityText label="Priyanshu" variant="heading" containerRef={headerRef} />
+                      <span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
+                    </span>
+                  ) : (
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span
+                        key={brandWord}
+                        initial={{ y: showRawat ? '100%' : '-100%', opacity: 0, filter: 'blur(3px)' }}
+                        animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+                        exit={{ y: showRawat ? '-100%' : '100%', opacity: 0, filter: 'blur(3px)' }}
+                        transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="inline-flex items-center"
+                      >
+                        <ProximityText label={brandWord} variant="heading" containerRef={headerRef} />
+                        <span className="text-[#9e9d99] dark:text-[#5b5a57]">.</span>
+                      </motion.span>
+                    </AnimatePresence>
+                  )}
+                </span>
+              </a>
 
-            {/* Primary Monochrome CTA (Desktop) */}
-            <button
-              onClick={handleConnectClick}
-              onMouseUp={(e) => e.currentTarget.blur()}
-              className="hidden md:inline-flex group items-center justify-center gap-2 h-9 px-4 rounded-xl text-xs font-semibold whitespace-nowrap text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
-            >
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              <span>Let&apos;s Connect</span>
-            </button>
+              {/* Subtle Divider Slash */}
+              <span className="text-[#2e2e36] dark:text-[#deddd8] text-sm font-light select-none hidden sm:inline">/</span>
 
-            {/* Resume CTA (commented out for now)
+              {/* Desktop Navigation Links */}
+              <nav className="hidden md:flex items-center gap-1 sm:gap-1.5" aria-label="Main Navigation">
+                {navItems.map((item) => {
+                  const isActive =
+                    (currentRoute === 'about' && item.id === 'about') ||
+                    (currentRoute === 'projects' && item.id === 'projects');
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => handleNavClick(item.id)}
+                      onMouseUp={(e) => e.currentTarget.blur()}
+                      className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer focus:outline-none ${isActive
+                        ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
+                        : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
+                        }`}
+                    >
+                      <ProximityText label={item.label} variant="label" containerRef={headerRef} />
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Right: Actions */}
+            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+              {/* Theme Toggle Button */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  setHasToggledTheme(true);
+                  toggleTheme(e.currentTarget);
+                }}
+                onMouseUp={(e) => e.currentTarget.blur()}
+                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0 cursor-pointer"
+              >
+                <motion.span
+                  key={theme}
+                  initial={
+                    hasToggledTheme && !prefersReducedMotion
+                      ? { rotate: -90, scale: 0.6, opacity: 0.25 }
+                      : false
+                  }
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
+                  }
+                  className="inline-flex items-center justify-center"
+                >
+                  {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                </motion.span>
+              </button>
+
+              {/* LinkedIn Profile Button */}
+              <a
+                href="https://linkedin.com/in/rawat-priyanshu"
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseUp={(e) => e.currentTarget.blur()}
+                aria-label="LinkedIn Profile"
+                className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-xs font-medium text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0"
+              >
+                <LinkedinFilledIcon className="w-3.5 h-3.5 text-[#a8a7a3] dark:text-[#5b5a57]" />
+                <ProximityText label="LinkedIn" variant="label" containerRef={headerRef} />
+              </a>
+
+              {/* Mobile Quick Link: About Me (regular internal nav styling, never primary CTA) */}
+              <button
+                onClick={() => handleNavClick('about')}
+                onMouseUp={(e) => e.currentTarget.blur()}
+                className={`md:hidden inline-flex items-center justify-center h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${currentRoute === 'about'
+                    ? 'bg-[#f8f7f4]/15 text-[#f8f7f4] dark:bg-[#141414]/10 dark:text-[#141414]'
+                    : 'text-[#d4d3cf] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#4e4d4a] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
+                  }`}
+              >
+                <ProximityText label="About Me" variant="label" containerRef={headerRef} />
+              </button>
+
+              {/* Primary Monochrome CTA (Desktop) */}
+              <button
+                onClick={handleConnectClick}
+                onMouseUp={(e) => e.currentTarget.blur()}
+                className="hidden md:inline-flex group items-center justify-center gap-2 h-9 px-4 rounded-xl text-xs font-semibold whitespace-nowrap text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+              >
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ProximityText label="Let's Connect" variant="label" containerRef={headerRef} />
+              </button>
+
+              {/* Resume CTA (commented out for now)
             <button
               onClick={handleDownload}
               onMouseUp={(e) => e.currentTarget.blur()}
@@ -354,69 +356,69 @@ export default function Navigation() {
             </button>
             */}
 
-            {/* Mobile Menu Toggle Button */}
-            <button
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              onMouseUp={(e) => e.currentTarget.blur()}
-              className="md:hidden w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] text-[#a8a7a3] hover:text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:text-[#5b5a57] dark:hover:text-[#141414] focus:outline-none flex items-center justify-center"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
-        </motion.div>
+              {/* Mobile Menu Toggle Button */}
+              <button
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                onMouseUp={(e) => e.currentTarget.blur()}
+                className="md:hidden w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] text-[#a8a7a3] hover:text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:text-[#5b5a57] dark:hover:text-[#141414] focus:outline-none flex items-center justify-center"
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              </button>
+            </div>
+          </motion.div>
 
-        {/* Mobile Dropdown Menu */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-              className="pointer-events-auto w-[94%] max-w-sm mt-2 p-3 bg-[#141414]/95 dark:bg-[#f7f4f0]/95 backdrop-blur-2xl border border-[#232329] dark:border-[#deddd8] rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.35)] flex flex-col gap-1 md:hidden"
-            >
-              {navItems
-                .filter((item) => item.id !== 'about')
-                .map((item) => {
-                  const isActive = currentRoute === 'projects' && item.id === 'projects';
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => handleNavClick(item.id)}
-                      className={`flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isActive
-                        ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
-                        : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]'
-                        }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
+          {/* Mobile Dropdown Menu */}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="pointer-events-auto w-[94%] max-w-sm mt-2 p-3 bg-[#141414]/95 dark:bg-[#f7f4f0]/95 backdrop-blur-2xl border border-[#232329] dark:border-[#deddd8] rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.35)] flex flex-col gap-1 md:hidden"
+              >
+                {navItems
+                  .filter((item) => item.id !== 'about')
+                  .map((item) => {
+                    const isActive = currentRoute === 'projects' && item.id === 'projects';
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => handleNavClick(item.id)}
+                        className={`flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isActive
+                          ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
+                          : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]'
+                          }`}
+                      >
+                        <ProximityText label={item.label} variant="label" containerRef={headerRef} />
+                      </button>
+                    );
+                  })}
 
-              <div className="pt-2 mt-1 border-t border-white/10 dark:border-[#deddd8] flex items-center justify-between gap-2 px-1.5">
-                <a
-                  href="https://linkedin.com/in/rawat-priyanshu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-[#a8a7a3] hover:text-[#f8f7f4] dark:text-[#5b5a57] dark:hover:text-[#141414] py-1.5 px-2"
-                >
-                  <LinkedinFilledIcon className="w-3.5 h-3.5" />
-                  <span>LinkedIn</span>
-                </a>
+                <div className="pt-2 mt-1 border-t border-white/10 dark:border-[#deddd8] flex items-center justify-between gap-2 px-1.5">
+                  <a
+                    href="https://linkedin.com/in/rawat-priyanshu"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-xs text-[#a8a7a3] hover:text-[#f8f7f4] dark:text-[#5b5a57] dark:hover:text-[#141414] py-1.5 px-2"
+                  >
+                    <LinkedinFilledIcon className="w-3.5 h-3.5" />
+                    <ProximityText label="LinkedIn" variant="label" containerRef={headerRef} />
+                  </a>
 
-                <button
-                  onClick={handleConnectClick}
-                  className="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-xl text-[11px] font-semibold text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 cursor-pointer transition-colors"
-                >
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                  <span>Let&apos;s Connect</span>
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
-    </>
-  );
+                  <button
+                    onClick={handleConnectClick}
+                    className="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-xl text-[11px] font-semibold text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 cursor-pointer transition-colors"
+                  >
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ProximityText label="Let's Connect" variant="label" containerRef={headerRef} />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </header>
+      </>
+      );
 }

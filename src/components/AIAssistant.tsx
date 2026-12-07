@@ -5,6 +5,7 @@ import { PORTFOLIO_CONTEXT, getContextForSection, type SectionContext } from '..
 import logoDark from '../assets/pr-dark.svg';
 import logoLight from '../assets/pr-light.svg';
 import { useTheme } from '../context/theme';
+import ProximityText from './ProximityText';
 
 /* ─── Copy Button for Assistant Message ────────────────────────────────── */
 
@@ -333,7 +334,7 @@ Your Role & Contact Policy:
           aria-label="Open AI Assistant"
         >
           <MessageCircle className="w-4 h-4" />
-          <span>Ask AI</span>
+          <ProximityText label="Ask AI" variant="label" />
         </motion.button>
       )}
 
@@ -359,10 +360,10 @@ Your Role & Contact Policy:
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold text-[var(--sc-ink)] leading-tight truncate">
-                    Priyanshu&apos;s AI Assistant
+                    <ProximityText label="Priyanshu's AI Assistant" variant="subheading" />
                   </h3>
                   <p className="text-xs text-[var(--sc-ink-soft)] mt-0.5 truncate">
-                    Projects, skills &amp; experience
+                    <ProximityText label="Projects, skills & experience" variant="body" />
                   </p>
                 </div>
               </div>
@@ -395,9 +396,9 @@ Your Role & Contact Policy:
             {messages.length === 0 && !isLoading ? (
               <div className="flex-1 flex flex-col justify-center px-5 sm:px-6 py-8 overflow-y-auto">
                 <h4 className="text-[26px] sm:text-[30px] font-bold tracking-tight text-[var(--sc-ink)] leading-[1.12]">
-                  Get to know
+                  <ProximityText label="Get to know" variant="heading" />
                   <br />
-                  Priyanshu&apos;s work.
+                  <ProximityText label="Priyanshu's work." variant="heading" />
                 </h4>
               </div>
             ) : (
@@ -471,11 +472,10 @@ Your Role & Contact Policy:
                   type="button"
                   onClick={() => sendMessage()}
                   disabled={!input.trim() || isLoading}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ${
-                    input.trim() && !isLoading
+                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ${input.trim() && !isLoading
                       ? 'bg-[var(--sc-accent)] text-[var(--sc-accent-ink)] hover:opacity-90'
                       : 'bg-[var(--sc-ink)]/25 text-[var(--sc-canvas)]'
-                  }`}
+                    }`}
                   aria-label="Send message"
                 >
                   <ArrowUp className="w-4 h-4" />
@@ -483,7 +483,7 @@ Your Role & Contact Policy:
               </div>
 
               <p className="mt-2.5 text-center text-[10px] sm:text-[11px] text-[var(--sc-ink-soft)]">
-                AI can make mistakes. Confirm details with Priyanshu.
+                <ProximityText label="AI can make mistakes. Confirm details with Priyanshu." variant="body" />
               </p>
             </div>
           </motion.div>

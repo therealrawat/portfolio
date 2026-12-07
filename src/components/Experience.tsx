@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ProximityText from './ProximityText';
 
 interface ExperienceItem {
   company: string;
@@ -142,6 +143,7 @@ function RollingYear({
 }
 
 export default function Experience() {
+  const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressLineRef = useRef<HTMLDivElement>(null);
@@ -252,6 +254,7 @@ export default function Experience() {
 
   return (
     <section
+      ref={sectionRef}
       id="experience"
       className="relative py-28 md:py-36 px-6 md:px-12 lg:px-16 bg-[var(--sc-canvas)] transition-colors duration-300 overflow-x-clip"
     >
@@ -260,12 +263,16 @@ export default function Experience() {
           {/* Left Sticky Column: Heading + Rolling Year */}
           <div className="lg:col-span-5 lg:sticky lg:top-32 self-start">
             <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] font-semibold text-[var(--sc-ink-soft)] block mb-5">
-              Career &amp; Experience
+              <ProximityText label="Career & Experience" variant="label" containerRef={sectionRef} />
             </span>
 
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[0.98] mb-8 sm:mb-10">
-              <span className="block text-[var(--sc-ink)]">Along</span>
-              <span className="block text-[var(--sc-ink-soft)] font-medium">the way.</span>
+              <span className="block text-[var(--sc-ink)]">
+                <ProximityText label="Along" variant="heading" containerRef={sectionRef} />
+              </span>
+              <span className="block text-[var(--sc-ink-soft)] font-medium">
+                <ProximityText label="the way." variant="heading" containerRef={sectionRef} />
+              </span>
             </h2>
 
             <div className="space-y-3">
@@ -276,9 +283,9 @@ export default function Experience() {
               />
 
               <p className="text-xs sm:text-sm text-[var(--sc-ink-soft)] font-normal">
-                A continuous progression &middot;{' '}
+                <ProximityText label="A continuous progression · " variant="body" containerRef={sectionRef} />
                 <span className="text-[var(--sc-ink)] font-medium">
-                  {activeExperience.period}
+                  <ProximityText label={activeExperience.period} variant="label" containerRef={sectionRef} />
                 </span>
               </p>
             </div>
@@ -309,8 +316,8 @@ export default function Experience() {
                   <div
                     key={exp.company}
                     className={`relative transition-opacity duration-500 ${isActive
-                        ? 'opacity-100'
-                        : 'lg:opacity-55 lg:hover:opacity-90 opacity-100'
+                      ? 'opacity-100'
+                      : 'lg:opacity-55 lg:hover:opacity-90 opacity-100'
                       }`}
                   >
                     {/* Timeline Node Dot: solid when reached, hollow ring when unreached */}
@@ -320,32 +327,32 @@ export default function Experience() {
                       }}
                       aria-hidden="true"
                       className={`absolute -left-8 sm:-left-12 top-2 w-[9px] h-[9px] rounded-full transition-colors duration-200 ${isReached
-                          ? 'bg-[var(--sc-ink)]'
-                          : 'bg-[var(--sc-canvas)] border border-[var(--sc-ink-soft)]/60'
+                        ? 'bg-[var(--sc-ink)]'
+                        : 'bg-[var(--sc-canvas)] border border-[var(--sc-ink-soft)]/60'
                         }`}
                     />
 
                     {/* Metadata Row */}
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs mb-3">
                       <span className="font-semibold text-[var(--sc-ink)]">
-                        {exp.period}
+                        <ProximityText label={exp.period} variant="label" containerRef={sectionRef} />
                       </span>
                       <span className="text-[var(--sc-ink-soft)]">
-                        {exp.employmentType}
+                        <ProximityText label={exp.employmentType} variant="label" containerRef={sectionRef} />
                       </span>
                       <span className="text-[var(--sc-ink-soft)]/80">
-                        {exp.location}
+                        <ProximityText label={exp.location} variant="label" containerRef={sectionRef} />
                       </span>
                     </div>
 
                     {/* Company Title */}
                     <h3 className="text-2xl sm:text-3xl md:text-[2.1rem] font-bold text-[var(--sc-ink)] tracking-tight leading-tight">
-                      {exp.company}
+                      <ProximityText label={exp.company} variant="heading" containerRef={sectionRef} />
                     </h3>
 
                     {/* Role Subtitle */}
                     <p className="text-sm sm:text-base font-semibold text-[var(--sc-ink)]/90 mt-1.5 mb-5">
-                      {exp.role}
+                      <ProximityText label={exp.role} variant="subheading" containerRef={sectionRef} />
                     </p>
 
                     {/* Description Bullets */}
@@ -355,7 +362,7 @@ export default function Experience() {
                           key={bIdx}
                           className="text-sm sm:text-[15px] text-[var(--sc-ink-soft)] leading-relaxed font-normal"
                         >
-                          {bullet}
+                          <ProximityText label={bullet} variant="body" containerRef={sectionRef} />
                         </p>
                       ))}
 
@@ -377,7 +384,7 @@ export default function Experience() {
                                 key={`more-${bIdx}`}
                                 className="text-sm sm:text-[15px] text-[var(--sc-ink-soft)] leading-relaxed font-normal"
                               >
-                                {bullet}
+                                <ProximityText label={bullet} variant="body" containerRef={sectionRef} />
                               </p>
                             ))}
                           </motion.div>
@@ -391,7 +398,11 @@ export default function Experience() {
                             onClick={() => toggleExpand(index)}
                             className="text-xs sm:text-sm font-medium text-[var(--sc-ink-soft)] hover:text-[var(--sc-ink)] transition-colors cursor-pointer inline-flex items-center gap-1 select-none"
                           >
-                            {isExpanded ? 'Hide details' : 'Read more...'}
+                            <ProximityText
+                              label={isExpanded ? 'Hide details' : 'Read more...'}
+                              variant="label"
+                              containerRef={sectionRef}
+                            />
                           </button>
                         </div>
                       )}

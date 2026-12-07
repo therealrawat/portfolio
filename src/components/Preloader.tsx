@@ -9,23 +9,16 @@ interface PreloaderProps {
 }
 
 const BOARD_WORDS = ['RAWAT', 'PRIYANSHU'];
-const LOCKED_AT_MS = 1700;
 const EXIT_AT_MS = 2150;
 const REDUCED_EXIT_AT_MS = 950;
 
 export default function Preloader({ onReady, onComplete }: PreloaderProps) {
   const { theme } = useTheme();
-  const [locked, setLocked] = useState(false);
   const [complete, setComplete] = useState(false);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const lockDelay = reducedMotion ? 450 : LOCKED_AT_MS;
     const exitDelay = reducedMotion ? REDUCED_EXIT_AT_MS : EXIT_AT_MS;
-
-    const lockTimer = window.setTimeout(() => {
-      setLocked(true);
-    }, lockDelay);
 
     const exitTimer = window.setTimeout(() => {
       setComplete(true);
@@ -33,7 +26,6 @@ export default function Preloader({ onReady, onComplete }: PreloaderProps) {
     }, exitDelay);
 
     return () => {
-      window.clearTimeout(lockTimer);
       window.clearTimeout(exitTimer);
     };
   }, [onReady]);
