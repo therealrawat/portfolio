@@ -1,8 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import Navigation from './components/Navigation';
-import Hero from './components/Hero';
+import SceneTrack from './components/scene/SceneTrack';
 // import ValueProp from './components/ValueProp';
 import Preloader from './components/Preloader';
+import { LenisProvider } from './context/LenisProvider';
 import { getCurrentRoute, type PageRoute } from './utils/navigation';
 
 const loadAboutMe = () => import('./components/AboutMe');
@@ -83,60 +84,62 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen relative transition-colors duration-300 bg-[var(--sc-canvas)] selection:bg-[var(--sc-ink)]/15 selection:text-[var(--sc-ink)] text-[var(--sc-ink)]">
-      {/* Preloader */}
-      {showPreloader && (
-        <Preloader onReady={handlePreloaderReady} onComplete={handlePreloaderComplete} />
-      )}
+    <LenisProvider>
+      <div className="min-h-screen relative transition-colors duration-300 bg-[var(--sc-canvas)] selection:bg-[var(--sc-ink)]/15 selection:text-[var(--sc-ink)] text-[var(--sc-ink)]">
+        {/* Preloader */}
+        {showPreloader && (
+          <Preloader onReady={handlePreloaderReady} onComplete={handlePreloaderComplete} />
+        )}
 
-      <Navigation />
+        <Navigation />
 
-      <main className={`transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>
-        {currentRoute === 'about' ? (
-          <Suspense fallback={null}>
-            <AboutMe />
-            <Footer />
-          </Suspense>
-        ) : currentRoute === 'projects' ? (
-          <Suspense fallback={null}>
-            <ProjectsPage />
-            <Footer />
-          </Suspense>
-        ) : (
-          <>
-            <Hero />
-            {/* <ValueProp /> */}
+        <main className={`transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>
+          {currentRoute === 'about' ? (
             <Suspense fallback={null}>
-              <TechStack />
-            </Suspense>
-            <Suspense fallback={null}>
-              <Experience />
-            </Suspense>
-            <Suspense fallback={null}>
-              <Projects />
-            </Suspense>
-            <Suspense fallback={null}>
-              <Testimonials />
-            </Suspense>
-            <Suspense fallback={null}>
+              <AboutMe />
               <Footer />
             </Suspense>
-          </>
-        )}
-      </main>
+          ) : currentRoute === 'projects' ? (
+            <Suspense fallback={null}>
+              <ProjectsPage />
+              <Footer />
+            </Suspense>
+          ) : (
+            <>
+              <SceneTrack />
+              {/* <ValueProp /> */}
+              <Suspense fallback={null}>
+                <TechStack />
+              </Suspense>
+              <Suspense fallback={null}>
+                <Experience />
+              </Suspense>
+              <Suspense fallback={null}>
+                <Projects />
+              </Suspense>
+              <Suspense fallback={null}>
+                <Testimonials />
+              </Suspense>
+              <Suspense fallback={null}>
+                <Footer />
+              </Suspense>
+            </>
+          )}
+        </main>
 
-      {!loading && (
-        <Suspense
-          fallback={
-            <div
-              className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-24 h-10 rounded-xl bg-[var(--sc-surface)] border border-[var(--line)] pointer-events-none motion-safe:animate-pulse"
-              aria-hidden
-            />
-          }
-        >
-          <AIAssistant />
-        </Suspense>
-      )}
-    </div>
+        {!loading && (
+          <Suspense
+            fallback={
+              <div
+                className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-24 h-10 rounded-xl bg-[var(--sc-surface)] border border-[var(--line)] pointer-events-none motion-safe:animate-pulse"
+                aria-hidden
+              />
+            }
+          >
+            <AIAssistant />
+          </Suspense>
+        )}
+      </div>
+    </LenisProvider>
   );
 }

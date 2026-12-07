@@ -27,6 +27,8 @@
   --accent-wash: #e4e3de;
   --sc-ink-rgb: 20, 20, 20;
   --sc-canvas-rgb: 247, 244, 240;
+  --scene-accent: var(--sc-ink);
+  --scene-accent-rgb: var(--sc-ink-rgb);
   --background: var(--sc-canvas);
   --foreground: var(--sc-ink);
 }
@@ -92,6 +94,23 @@ html.dark {
 
   html {
     scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
   }
 }
 
@@ -160,4 +179,8 @@ html.theme-transitioning *,
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
   transition: none !important;
+}
+
+.font-serif-accent {
+  font-family: 'Instrument Serif', Georgia, serif;
 }

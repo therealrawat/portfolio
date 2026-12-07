@@ -36,9 +36,9 @@ const navItems: NavItem[] = [
 
 export default function Navigation() {
   const headerRef = useRef<HTMLElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   // const [downloadState, setDownloadState] = useState<'idle' | 'loading' | 'completed'>('idle');
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getCurrentRoute);
   const [isBrandHovered, setIsBrandHovered] = useState(false);
@@ -81,24 +81,36 @@ export default function Navigation() {
   }, [prefersReducedMotion]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+    let raf = 0;
 
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-      setScrollProgress(scrolled);
+    const updateScrollUi = () => {
+      raf = 0;
+      const scrolledPast = window.scrollY > 40;
+      setIsScrolled((prev) => (prev === scrolledPast ? prev : scrolledPast));
+
+      if (progressBarRef.current) {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const ratio = height > 0 ? Math.min(1, Math.max(0, winScroll / height)) : 0;
+        progressBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+    };
+
+    const handleScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateScrollUi);
     };
 
     const syncRoute = () => {
       setCurrentRoute(getCurrentRoute());
     };
 
+    updateScrollUi();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('popstate', syncRoute);
     window.addEventListener('app-route-change', syncRoute);
 
     return () => {
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('popstate', syncRoute);
       window.removeEventListener('app-route-change', syncRoute);
@@ -171,10 +183,12 @@ export default function Navigation() {
 
   return (
     <>
-      {/* Scroll Progress Bar at very top */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-[var(--sc-ink)] origin-left z-[70] pointer-events-none"
-        style={{ scaleX: scrollProgress / 100 }}
+      {/* Scroll Progress Bar at very top (compositor-only scaleX, zero React re-renders on scroll) */}
+      <div
+        ref={progressBarRef}
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[var(--sc-ink)] origin-left z-[70] pointer-events-none will-change-transform"
+        style={{ transform: 'scaleX(0)' }}
       />
 
       {/* Floating Header Container (inverted polarity: dark in light mode, light in dark mode) */}

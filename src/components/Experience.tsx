@@ -179,6 +179,9 @@ export default function Experience() {
       if (!trackEl || !lineEl) return;
 
       const trackRect = trackEl.getBoundingClientRect();
+      if (trackRect.bottom < -120 || trackRect.top > window.innerHeight + 120) {
+        return;
+      }
       const focusY = window.innerHeight * 0.48;
       const targetPx = Math.min(
         trackRect.height,

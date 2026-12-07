@@ -278,11 +278,13 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
     let lastTime = 0;
     let dirty = true;
     let layoutDirty = true;
+    let centersDirty = true;
     let nearAny = false;
     let lastNear = -Infinity;
     let waveMix = 0;
     let span = 1;
     let visible = true;
+    const cachedCenters: AnchorPoint[] = [];
 
     letterRefs.current.forEach((letter) => {
       if (!letter) return;
@@ -328,16 +330,34 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
       const rootRect = rootRef.current?.getBoundingClientRect();
       if (rootRect && !isWithinRadius(rootRect, pointer.x, pointer.y, radius)) return;
 
-      letters.forEach((letter, index) => {
-        if (!letter) return;
-        const rect = letter.getBoundingClientRect();
-        const distance = Math.hypot(
-          pointer.x - (rect.left + rect.width / 2),
-          pointer.y - (rect.top + rect.height / 2)
-        );
-        targets[index] = strengthAt(distance, radius, falloff);
-        if (targets[index] > 0) nearAny = true;
-      });
+      if (centersDirty || cachedCenters.length !== letters.length) {
+        cachedCenters.length = letters.length;
+        letters.forEach((letter, index) => {
+          if (!letter) return;
+          const rect = letter.getBoundingClientRect();
+          cachedCenters[index] = {
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+          };
+        });
+        centersDirty = false;
+      }
+
+      const radiusSq = radius * radius;
+      for (let index = 0; index < letters.length; index++) {
+        const center = cachedCenters[index];
+        if (!center) continue;
+        const dx = pointer.x - center.x;
+        const dy = pointer.y - center.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq >= radiusSq) {
+          targets[index] = 0;
+        } else {
+          const s = strengthAt(Math.sqrt(distSq), radius, falloff);
+          targets[index] = s;
+          if (s > 0) nearAny = true;
+        }
+      }
     };
 
     const waveAt = (index: number, time: number) => {
@@ -425,8 +445,16 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
       if (!frame) frame = requestAnimationFrame(tick);
     };
 
+    const handleScroll = () => {
+      centersDirty = true;
+      if (pointer.active || waving) {
+        schedule();
+      }
+    };
+
     const relayout = () => {
       layoutDirty = true;
+      centersDirty = true;
       schedule();
     };
 
@@ -441,7 +469,7 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
         pointer.active = false;
         schedule();
       },
-      onScroll: schedule,
+      onScroll: handleScroll,
       onResize: relayout,
     });
 
