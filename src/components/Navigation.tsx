@@ -296,7 +296,7 @@ export default function Navigation() {
                 onMouseUp={(e) => e.currentTarget.blur()}
                 title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0 cursor-pointer"
+                className="order-2 md:order-none inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0 cursor-pointer"
               >
                 <motion.span
                   key={theme}
@@ -324,7 +324,7 @@ export default function Navigation() {
                 rel="noopener noreferrer"
                 onMouseUp={(e) => e.currentTarget.blur()}
                 aria-label="LinkedIn Profile"
-                className="hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-xs font-medium text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0"
+                className="order-3 md:order-none hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-xs font-medium text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0"
               >
                 <LinkedinFilledIcon className="w-3.5 h-3.5 text-[#a8a7a3] dark:text-[#5b5a57]" />
                 <ProximityText label="LinkedIn" variant="label" containerRef={headerRef} />
@@ -334,7 +334,7 @@ export default function Navigation() {
               <button
                 onClick={() => handleNavClick('about')}
                 onMouseUp={(e) => e.currentTarget.blur()}
-                className={`md:hidden inline-flex items-center justify-center h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${currentRoute === 'about'
+                className={`order-1 md:order-none md:hidden inline-flex items-center justify-center h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${currentRoute === 'about'
                     ? 'bg-[#f8f7f4]/15 text-[#f8f7f4] dark:bg-[#141414]/10 dark:text-[#141414]'
                     : 'text-[#d4d3cf] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#4e4d4a] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
                   }`}
@@ -374,7 +374,7 @@ export default function Navigation() {
               <button
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 onMouseUp={(e) => e.currentTarget.blur()}
-                className="md:hidden w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] text-[#a8a7a3] hover:text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:text-[#5b5a57] dark:hover:text-[#141414] focus:outline-none flex items-center justify-center"
+                className="order-4 md:order-none md:hidden w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] text-[#a8a7a3] hover:text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:text-[#5b5a57] dark:hover:text-[#141414] focus:outline-none flex items-center justify-center"
                 aria-label="Toggle menu"
               >
                 {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
