@@ -161,7 +161,7 @@ export default function Navigation() {
             stiffness: 280,
             damping: 28,
           }}
-          className={`pointer-events-auto flex items-center justify-between bg-[#141414]/95 dark:bg-[#f7f4f0]/95 backdrop-blur-xl border border-[#232329] dark:border-[#deddd8] rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.22)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled || currentRoute === 'about'
+          className={`pointer-events-auto flex items-center justify-between bg-[#1a1a1a]/95 dark:bg-[#f8f9fa]/95 backdrop-blur-xl border border-[#27272a] dark:border-[#e4e4e7] rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.22)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled || currentRoute === 'about'
             ? 'w-full max-w-4xl py-2 px-3 sm:px-4'
             : 'w-full max-w-5xl py-2.5 px-4 sm:px-5'
             }`}
@@ -186,12 +186,12 @@ export default function Navigation() {
                   aria-hidden="true"
                   className="h-5 sm:h-[1.35rem] w-auto opacity-95 transition-transform duration-300 group-hover:scale-110"
                 />
-                <span className="absolute -inset-1 rounded-full bg-white/10 dark:bg-[#141414]/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
+                <span className="absolute -inset-1 rounded-full bg-white/10 dark:bg-[#1a1a1a]/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </a>
 
             {/* Subtle Divider Slash */}
-            <span className="text-[#2e2e36] dark:text-[#deddd8] text-sm font-light select-none hidden sm:inline">/</span>
+            <span className="text-[#27272a] dark:text-[#e4e4e7] text-sm font-light select-none hidden sm:inline">/</span>
 
             {/* Desktop Navigation Links */}
             <nav className="hidden md:flex items-center gap-1 sm:gap-1.5" aria-label="Main Navigation">
@@ -205,8 +205,8 @@ export default function Navigation() {
                     onClick={() => handleNavClick(item.id)}
                     onMouseUp={(e) => e.currentTarget.blur()}
                     className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer focus:outline-none ${isActive
-                      ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
-                      : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
+                      ? 'bg-[#e4e4e7] text-[#1a1a1a] border border-[#e4e4e7] dark:bg-[#1a1a1a] dark:text-[#f8f9fa] dark:border-[#1a1a1a]'
+                      : 'text-[#a1a1aa] hover:text-[#e4e4e7] hover:bg-white/[0.08] dark:text-[#52525b] dark:hover:text-[#1a1a1a] dark:hover:bg-[#e9ecef]/80'
                       }`}
                   >
                     <ProximityText label={item.label} variant="label" containerRef={headerRef} />
@@ -228,7 +228,7 @@ export default function Navigation() {
               onMouseUp={(e) => e.currentTarget.blur()}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="order-2 md:order-none inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0 cursor-pointer"
+              className="order-2 md:order-none inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-[#e4e4e7] dark:border-[#e4e4e7] dark:bg-[#f1f3f5] dark:hover:border-[#1a1a1a]/40 dark:hover:bg-[#e9ecef] dark:text-[#1a1a1a] focus:outline-none transition-all shadow-sm shrink-0 cursor-pointer"
             >
               <motion.span
                 key={theme}
@@ -256,9 +256,9 @@ export default function Navigation() {
               rel="noopener noreferrer"
               onMouseUp={(e) => e.currentTarget.blur()}
               aria-label="LinkedIn Profile"
-              className="order-3 md:order-none hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-xs font-medium text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:hover:border-[#141414]/40 dark:hover:bg-[#e3e2dd] dark:text-[#141414] focus:outline-none transition-all shadow-sm shrink-0"
+              className="order-3 md:order-none hidden sm:inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl border border-white/15 bg-white/[0.06] hover:border-white/35 hover:bg-white/[0.12] text-xs font-medium text-[#e4e4e7] dark:border-[#e4e4e7] dark:bg-[#f1f3f5] dark:hover:border-[#1a1a1a]/40 dark:hover:bg-[#e9ecef] dark:text-[#1a1a1a] focus:outline-none transition-all shadow-sm shrink-0"
             >
-              <LinkedinFilledIcon className="w-3.5 h-3.5 text-[#a8a7a3] dark:text-[#5b5a57]" />
+              <LinkedinFilledIcon className="w-3.5 h-3.5 text-[#a1a1aa] dark:text-[#52525b]" />
               <ProximityText label="LinkedIn" variant="label" containerRef={headerRef} />
             </a>
 
@@ -267,8 +267,8 @@ export default function Navigation() {
               onClick={() => handleNavClick('about')}
               onMouseUp={(e) => e.currentTarget.blur()}
               className={`order-1 md:order-none md:hidden inline-flex items-center justify-center h-9 px-3 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${currentRoute === 'about'
-                ? 'bg-[#f8f7f4]/15 text-[#f8f7f4] dark:bg-[#141414]/10 dark:text-[#141414]'
-                : 'text-[#d4d3cf] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#4e4d4a] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]/80'
+                ? 'bg-[#e4e4e7]/15 text-[#e4e4e7] dark:bg-[#1a1a1a]/10 dark:text-[#1a1a1a]'
+                : 'text-[#d4d4d8] hover:text-[#e4e4e7] hover:bg-white/[0.08] dark:text-[#52525b] dark:hover:text-[#1a1a1a] dark:hover:bg-[#e9ecef]/80'
                 }`}
             >
               <ProximityText label="About Me" variant="label" containerRef={headerRef} />
@@ -278,7 +278,7 @@ export default function Navigation() {
             <button
               onClick={handleConnectClick}
               onMouseUp={(e) => e.currentTarget.blur()}
-              className="hidden md:inline-flex group items-center justify-center gap-2 h-9 px-4 rounded-xl text-xs font-semibold whitespace-nowrap text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+              className="hidden md:inline-flex group items-center justify-center gap-2 h-9 px-4 rounded-xl text-xs font-semibold whitespace-nowrap text-[#121212] bg-[#e4e4e7] hover:bg-[#d4d4d8] dark:text-[#f8f9fa] dark:bg-[#1a1a1a] dark:hover:bg-[#1a1a1a]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(26,26,26,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
             >
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               <ProximityText label="Let's Connect" variant="label" containerRef={headerRef} />
@@ -289,12 +289,12 @@ export default function Navigation() {
               onClick={handleDownload}
               onMouseUp={(e) => e.currentTarget.blur()}
               disabled={downloadState === 'loading'}
-              className="inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl text-xs font-semibold text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(20,20,20,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-2 h-9 px-3.5 sm:px-4 rounded-xl text-xs font-semibold text-[#121212] bg-[#e4e4e7] hover:bg-[#d4d4d8] dark:text-[#f8f9fa] dark:bg-[#1a1a1a] dark:hover:bg-[#1a1a1a]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] dark:shadow-[0_6px_18px_rgba(26,26,26,0.16)] focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer shrink-0"
             >
               {downloadState === 'loading' ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : downloadState === 'completed' ? (
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#141414] dark:text-[#f8f7f4]" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1a1a1a] dark:text-[#f8f9fa]" />
               ) : (
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               )}
@@ -306,7 +306,7 @@ export default function Navigation() {
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               onMouseUp={(e) => e.currentTarget.blur()}
-              className="order-4 md:order-none md:hidden w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] text-[#a8a7a3] hover:text-[#f8f7f4] dark:border-[#deddd8] dark:bg-[#eeede9] dark:text-[#5b5a57] dark:hover:text-[#141414] focus:outline-none flex items-center justify-center"
+              className="order-4 md:order-none md:hidden w-9 h-9 rounded-xl border border-white/15 bg-white/[0.06] text-[#a1a1aa] hover:text-[#e4e4e7] dark:border-[#e4e4e7] dark:bg-[#f1f3f5] dark:text-[#52525b] dark:hover:text-[#1a1a1a] focus:outline-none flex items-center justify-center"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -322,7 +322,7 @@ export default function Navigation() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-auto w-[94%] max-w-sm mt-2 p-3 bg-[#141414]/95 dark:bg-[#f7f4f0]/95 backdrop-blur-2xl border border-[#232329] dark:border-[#deddd8] rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.35)] flex flex-col gap-1 md:hidden"
+              className="pointer-events-auto w-[94%] max-w-sm mt-2 p-3 bg-[#1a1a1a]/95 dark:bg-[#f8f9fa]/95 backdrop-blur-2xl border border-[#27272a] dark:border-[#e4e4e7] rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.35)] flex flex-col gap-1 md:hidden"
             >
               {navItems
                 .filter((item) => item.id !== 'about')
@@ -333,8 +333,8 @@ export default function Navigation() {
                       key={item.id}
                       onClick={() => handleNavClick(item.id)}
                       className={`flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isActive
-                        ? 'bg-[#f8f7f4] text-[#141414] border border-[#f8f7f4] dark:bg-[#141414] dark:text-[#f8f7f4] dark:border-[#141414]'
-                        : 'text-[#a8a7a3] hover:text-[#f8f7f4] hover:bg-white/[0.08] dark:text-[#5b5a57] dark:hover:text-[#141414] dark:hover:bg-[#e3e2dd]'
+                        ? 'bg-[#e4e4e7] text-[#121212] border border-[#e4e4e7] dark:bg-[#1a1a1a] dark:text-[#f8f9fa] dark:border-[#1a1a1a]'
+                        : 'text-[#a1a1aa] hover:text-[#e4e4e7] hover:bg-white/[0.08] dark:text-[#52525b] dark:hover:text-[#1a1a1a] dark:hover:bg-[#e9ecef]'
                         }`}
                     >
                       <ProximityText label={item.label} variant="label" containerRef={headerRef} />
@@ -342,12 +342,12 @@ export default function Navigation() {
                   );
                 })}
 
-              <div className="pt-2 mt-1 border-t border-white/10 dark:border-[#deddd8] flex items-center justify-between gap-2 px-1.5">
+              <div className="pt-2 mt-1 border-t border-white/10 dark:border-[#e4e4e7] flex items-center justify-between gap-2 px-1.5">
                 <a
                   href="https://linkedin.com/in/rawat-priyanshu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-[#a8a7a3] hover:text-[#f8f7f4] dark:text-[#5b5a57] dark:hover:text-[#141414] py-1.5 px-2"
+                  className="flex items-center gap-1.5 text-xs text-[#a1a1aa] hover:text-[#e4e4e7] dark:text-[#52525b] dark:hover:text-[#1a1a1a] py-1.5 px-2"
                 >
                   <LinkedinFilledIcon className="w-3.5 h-3.5" />
                   <ProximityText label="LinkedIn" variant="label" containerRef={headerRef} />
@@ -355,7 +355,7 @@ export default function Navigation() {
 
                 <button
                   onClick={handleConnectClick}
-                  className="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-xl text-[11px] font-semibold text-[#141414] bg-[#f8f7f4] hover:bg-[#e3e2dd] dark:text-[#f8f7f4] dark:bg-[#141414] dark:hover:bg-[#141414]/90 cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-xl text-[11px] font-semibold text-[#121212] bg-[#e4e4e7] hover:bg-[#d4d4d8] dark:text-[#f8f9fa] dark:bg-[#1a1a1a] dark:hover:bg-[#1a1a1a]/90 cursor-pointer transition-colors"
                 >
                   <ArrowUpRight className="w-3.5 h-3.5" />
                   <ProximityText label="Let's Connect" variant="label" containerRef={headerRef} />

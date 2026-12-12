@@ -2,11 +2,11 @@
  * Monochrome brand accent & chrome palette constants shared by the 3D studio
  * Lightformers, material color transitions, and CSS --scene-accent highlights.
  */
-export const BRAND_ACCENT = '#f8f7f4';
-export const CHROME_DARK = '#141414';
-export const CHROME_GRAPHITE = '#2c2c2e';
-export const CHROME_SILVER = '#d6d5d0';
-export const CHROME_LIGHT = '#f8f7f4';
+export const BRAND_ACCENT = '#e4e4e7';
+export const CHROME_DARK = '#1a1a1a';
+export const CHROME_GRAPHITE = '#27272a';
+export const CHROME_SILVER = '#a1a1aa';
+export const CHROME_LIGHT = '#e4e4e7';
 
 export type StepLayout = 'hero' | 'center' | 'right' | 'left' | 'below';
 

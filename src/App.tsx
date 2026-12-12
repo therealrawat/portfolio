@@ -83,7 +83,7 @@ export default function App() {
 
   return (
     <LenisProvider>
-      <div className="min-h-screen relative transition-colors duration-300 bg-[var(--sc-canvas)] selection:bg-[var(--sc-ink)]/15 selection:text-[var(--sc-ink)] text-[var(--sc-ink)]">
+      <div className="min-h-screen relative transition-colors duration-300 bg-[var(--sc-canvas)] selection:bg-[#a52c27] selection:text-[#f8f9fa] text-[var(--sc-ink)]">
         {/* Preloader */}
         {showPreloader && (
           <Preloader onReady={handlePreloaderReady} onComplete={handlePreloaderComplete} />

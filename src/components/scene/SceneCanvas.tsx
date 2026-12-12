@@ -38,7 +38,7 @@ export default function SceneCanvas({ isMobile, onRigReady }: SceneCanvasProps) 
       <directionalLight position={[-4, -2, 3]} intensity={0.65} color={CHROME_SILVER} />
 
       <Environment resolution={128} frames={1}>
-        <color attach="background" args={['#09090b']} />
+        <color attach="background" args={['#121212']} />
         {/* Neutral monochrome studio floor bounce */}
         <Lightformer
           form="rect"

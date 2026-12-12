@@ -63,8 +63,8 @@ export default function Preloader({ onReady, onComplete }: PreloaderProps) {
                 order="left"
                 align="center"
                 tileStyle="board"
-                tileColor={theme === 'dark' ? '#17171d' : '#141414'}
-                textColor="#f8f7f4"
+                tileColor={theme === 'dark' ? '#18181b' : '#1a1a1a'}
+                textColor={theme === 'dark' ? '#e4e4e7' : '#f8f9fa'}
                 glare={0.16}
                 depth={0.65}
                 tileRadius={8}

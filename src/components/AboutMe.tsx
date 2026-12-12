@@ -12,7 +12,7 @@ export default function AboutMe() {
   const quickSectionRef = useRef<HTMLElement>(null);
 
   return (
-    <div className="min-h-screen bg-[var(--sc-canvas)] text-[var(--sc-ink)] relative selection:bg-[var(--sc-ink)]/15 selection:text-[var(--sc-ink)] transition-colors duration-300">
+    <div className="min-h-screen bg-[var(--sc-canvas)] text-[var(--sc-ink)] relative selection:bg-[#a52c27] selection:text-[#f8f9fa] transition-colors duration-300">
       {/* Full-screen 3D Lanyard Hero hanging directly from the very top of the screen */}
       <div className="w-full h-screen relative overflow-hidden">
         <CodeBackdrop code={aboutMeSource} className="absolute inset-0 z-0" />
@@ -21,8 +21,8 @@ export default function AboutMe() {
             frontImage="/card-front.jpeg"
             backImage="/card-back.png"
             strapImage="/strap.png"
-            cardColor="#f8f7f4"
-            strapColor="#141414"
+            cardColor="#f8f9fa"
+            strapColor="#1a1a1a"
             finish="matte"
             metal="silver"
             orientation="portrait"
