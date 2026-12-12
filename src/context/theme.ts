@@ -4,7 +4,7 @@ export type Theme = 'light' | 'dark';
 
 export interface ThemeContextValue {
   theme: Theme;
-  toggleTheme: (triggerEl?: HTMLElement | null) => void;
+  toggleTheme: (triggerEl?: HTMLElement | null, origin?: { x: number; y: number }) => void;
   setTheme: (theme: Theme) => void;
 }
 

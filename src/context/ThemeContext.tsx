@@ -1,10 +1,10 @@
 import { useEffect, useState, useCallback, useRef, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { ThemeContext, type Theme } from './theme';
+import { buildFluidClipKeyframes } from '../utils/waterFluidTransition';
 
 const STORAGE_KEY = 'portfolio-theme';
-const TRANSITION_DURATION_MS = 800;
-const TRANSITION_EASING = 'cubic-bezier(0.65, 0, 0.35, 1)';
+const TRANSITION_DURATION_MS = 1550;
 
 type ViewTransitionLike = {
   ready: Promise<void>;
@@ -75,7 +75,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(
-    (triggerEl?: HTMLElement | null) => {
+    (triggerEl?: HTMLElement | null, origin?: { x: number; y: number }) => {
       if (isTransitioningRef.current) return;
 
       const next: Theme = theme === 'light' ? 'dark' : 'light';
@@ -106,19 +106,27 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (!supportsViewTransition || !triggerEl) {
+      const vw = Math.max(window.innerWidth, document.documentElement.clientWidth);
+      const vh = Math.max(window.innerHeight, document.documentElement.clientHeight);
+      let x = vw / 2;
+      let y = 32;
+
+      if (origin && (origin.x > 0 || origin.y > 0)) {
+        x = origin.x;
+        y = origin.y;
+      } else if (triggerEl) {
+        const rect = triggerEl.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+
+      if (!supportsViewTransition) {
         setThemeState(next);
         applyThemeToDom(next);
         return;
       }
 
-      const rect = triggerEl.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const vw = Math.max(window.innerWidth, document.documentElement.clientWidth);
-      const vh = Math.max(window.innerHeight, document.documentElement.clientHeight);
-      const endRadius = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y));
-
+      const clipKeyframes = buildFluidClipKeyframes(x, y, vw, vh);
       const root = document.documentElement;
       isTransitioningRef.current = true;
       root.classList.add('theme-transitioning');
@@ -135,14 +143,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
           .then(() => {
             root.animate(
               {
-                clipPath: [
-                  `circle(0px at ${x}px ${y}px)`,
-                  `circle(${endRadius}px at ${x}px ${y}px)`,
-                ],
+                clipPath: clipKeyframes,
               },
               {
                 duration: TRANSITION_DURATION_MS,
-                easing: TRANSITION_EASING,
+                easing: 'linear',
                 fill: 'both',
                 pseudoElement: '::view-transition-new(root)',
               }
