@@ -36,7 +36,6 @@ const navItems: NavItem[] = [
 
 export default function Navigation() {
   const headerRef = useRef<HTMLElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   // const [downloadState, setDownloadState] = useState<'idle' | 'loading' | 'completed'>('idle');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -87,13 +86,6 @@ export default function Navigation() {
       raf = 0;
       const scrolledPast = window.scrollY > 40;
       setIsScrolled((prev) => (prev === scrolledPast ? prev : scrolledPast));
-
-      if (progressBarRef.current) {
-        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const ratio = height > 0 ? Math.min(1, Math.max(0, winScroll / height)) : 0;
-        progressBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      }
     };
 
     const handleScroll = () => {
@@ -183,14 +175,6 @@ export default function Navigation() {
 
   return (
     <>
-      {/* Scroll Progress Bar at very top (compositor-only scaleX, zero React re-renders on scroll) */}
-      <div
-        ref={progressBarRef}
-        aria-hidden="true"
-        className="fixed top-0 left-0 right-0 h-[2px] bg-[var(--sc-ink)] origin-left z-[70] pointer-events-none will-change-transform"
-        style={{ transform: 'scaleX(0)' }}
-      />
-
       {/* Floating Header Container (inverted polarity: dark in light mode, light in dark mode) */}
       <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 flex flex-col items-center pointer-events-none pt-3 md:pt-4 px-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
         <motion.div
