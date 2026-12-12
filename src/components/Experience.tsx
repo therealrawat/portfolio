@@ -82,11 +82,11 @@ const experiences: ExperienceItem[] = [
     company: 'Uttaranchal University',
     role: 'Master of Computer Applications (MCA)',
     location: 'Dehradun, IN',
-    employmentType: '',
+    employmentType: 'Education',
     period: '2021 - 2023',
     year: '2021',
     bullets: [
-      'Completed my Master of Computer Applications (MCA) in 2023 with an 8.93 CGPA, focusing on software engineering, database systems, and distributed architectures.',
+      'Completed my Masters in 2023 with an 8.93 CGPA, focusing on software engineering, database systems, and distributed architectures.',
 
     ],
   },

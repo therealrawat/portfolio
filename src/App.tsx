@@ -11,7 +11,6 @@ const loadProjectsPage = () => import('./components/ProjectsPage');
 const loadProjects = () => import('./components/Projects');
 const loadTechStack = () => import('./components/TechStack');
 const loadTestimonials = () => import('./components/Testimonials');
-const loadExperience = () => import('./components/Experience');
 const loadFooter = () => import('./components/Footer');
 const AIAssistant = lazy(() => import('./components/AIAssistant'));
 
@@ -20,7 +19,6 @@ const ProjectsPage = lazy(loadProjectsPage);
 const Projects = lazy(loadProjects);
 const TechStack = lazy(loadTechStack);
 const Testimonials = lazy(loadTestimonials);
-const Experience = lazy(loadExperience);
 const Footer = lazy(loadFooter);
 
 const ROUTE_META: Record<
@@ -110,9 +108,6 @@ export default function App() {
               {/* <ValueProp /> */}
               <Suspense fallback={null}>
                 <TechStack />
-              </Suspense>
-              <Suspense fallback={null}>
-                <Experience />
               </Suspense>
               <Suspense fallback={null}>
                 <Projects />
