@@ -16,11 +16,11 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    company: 'TestingXperts',
+    company: 'TestingXperts Pvt Ltd.',
     role: 'Senior Software Engineer',
     employmentType: 'Full-time · Current',
     location: 'Chandigarh, IN',
-    period: '2024 — Present',
+    period: '2024 - Present',
     year: '2026',
     isCurrent: true,
     bullets: [
@@ -33,28 +33,13 @@ const experiences: ExperienceItem[] = [
       'Optimized data retrieval pathways and microservice query latencies across distributed environments, ensuring fault-tolerant production rollouts.',
     ],
   },
-  {
-    company: 'Freelance & Independent Builds',
-    role: 'Full-Stack & AI Engineer',
-    employmentType: 'Part-time · Ongoing',
-    location: 'Remote',
-    period: '2024 — Ongoing',
-    year: '2025',
-    bullets: [
-      'Partnering part-time with founders and early-stage teams to scope crisp PRDs, design clean product interfaces, and ship full-stack web applications in React, Next.js, and TypeScript.',
-      'Designing custom AI workflows, stateless LLM integrations, and resilient backend APIs (.NET Core, FastAPI, Node.js, PostgreSQL) from technical discovery to production launch.',
-    ],
-    moreBullets: [
-      'Delivering end-to-end MVPs, internal automation tools, and high-throughput web platforms tailored around measurable client business goals.',
-      'Managing rapid iteration cycles, architecture handoffs, and responsive UI polish directly alongside client stakeholders.',
-    ],
-  },
+
   {
     company: 'smartData Enterprises',
     role: 'Associate Software Engineer',
     employmentType: 'Full-time',
     location: 'Dehradun, IN',
-    period: '2023 — 2024',
+    period: '2023 - 2024',
     year: '2023',
     bullets: [
       'Delivered high-performance backend modules for Electronic Health Record (EHR) systems, ensuring strict HIPAA compliance, scalability, and sub-100ms API response times.',
@@ -68,10 +53,10 @@ const experiences: ExperienceItem[] = [
   },
   {
     company: 'RITES Ltd',
-    role: 'Engineering Intern',
+    role: 'Intern',
     employmentType: 'Internship',
     location: 'Gurugram, IN / Remote',
-    period: '2022 — 2023',
+    period: '2022',
     year: '2022',
     bullets: [
       'Developed technical documentation and gained hands-on experience in professional software life cycles, relational database modeling, and institutional systems.',
@@ -80,6 +65,29 @@ const experiences: ExperienceItem[] = [
     moreBullets: [
       'Implemented prototype modules in .NET and Razor Pages while adhering to strict government governance and quality assurance standards.',
       'Collaborated with senior engineers on requirement traceability matrices and integration testing for public sector transport workflows.',
+    ],
+  },
+  {
+    company: 'Freelance & Independent Builds',
+    role: 'Freelance Web Developer',
+    employmentType: 'Part-time · Ongoing',
+    location: 'Remote',
+    period: '2023 - Ongoing',
+    year: '2025',
+    bullets: [
+      'Delivering end-to-end MVPs, internal automation tools, and high-throughput web platforms tailored around measurable client business goals.',
+    ],
+  },
+  {
+    company: 'Uttaranchal University',
+    role: 'Master of Computer Applications (MCA)',
+    location: 'Dehradun, IN',
+    employmentType: '',
+    period: '2021 - 2023',
+    year: '2021',
+    bullets: [
+      'Completed my Master of Computer Applications (MCA) in 2023 with an 8.93 CGPA, focusing on software engineering, database systems, and distributed architectures.',
+
     ],
   },
 ];
@@ -348,14 +356,14 @@ export default function Experience() {
                       </span>
                     </div>
 
-                    {/* Company Title */}
+                    {/* Role Title */}
                     <h3 className="text-2xl sm:text-3xl md:text-[2.1rem] font-bold text-[var(--sc-ink)] tracking-tight leading-tight">
-                      <ProximityText label={exp.company} variant="heading" containerRef={sectionRef} />
+                      <ProximityText label={exp.role} variant="heading" containerRef={sectionRef} />
                     </h3>
 
-                    {/* Role Subtitle */}
+                    {/* Company Subtitle */}
                     <p className="text-sm sm:text-base font-semibold text-[var(--sc-ink)]/90 mt-1.5 mb-5">
-                      <ProximityText label={exp.role} variant="subheading" containerRef={sectionRef} />
+                      <ProximityText label={exp.company} variant="subheading" containerRef={sectionRef} />
                     </p>
 
                     {/* Description Bullets */}
