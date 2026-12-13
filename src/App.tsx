@@ -1,6 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Navigation from './components/Navigation';
-import SceneTrack from './components/scene/SceneTrack';
+import Hero from './components/Hero';
+import BottomBallpit from './components/BottomBallpit';
 import Preloader from './components/Preloader';
 import { LenisProvider } from './context/LenisProvider';
 import { getCurrentRoute, type PageRoute } from './utils/navigation';
@@ -31,13 +32,13 @@ const ROUTE_META: Record<
     canonical: 'https://priyanshurawat.co.in/',
   },
   about: {
-    title: 'About | Priyanshu Rawat — Senior Software Engineer',
+    title: 'About | Priyanshu Rawat - Senior Software Engineer',
     description:
-      'Learn about Priyanshu Rawat — Senior Software Engineer moving into product management, helping founders pressure-test ideas and ship scalable systems.',
+      'Learn about Priyanshu Rawat - Senior Software Engineer moving into product management, helping founders pressure-test ideas and ship scalable systems.',
     canonical: 'https://priyanshurawat.co.in/about',
   },
   projects: {
-    title: 'Projects | Priyanshu Rawat — Senior Full-Stack & AI Engineer',
+    title: 'Projects | Priyanshu Rawat - Senior Full-Stack & AI Engineer',
     description:
       'Selected full-stack and AI projects by Priyanshu Rawat, including SyncScripts, EchoMap, 4Her Health, and AI workflow systems.',
     canonical: 'https://priyanshurawat.co.in/projects',
@@ -48,6 +49,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [showPreloader, setShowPreloader] = useState(true);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getCurrentRoute);
+  const sheetFeatherRef = useRef<HTMLDivElement>(null);
 
   const handlePreloaderReady = useCallback(() => {
     setLoading(false);
@@ -80,6 +82,30 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (currentRoute !== 'home') return;
+    let raf = 0;
+
+    const updateFeather = () => {
+      raf = 0;
+      const topEl = sheetFeatherRef.current;
+      if (topEl) {
+        topEl.style.opacity = String(Math.min(1, Math.max(0, window.scrollY / 64)));
+      }
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateFeather);
+    };
+
+    updateFeather();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [currentRoute]);
+
   return (
     <LenisProvider>
       <div className="min-h-screen relative transition-colors duration-300 bg-[var(--sc-canvas)] selection:bg-[#a52c27] selection:text-[#f8f9fa] text-[var(--sc-ink)]">
@@ -92,30 +118,65 @@ export default function App() {
 
         <main className={`transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>
           {currentRoute === 'about' ? (
-            <Suspense fallback={null}>
-              <AboutMe />
-              <Footer />
-            </Suspense>
+            <div className="relative">
+              <div className="relative z-10 bg-[var(--sc-canvas)] border-b border-[var(--line)] transition-colors duration-300">
+                <Suspense fallback={null}>
+                  <AboutMe />
+                  <Footer />
+                </Suspense>
+              </div>
+              <BottomBallpit key="about-bottom-ballpit" revealAnchorId="bottom-ballpit-trigger" />
+              <div
+                id="bottom-ballpit-trigger"
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 h-[72dvh] min-h-[420px] w-px"
+              />
+            </div>
           ) : currentRoute === 'projects' ? (
-            <Suspense fallback={null}>
-              <ProjectsPage />
-              <Footer />
-            </Suspense>
+            <div className="relative">
+              <div className="relative z-10 bg-[var(--sc-canvas)] border-b border-[var(--line)] transition-colors duration-300">
+                <Suspense fallback={null}>
+                  <ProjectsPage />
+                  <Footer />
+                </Suspense>
+              </div>
+              <BottomBallpit key="projects-bottom-ballpit" revealAnchorId="bottom-ballpit-trigger" />
+              <div
+                id="bottom-ballpit-trigger"
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 h-[72dvh] min-h-[420px] w-px"
+              />
+            </div>
           ) : (
             <>
-              <SceneTrack />
-              <Suspense fallback={null}>
-                <TechStack />
-              </Suspense>
-              <Suspense fallback={null}>
-                <Projects />
-              </Suspense>
-              <Suspense fallback={null}>
-                <Testimonials />
-              </Suspense>
-              <Suspense fallback={null}>
-                <Footer />
-              </Suspense>
+              <Hero />
+              <div className="relative">
+                <div className="relative z-10 bg-[var(--sc-canvas)] border-b border-[var(--line)] transition-colors duration-300">
+                  <div
+                    ref={sheetFeatherRef}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 -top-24 h-24 bg-gradient-to-t from-[var(--sc-canvas)] via-[var(--sc-canvas)]/70 to-transparent opacity-0 will-change-[opacity]"
+                  />
+                  <Suspense fallback={null}>
+                    <TechStack />
+                  </Suspense>
+                  <Suspense fallback={null}>
+                    <Projects />
+                  </Suspense>
+                  <Suspense fallback={null}>
+                    <Testimonials />
+                  </Suspense>
+                  <Suspense fallback={null}>
+                    <Footer />
+                  </Suspense>
+                </div>
+                <BottomBallpit key="home-bottom-ballpit" revealAnchorId="bottom-ballpit-trigger" />
+                <div
+                  id="bottom-ballpit-trigger"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-0 h-[72dvh] min-h-[420px] w-px"
+                />
+              </div>
             </>
           )}
         </main>
