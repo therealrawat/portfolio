@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import Ballpit from './reactbits/Ballpit';
 
-const BOTTOM_BALL_COLORS = ['#ffffff', '#f4f4f5', '#e4e4e7', '#fafafa'];
+const RPS_BALL_COLORS = ['#f8f9fa', '#1a1a1a', '#a52c27'];
+const RPS_LABELS = ['White', 'Black', 'Red'] as const;
 
 interface BottomBallpitProps {
   revealAnchorId?: string;
@@ -15,8 +16,14 @@ export default function BottomBallpit({
   const backdropRef = useRef<HTMLDivElement>(null);
   const watermarkRef = useRef<HTMLDivElement>(null);
   const [isRevealed, setIsRevealed] = useState(false);
-  const [ballCount, setBallCount] = useState(2);
+  const [rpsCounts, setRpsCounts] = useState<[number, number, number]>([2, 2, 2]);
+  const [winnerIndex, setWinnerIndex] = useState<number | null>(null);
   const [resetKey, setResetKey] = useState(0);
+
+  const handleRpsUpdate = (counts: [number, number, number], winner: number | null) => {
+    setRpsCounts(counts);
+    setWinnerIndex(winner);
+  };
 
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
@@ -121,57 +128,68 @@ export default function BottomBallpit({
         </span> */}
       </div>
 
-      {/* Theme-independent White-on-Black Ballpit */}
+      {/* Theme-independent White / Black / Red RPS Ballpit on Black */}
       <div ref={backdropRef} className="absolute inset-0 z-10 will-change-[opacity]">
         <Ballpit
-          count={2}
-          colors={BOTTOM_BALL_COLORS}
+          count={6}
+          colors={RPS_BALL_COLORS}
           material="satin"
-          minSize={isMobile ? 0.55 : 0.65}
-          maxSize={isMobile ? 0.95 : 1.15}
+          minSize={isMobile ? 0.52 : 0.62}
+          maxSize={isMobile ? 0.88 : 1.04}
           gravity={0}
           friction={0.998}
           wallBounce={0.96}
           bounce={0.92}
-          depth={2.2}
-          drift={0.55}
-          followCursor
-          cursorSize={isMobile ? 0.72 : 1.0}
-          grab
-          clickEffect="burst"
+          depth={1.8}
+          drift={0.4}
+          followCursor={false}
+          grab={false}
+          clickEffect="none"
           lightColor="#ffffff"
-          lightIntensity={1.15}
-          exposure={1.0}
+          lightIntensity={1.35}
+          exposure={1.08}
           shadows={0.65}
           intro={false}
           paused={!isRevealed}
-          spawnOnCollision
-          maxCount={isMobile ? 128 : 250}
+          rpsMode
+          maxCount={isMobile ? 96 : 160}
           resetKey={resetKey}
-          onCountChange={setBallCount}
+          onRpsUpdate={handleRpsUpdate}
         />
       </div>
 
-      {/* Subtle interactive HUD */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-5 z-20 px-6 md:px-12 flex items-center justify-between max-w-7xl mx-auto">
-
-
-        <div className="pointer-events-auto flex items-center gap-2">
-          <span className="rounded-full border border-white/15 bg-black/65 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-white/75 select-none">
-            {String(ballCount).padStart(2, '0')} {ballCount === 1 ? 'sphere' : 'spheres'}
-          </span>
-          {ballCount > 2 && (
-            <button
-              type="button"
-              onClick={() => setResetKey((k) => k + 1)}
-              onMouseUp={(e) => e.currentTarget.blur()}
-              title="Reset to 2 spheres"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/65 backdrop-blur-md px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/75 hover:text-white hover:border-white/45 transition-colors cursor-pointer font-semibold"
-            >
-              <RotateCcw className="w-3 h-3" />
-              <span>Reset</span>
-            </button>
+      {/* Subtle autonomous RPS HUD */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-5 z-20 px-6 md:px-12 flex items-center justify-end max-w-7xl mx-auto">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+          {winnerIndex !== null && (
+            <span className="rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-white/85 select-none">
+              {RPS_LABELS[winnerIndex]} wins
+            </span>
           )}
+          <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-white/80 select-none">
+            <span className="inline-flex items-center gap-1.5" title="White">
+              <span className="h-2 w-2 rounded-full bg-[#f8f9fa]" />
+              {String(rpsCounts[0]).padStart(2, '0')}
+            </span>
+            <span className="inline-flex items-center gap-1.5" title="Black">
+              <span className="h-2 w-2 rounded-full bg-[#1a1a1a] ring-1 ring-white/45" />
+              {String(rpsCounts[1]).padStart(2, '0')}
+            </span>
+            <span className="inline-flex items-center gap-1.5" title="Red">
+              <span className="h-2 w-2 rounded-full bg-[#a52c27]" />
+              {String(rpsCounts[2]).padStart(2, '0')}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setResetKey((k) => k + 1)}
+            onMouseUp={(e) => e.currentTarget.blur()}
+            title="Restart 6-sphere RPS battle"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/75 hover:text-white hover:border-white/45 transition-colors cursor-pointer font-semibold"
+          >
+            <RotateCcw className="w-3 h-3" />
+            <span>{winnerIndex !== null ? 'Replay' : 'Restart'}</span>
+          </button>
         </div>
       </div>
     </section>

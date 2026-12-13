@@ -35,9 +35,11 @@ export interface BallpitProps {
   dpr?: number;
   paused?: boolean;
   spawnOnCollision?: boolean;
+  rpsMode?: boolean;
   maxCount?: number;
   resetKey?: number;
   onCountChange?: (count: number) => void;
+  onRpsUpdate?: (counts: [number, number, number], winner: number | null) => void;
   className?: string;
   style?: CSSProperties;
 }
@@ -75,9 +77,11 @@ interface NormalizedSettings {
   dpr?: number;
   paused: boolean;
   spawnOnCollision: boolean;
+  rpsMode: boolean;
   maxCount: number;
   resetKey: number;
   onCountChange?: (count: number) => void;
+  onRpsUpdate?: (counts: [number, number, number], winner: number | null) => void;
 }
 
 const MATERIALS: Record<BallpitMaterial, MaterialConfig> = {
@@ -334,9 +338,11 @@ const Ballpit = ({
   dpr,
   paused = false,
   spawnOnCollision = false,
+  rpsMode = false,
   maxCount = 4000,
   resetKey = 0,
   onCountChange,
+  onRpsUpdate,
   className = '',
   style,
 }: BallpitProps) => {
@@ -370,9 +376,11 @@ const Ballpit = ({
     dpr,
     paused,
     spawnOnCollision,
+    rpsMode,
     maxCount: Math.round(clamp(maxCount, Math.round(clamp(count, 1, 4000)), 4000)),
     resetKey,
     onCountChange,
+    onRpsUpdate,
   };
 
   const settingsRef = useRef<NormalizedSettings>(settings);
@@ -440,6 +448,7 @@ const Ballpit = ({
     let occ = new Float32Array(0);
     let still = new Float32Array(0);
     let tone = new Uint16Array(0);
+    let hp = new Uint8Array(0);
     let entered = new Uint8Array(0);
     let cellOf = new Int32Array(0);
     let sorted = new Int32Array(0);
@@ -485,6 +494,9 @@ const Ballpit = ({
       const nextTone = new Uint16Array(total);
       nextTone.set(tone.subarray(0, Math.min(tone.length, total)));
       tone = nextTone;
+      const nextHp = new Uint8Array(total);
+      nextHp.set(hp.subarray(0, Math.min(hp.length, total)));
+      hp = nextHp;
       entered = growUint8(entered);
       cellOf = new Int32Array(total);
       sorted = new Int32Array(total);
@@ -559,20 +571,36 @@ const Ballpit = ({
         const isReset = s.resetKey !== syncedResetKey;
         syncedPropCount = s.count;
         syncedResetKey = s.resetKey;
-        const needed = s.spawnOnCollision ? Math.max(s.count, 64) : s.count;
+        const needed = s.spawnOnCollision || s.rpsMode ? Math.max(s.count, 64) : s.count;
         if (needed > capacity) allocate(Math.max(needed, Math.ceil(capacity * 1.5)));
         const from = isReset ? 0 : n;
         n = s.count;
         for (let i = from; i < n; i++) {
-          size[i] = Math.random();
+          size[i] = s.rpsMode ? 0.55 : Math.random();
           tone[i] = i;
+          hp[i] = 3;
+          cooldown[i] = s.rpsMode ? 0.1 : 0.25;
           phase[i] = Math.random() * Math.PI * 2;
-          cooldown[i] = 0.25;
           growT[i] = 1;
           targetRad[i] = (s.minSize + size[i] * (s.maxSize - s.minSize)) * view.fit;
           rad[i] = targetRad[i];
           inv[i] = 1 / (rad[i] * rad[i] * rad[i]);
-          if (s.spawnOnCollision && n === 2) {
+          if (s.rpsMode && n >= 3 && n <= 12) {
+            const angle = i * ((Math.PI * 2) / n) - Math.PI / 2;
+            const ringR = Math.min(view.halfW, view.halfH) * (n > 4 ? 0.48 : 0.34);
+            px[i] = Math.cos(angle) * ringR;
+            py[i] = Math.sin(angle) * ringR;
+            pz[i] = 0;
+            // Swirl tangentially and slightly inward so spheres weave and collide near center
+            const inX = -Math.cos(angle);
+            const inY = -Math.sin(angle);
+            const tanX = -Math.sin(angle);
+            const tanY = Math.cos(angle);
+            vx[i] = inX * 2.2 + tanX * 1.4;
+            vy[i] = inY * 2.2 + tanY * 1.4;
+            vz[i] = 0;
+            entered[i] = 1;
+          } else if (s.spawnOnCollision && n === 2) {
             const offsetX = Math.min(view.halfW * 0.26, 3.2);
             px[i] = i === 0 ? -offsetX : offsetX;
             py[i] = i === 0 ? 0.35 : -0.35;
@@ -588,7 +616,17 @@ const Ballpit = ({
         held.index = -1;
         for (let i = 0; i <= n; i++) order[i] = i;
         const reported = n;
-        queueMicrotask(() => settingsRef.current.onCountChange?.(reported));
+        if (s.rpsMode) {
+          const c0 = tone.subarray(0, n).filter((t) => t % 3 === 0).length;
+          const c1 = tone.subarray(0, n).filter((t) => t % 3 === 1).length;
+          const c2 = tone.subarray(0, n).filter((t) => t % 3 === 2).length;
+          queueMicrotask(() => {
+            settingsRef.current.onCountChange?.(reported);
+            settingsRef.current.onRpsUpdate?.([c0, c1, c2], null);
+          });
+        } else {
+          queueMicrotask(() => settingsRef.current.onCountChange?.(reported));
+        }
       }
       if (key !== lastSizes) {
         lastSizes = key;
@@ -682,7 +720,7 @@ const Ballpit = ({
       const sums = impulses;
       const limit = contactLimit;
       const bounce = s.bounce;
-      const canSpawn = s.spawnOnCollision && n < s.maxCount && globalSpawnCooldown <= 0;
+      const canSpawn = (s.spawnOnCollision || s.rpsMode) && n < s.maxCount && globalSpawnCooldown <= 0;
       strikeI = -1;
       strikeJ = -1;
       contactCount = 0;
@@ -729,7 +767,28 @@ const Ballpit = ({
               if (d >= sum + margin || contactCount >= limit) continue;
               if (i === heldIndex && j === heldIndex) continue;
               const approach = (VX[j] - VX[i]) * nx + (VY[j] - VY[i]) * ny + (VZ[j] - VZ[i]) * nz;
-              if (
+              if (s.rpsMode) {
+                const ti = tone[i] % 3;
+                const tj = tone[j] % 3;
+                if (
+                  ti !== tj &&
+                  strikeI < 0 &&
+                  d <= sum + 0.04 &&
+                  approach < -0.25 &&
+                  cooldown[i] <= 0 &&
+                  cooldown[j] <= 0
+                ) {
+                  if (tj === (ti + 1) % 3) {
+                    strikeI = j;
+                    strikeJ = i;
+                  } else {
+                    strikeI = i;
+                    strikeJ = j;
+                  }
+                  strikeNx = nx;
+                  strikeNy = ny;
+                }
+              } else if (
                 canSpawn &&
                 strikeI < 0 &&
                 d <= sum + 0.02 &&
@@ -962,6 +1021,12 @@ const Ballpit = ({
       }
       if (globalSpawnCooldown > 0) globalSpawnCooldown = Math.max(0, globalSpawnCooldown - dt);
       if (cursorCooldown > 0) cursorCooldown = Math.max(0, cursorCooldown - dt);
+      let rpsActiveColors = 0;
+      if (s.rpsMode) {
+        let mask = 0;
+        for (let i = 0; i < n; i++) mask |= 1 << (tone[i] % 3);
+        rpsActiveColors = (mask & 1) + ((mask >> 1) & 1) + ((mask >> 2) & 1);
+      }
       for (let i = 0; i < n; i++) {
         if (cooldown[i] > 0) cooldown[i] = Math.max(0, cooldown[i] - dt);
         if (growT[i] < 1) {
@@ -984,10 +1049,51 @@ const Ballpit = ({
           vy[i] += Math.cos(elapsed * 0.47 + p * 1.7) * wander * dt;
           vz[i] += Math.sin(elapsed * 0.41 + p * 2.3) * wander * dt * 0.5;
         }
+        if (s.rpsMode && rpsActiveColors > 1) {
+          const ti = tone[i] % 3;
+          const preyTone = (ti + 2) % 3;
+          const predTone = (ti + 1) % 3;
+          let bestPrey = -1;
+          let bestPreyD2 = Infinity;
+          let bestPred = -1;
+          let bestPredD2 = Infinity;
+          for (let j = 0; j < n; j++) {
+            if (j === i) continue;
+            const tj = tone[j] % 3;
+            const dx = px[j] - px[i];
+            const dy = py[j] - py[i];
+            const d2 = dx * dx + dy * dy;
+            if (tj === preyTone && d2 < bestPreyD2) {
+              bestPreyD2 = d2;
+              bestPrey = j;
+            } else if (tj === predTone && d2 < bestPredD2) {
+              bestPredD2 = d2;
+              bestPred = j;
+            }
+          }
+          if (bestPrey >= 0 && bestPreyD2 > 1e-4) {
+            const d = Math.sqrt(bestPreyD2);
+            vx[i] += ((px[bestPrey] - px[i]) / d) * 2.4 * dt;
+            vy[i] += ((py[bestPrey] - py[i]) / d) * 2.4 * dt;
+          }
+          if (bestPred >= 0 && bestPredD2 > 1e-4 && bestPredD2 < 25) {
+            const d = Math.sqrt(bestPredD2);
+            vx[i] -= ((px[bestPred] - px[i]) / d) * 0.9 * dt;
+            vy[i] -= ((py[bestPred] - py[i]) / d) * 0.9 * dt;
+          }
+          // Gentle center pull keeps battle inside central arena
+          vx[i] -= px[i] * 0.22 * dt;
+          vy[i] -= py[i] * 0.22 * dt;
+        }
         vx[i] *= damp;
         vy[i] *= damp;
         vz[i] *= damp;
         const sp = vx[i] * vx[i] + vy[i] * vy[i] + vz[i] * vz[i];
+        if (s.rpsMode && rpsActiveColors > 1 && sp < 2.5 * 2.5 && sp > 1e-4) {
+          const boost = 2.5 / Math.sqrt(sp);
+          vx[i] *= boost;
+          vy[i] *= boost;
+        }
         if (sp > MAX_SPEED * MAX_SPEED) {
           const f = MAX_SPEED / Math.sqrt(sp);
           vx[i] *= f;
@@ -1006,7 +1112,89 @@ const Ballpit = ({
       }
       correctPositions();
       walls(s);
-      if (strikeI >= 0 && n < s.maxCount) {
+      if (s.rpsMode && strikeI >= 0 && strikeJ >= 0) {
+        const winnerIdx = strikeI;
+        const loserIdx = strikeJ;
+        const winTone = tone[winnerIdx] % 3;
+        let stateChanged = false;
+
+        if (hp[loserIdx] > 1) {
+          hp[loserIdx]--;
+        } else {
+          tone[loserIdx] = winTone;
+          hp[loserIdx] = 2;
+          stateChanged = true;
+        }
+
+        cooldown[winnerIdx] = 0.35;
+        cooldown[loserIdx] = 0.35;
+
+        if (n < s.maxCount && globalSpawnCooldown <= 0) {
+          if (n + 1 > capacity) allocate(Math.min(s.maxCount, Math.max(n + 1, Math.ceil(capacity * 1.5))));
+          const c = n;
+          size[c] = Math.random();
+          tone[c] = winTone;
+          hp[c] = 2;
+          phase[c] = Math.random() * Math.PI * 2;
+          targetRad[c] = (s.minSize + size[c] * (s.maxSize - s.minSize)) * view.fit;
+          growT[c] = 0;
+          rad[c] = targetRad[c] * 0.15;
+          inv[c] = 1 / (rad[c] * rad[c] * rad[c]);
+
+          const side = Math.random() < 0.5 ? 1 : -1;
+          const pLen = Math.hypot(strikeNx, strikeNy) || 1;
+          const perpX = (-strikeNy / pLen) * side;
+          const perpY = (strikeNx / pLen) * side;
+          const zr = Math.max(s.depth - targetRad[c], 0);
+          const mx = clamp(
+            (px[winnerIdx] + px[loserIdx]) * 0.5 + perpX * targetRad[c] * 0.35,
+            -view.halfW + targetRad[c],
+            view.halfW - targetRad[c]
+          );
+          const my = clamp(
+            (py[winnerIdx] + py[loserIdx]) * 0.5 + perpY * targetRad[c] * 0.35,
+            -view.halfH + targetRad[c],
+            view.halfH - targetRad[c]
+          );
+          const mz = clamp((pz[winnerIdx] + pz[loserIdx]) * 0.5 + (Math.random() - 0.5) * 0.4, -zr, zr);
+          px[c] = mx;
+          py[c] = my;
+          pz[c] = mz;
+          const pop = 3.0 + Math.random() * 2.0;
+          vx[c] = perpX * pop;
+          vy[c] = perpY * pop;
+          vz[c] = (Math.random() - 0.5) * 1.2;
+          entered[c] = 1;
+          cooldown[c] = 0.55;
+          globalSpawnCooldown = 0.08;
+          n++;
+          for (let k = 0; k <= n; k++) order[k] = k;
+          light.x = mx;
+          light.y = my;
+          light.z = Math.max(s.depth, 1) + 1.5;
+          light.flash = Math.max(light.flash, 0.35);
+          stateChanged = true;
+        }
+
+        if (stateChanged) {
+          let c0 = 0;
+          let c1 = 0;
+          let c2 = 0;
+          for (let k = 0; k < n; k++) {
+            const t = tone[k] % 3;
+            if (t === 0) c0++;
+            else if (t === 1) c1++;
+            else c2++;
+          }
+          const active = (c0 > 0 ? 1 : 0) + (c1 > 0 ? 1 : 0) + (c2 > 0 ? 1 : 0);
+          const winnerColor = active === 1 ? (c0 > 0 ? 0 : c1 > 0 ? 1 : 2) : null;
+          const nextCount = n;
+          queueMicrotask(() => {
+            settingsRef.current.onCountChange?.(nextCount);
+            settingsRef.current.onRpsUpdate?.([c0, c1, c2], winnerColor);
+          });
+        }
+      } else if (!s.rpsMode && strikeI >= 0 && n < s.maxCount) {
         if (n + 1 > capacity) allocate(Math.min(s.maxCount, Math.max(n + 1, Math.ceil(capacity * 1.5))));
         const c = n;
         const bi = strikeI;
