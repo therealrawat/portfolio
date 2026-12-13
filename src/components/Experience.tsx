@@ -24,16 +24,14 @@ const experiences: ExperienceItem[] = [
     year: '2026',
     isCurrent: true,
     bullets: [
-      'Driving end-to-end delivery of client-facing projects while building AI-powered internal products that shape organizational capability.',
-      'Architected resilient, high-throughput microservices and integrated AI agent workflows for enterprise clients including Intermex, S&S Activewear, and Premium Health US, eliminating manual operational friction.',
+      "Came in for .NET and SQL; somehow ended up collecting stacks like Pokémon-Python, MySQL, React, Angular, Vue, PHP, and AI-scoped internal tools for the org.",
+      "Bounced from Travel Insurance Company (wrangling more SQL than any human should) to S&S Activewear (organizing a squad of interns and devs while writing xUnit tests for existing apps) to Intermex USA-easily one of the finest teams I've worked with.",
     ],
     moreBullets: [
-      'Spearheaded client demonstrations, technical discovery sessions, and PRD definitions with multinational stakeholders to align architectural roadmaps with business milestones.',
-      'Built internal AI orchestration tooling that automated repetitive operational processes and accelerated cross-functional developer delivery cycles.',
-      'Optimized data retrieval pathways and microservice query latencies across distributed environments, ensuring fault-tolerant production rollouts.',
+      'Currently on Nelnet: officially a .NET dev, unofficially helping out with Vue.js, wrangling PHP with Claude as backup alongside two other devs, keeping Git sane, and acting as the bridge between leads, engineering, and design.',
+      'Also building internal AI-powered tooling for the organization so teams stop doing the same repetitive work twice.',
     ],
   },
-
   {
     company: 'smartData Enterprises',
     role: 'Associate Software Engineer',
@@ -42,13 +40,10 @@ const experiences: ExperienceItem[] = [
     period: '2023 - 2024',
     year: '2023',
     bullets: [
-      'Delivered high-performance backend modules for Electronic Health Record (EHR) systems, ensuring strict HIPAA compliance, scalability, and sub-100ms API response times.',
-      'Refined distributed system architecture for real-time medical data processing and automated data validation pipelines across microservices.',
+      'Worked on US healthcare client projects back when AI had just walked into the room and nobody quite trusted it yet. Mostly lived in .NET, SQL Server, Angular, and a bit of React.',
     ],
     moreBullets: [
-      'Designed and consumed RESTful APIs with .NET Core, Entity Framework, and SQL Server, collaborating closely with cross-functional product and QA teams.',
-      'Reduced complex medical query latency by 35% through query optimization, indexing strategies, and database connection pooling.',
-      'Implemented role-based access control (RBAC) and audit logging for sensitive healthcare data records.',
+      'Sat through sprint iterations directly with clients and picked up enough healthcare jargon-HIPAA included-to survive any compliance meeting with a straight face.',
     ],
   },
   {
@@ -59,23 +54,18 @@ const experiences: ExperienceItem[] = [
     period: '2022',
     year: '2022',
     bullets: [
-      'Developed technical documentation and gained hands-on experience in professional software life cycles, relational database modeling, and institutional systems.',
-      'Assisted in designing relational database schemas and optimizing SQL queries for government transportation and infrastructure tracking workflows.',
-    ],
-    moreBullets: [
-      'Implemented prototype modules in .NET and Razor Pages while adhering to strict government governance and quality assurance standards.',
-      'Collaborated with senior engineers on requirement traceability matrices and integration testing for public sector transport workflows.',
+      'My polite introduction to the corporate world and .NET. Built Razor Pages, saw how enterprise offices run, and honestly? It was simple and very, very boring.',
     ],
   },
   {
-    company: 'Freelance & Independent Builds',
-    role: 'Freelance Web Developer',
-    employmentType: 'Part-time · Ongoing',
+    company: 'Independent Builds & Tinkering',
+    role: 'Product & Full-Stack Builder',
+    employmentType: 'Personal · Ongoing',
     location: 'Remote',
     period: '2023 - Ongoing',
     year: '2025',
     bullets: [
-      'Delivering end-to-end MVPs, internal automation tools, and high-throughput web platforms tailored around measurable client business goals.',
+      'Started out reverse-engineering game mod files, poking at JSON configs, and reading inline code just to see what broke-and never really stopped. These days that curiosity goes into personal web apps, UI experiments, and helping people pressure-test ideas before they spend a year building the wrong thing.',
     ],
   },
   {
@@ -86,8 +76,7 @@ const experiences: ExperienceItem[] = [
     period: '2021 - 2023',
     year: '2021',
     bullets: [
-      'Completed my Masters in 2023 with an 8.93 CGPA, focusing on software engineering, database systems, and distributed architectures.',
-
+      'Genuinely a lot of fun. Spent two years deep in public speaking, code, and UI craft-and walked out with an 8.93 CGPA and big hopes for the software industry.',
     ],
   },
 ];
