@@ -209,7 +209,7 @@ const seeded = (start: number) => {
   };
 };
 
-const traceRoundedRect = (path: any, x: number, y: number, width: number, height: number, radius: number) => {
+const traceRoundedRect = (path: THREE.Path, x: number, y: number, width: number, height: number, radius: number) => {
   const r = Math.max(0, Math.min(radius, width / 2, height / 2));
   const k = r * 0.4477;
   path.moveTo(x + r, y);
@@ -247,7 +247,9 @@ const cardLayout = (orientation: string, cornerRadius: number) => {
   return { width, height, radius, slot, ringY, hangY: ringY + RING_RADIUS };
 };
 
-const buildCardGeometry = (layout: any) => {
+type CardLayout = ReturnType<typeof cardLayout>;
+
+const buildCardGeometry = (layout: CardLayout) => {
   const { width, height, radius, slot } = layout;
   const outline = new THREE.Shape();
   traceRoundedRect(
@@ -484,7 +486,105 @@ const paintStrap = (canvas: HTMLCanvasElement, image: HTMLImageElement | null, c
   return along / across;
 };
 
-const createSimulation = () => {
+interface RigidBody {
+  position: THREE.Vector3;
+  previous: THREE.Vector3;
+  velocity: THREE.Vector3;
+  quaternion: THREE.Quaternion;
+  previousQuaternion: THREE.Quaternion;
+  angular: THREE.Vector3;
+  mass: number;
+  inverseInertia: THREE.Vector3;
+  hang: THREE.Vector3;
+}
+
+interface GrabState {
+  local: THREE.Vector3;
+  rotation: THREE.Quaternion;
+  reach: number;
+  plane: THREE.Plane;
+  from: THREE.Vector3;
+  target: THREE.Vector3;
+}
+
+interface SimulationState {
+  nodes: THREE.Vector3[];
+  previous: THREE.Vector3[];
+  velocities: THREE.Vector3[];
+  lengths: Float64Array;
+  impulses: Float64Array;
+  rest: number;
+  anchor: THREE.Vector3;
+  body: RigidBody;
+  grab: GrabState | null;
+  turn: number;
+  twist: number;
+  twistRaw: number;
+  calm: number;
+}
+
+interface PhysicsParams {
+  gravity: number;
+  hold: number;
+  stiffness: number;
+  spring: number;
+  bandDamping: number;
+  linearDrag: number;
+  angularDrag: number;
+  air: number;
+  broadside: number;
+  spinAir: number;
+  nodeDrag: number;
+  nodeAir: number;
+  twist: number;
+  twistDamping: number;
+  grip: number;
+  gripDamping: number;
+  breeze: number;
+}
+
+interface LanyardSettings {
+  frontImage?: string;
+  backImage?: string;
+  imageFit: 'cover' | 'contain';
+  cardColor: string;
+  orientation: 'portrait' | 'landscape';
+  finish: 'glossy' | 'matte' | 'holographic' | 'metallic';
+  cornerRadius: number;
+  size: number;
+  anchor: 'left' | 'center' | 'right';
+  strapLength: number;
+  strapImage?: string;
+  strapColor: string;
+  strapWidth: number;
+  metal: 'graphite' | 'silver' | 'gold';
+  gravity: number;
+  damping: number;
+  elasticity: number;
+  breeze: number;
+  interactive: boolean;
+  passthrough: boolean;
+  extendCanvas: boolean;
+  intro: boolean;
+}
+
+interface AppliedState {
+  layoutKey?: string;
+  framingKey?: string;
+  imageKey?: string;
+  faceKey?: string;
+  strapColor?: string;
+  strapScale?: number;
+}
+
+interface PressState {
+  x: number;
+  y: number;
+  time: number;
+  point: THREE.Vector3;
+}
+
+const createSimulation = (): SimulationState => {
   const vectors = () => Array.from({ length: JOINTS + 1 }, () => new THREE.Vector3());
   return {
     nodes: vectors(),
@@ -505,7 +605,7 @@ const createSimulation = () => {
       inverseInertia: new THREE.Vector3(1, 1, 1),
       hang: new THREE.Vector3()
     },
-    grab: null as any,
+    grab: null,
     turn: 0,
     twist: 0,
     twistRaw: 0,
@@ -526,7 +626,7 @@ const scratch = {
   r: new THREE.Quaternion()
 };
 
-const applyInverseInertia = (body: any, vector: THREE.Vector3, out: THREE.Vector3) => {
+const applyInverseInertia = (body: RigidBody, vector: THREE.Vector3, out: THREE.Vector3) => {
   scratch.r.copy(body.quaternion).invert();
   out.copy(vector).applyQuaternion(scratch.r);
   out.set(out.x * body.inverseInertia.x, out.y * body.inverseInertia.y, out.z * body.inverseInertia.z);
@@ -542,17 +642,17 @@ const rotateBody = (q: THREE.Quaternion, w: THREE.Vector3) => {
   q.normalize();
 };
 
-const bodyWeight = (body: any, r: THREE.Vector3, normal: THREE.Vector3) => {
+const bodyWeight = (body: RigidBody, r: THREE.Vector3, normal: THREE.Vector3) => {
   const rn = scratch.c.crossVectors(r, normal);
   return 1 / body.mass + rn.dot(applyInverseInertia(body, rn, scratch.d));
 };
 
-const pushBody = (body: any, r: THREE.Vector3, impulse: THREE.Vector3) => {
+const pushBody = (body: RigidBody, r: THREE.Vector3, impulse: THREE.Vector3) => {
   body.position.addScaledVector(impulse, 1 / body.mass);
   rotateBody(body.quaternion, applyInverseInertia(body, scratch.e.crossVectors(r, impulse), scratch.f));
 };
 
-const solveSegment = (sim: any, i: number, h: number, physics: any) => {
+const solveSegment = (sim: SimulationState, i: number, h: number, physics: PhysicsParams) => {
   const { nodes, body } = sim;
   const a = nodes[i];
   const wa = i === 0 ? 0 : NODE_WEIGHT;
@@ -587,13 +687,13 @@ const solveSegment = (sim: any, i: number, h: number, physics: any) => {
   }
 };
 
-const solvePin = (body: any, grab: any, target: THREE.Vector3) => {
+const solvePin = (body: RigidBody, grab: GrabState, target: THREE.Vector3) => {
   const r = scratch.g.copy(grab.local).applyQuaternion(body.quaternion);
   const delta = scratch.a.copy(target).sub(body.position).sub(r);
   body.position.add(delta);
 };
 
-const placeHanging = (sim: any, layout: any, intro: boolean) => {
+const placeHanging = (sim: SimulationState, layout: CardLayout, intro: boolean) => {
   const { nodes, previous, velocities, body, anchor } = sim;
   nodes[0].copy(anchor);
   for (let i = 1; i <= JOINTS; i++) {
@@ -621,7 +721,7 @@ const placeHanging = (sim: any, layout: any, intro: boolean) => {
   sim.calm = 0;
 };
 
-const configureSimulation = (sim: any, layout: any, length: number) => {
+const configureSimulation = (sim: SimulationState, layout: CardLayout, length: number) => {
   sim.rest = length / JOINTS;
   const { width, height } = layout;
   const body = sim.body;
@@ -635,7 +735,7 @@ const configureSimulation = (sim: any, layout: any, length: number) => {
   body.hang.set(0, layout.hangY, 0);
 };
 
-const stepSimulation = (sim: any, dt: number, physics: any, time: number) => {
+const stepSimulation = (sim: SimulationState, dt: number, physics: PhysicsParams, time: number) => {
   const steps = Math.max(1, Math.ceil(dt / MAX_STEP - 1e-6));
   const h = dt / steps;
   const { nodes, previous, velocities, body } = sim;
@@ -753,10 +853,7 @@ export default function Lanyard({
   style
 }: LanyardProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const settingsRef = useRef<any>(null);
-  const applyRef = useRef<any>(null);
-
-  settingsRef.current = {
+  const currentSettings: LanyardSettings = {
     frontImage,
     backImage,
     imageFit: imageFit === 'contain' ? 'contain' : 'cover',
@@ -780,6 +877,10 @@ export default function Lanyard({
     extendCanvas,
     intro
   };
+  const settingsRef = useRef<LanyardSettings>(currentSettings);
+  const applyRef = useRef<(() => void) | null>(null);
+
+  settingsRef.current = currentSettings;
 
   useEffect(() => {
     applyRef.current?.();
@@ -834,7 +935,7 @@ export default function Lanyard({
       foilFill: { value: new THREE.Vector3() },
       foilTop: { value: new THREE.Vector3() }
     };
-    const injectFoil = (shader: any) => {
+    const injectFoil = (shader: THREE.WebGLProgramParametersWithUniforms) => {
       Object.assign(shader.uniforms, foilUniforms);
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', `#include <common>\n${FOIL_VERTEX_HEAD}`)
@@ -897,7 +998,7 @@ export default function Lanyard({
     const curve = new THREE.CatmullRomCurve3(controls, false, 'centripetal');
     const view = { width: 1, height: 1 };
     let layout = cardLayout('portrait', 0.3);
-    let applied: any = {};
+    let applied: AppliedState = {};
     let strapScale = STRAP_WIDTH;
     let tileRatio = 2;
     let raf = 0;
@@ -907,7 +1008,7 @@ export default function Lanyard({
     let alive = true;
     let placed = false;
     let hovering = false;
-    let press: any = null;
+    let press: PressState | null = null;
     let imageToken = 0;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 

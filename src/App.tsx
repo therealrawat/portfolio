@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import Navigation from './components/Navigation';
 import SceneTrack from './components/scene/SceneTrack';
-// import ValueProp from './components/ValueProp';
 import Preloader from './components/Preloader';
 import { LenisProvider } from './context/LenisProvider';
 import { getCurrentRoute, type PageRoute } from './utils/navigation';
@@ -105,7 +104,6 @@ export default function App() {
           ) : (
             <>
               <SceneTrack />
-              {/* <ValueProp /> */}
               <Suspense fallback={null}>
                 <TechStack />
               </Suspense>
