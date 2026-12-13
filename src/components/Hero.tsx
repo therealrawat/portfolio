@@ -1,19 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import { useTheme } from '../context/theme';
 import { navigateTo } from '../utils/navigation';
 import Ballpit from './reactbits/Ballpit';
 import BlurText from './reactbits/BlurText';
 import ProximityText from './ProximityText';
 
-const DARK_COLORS = ['#18181b', '#27272a', '#3f3f46', '#52525b', '#71717a', '#d4d4d8'];
-const LIGHT_COLORS = ['#ffffff', '#f4f4f5', '#e4e4e7', '#d4d4d8', '#a1a1aa'];
+const HERO_BALL_COLORS = ['#ffffff', '#f4f4f5', '#e4e4e7', '#d4d4d8', '#a1a1aa'];
 
 const HERO_ROLES = ['Sr. Software Engineer', 'wannabe Product Manager'] as const;
 
 export default function Hero() {
-  const { theme } = useTheme();
   const heroRef = useRef<HTMLElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -100,8 +97,6 @@ export default function Hero() {
     target?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const isDark = theme === 'dark';
-
   return (
     <section
       ref={heroRef}
@@ -112,7 +107,7 @@ export default function Hero() {
       <div ref={backdropRef} className="absolute inset-0 z-0 will-change-[opacity]">
         <Ballpit
           count={isMobile ? 52 : 92}
-          colors={isDark ? DARK_COLORS : LIGHT_COLORS}
+          colors={HERO_BALL_COLORS}
           material="satin"
           minSize={isMobile ? 0.38 : 0.44}
           maxSize={isMobile ? 0.82 : 1.02}
@@ -127,9 +122,9 @@ export default function Hero() {
           grab
           clickEffect="burst"
           lightColor="#ffffff"
-          lightIntensity={isDark ? 1.15 : 0.85}
-          exposure={isDark ? 0.96 : 1.06}
-          shadows={isDark ? 0.65 : 0.55}
+          lightIntensity={0.85}
+          exposure={1.06}
+          shadows={0.55}
           intro
           paused={isCovered}
         />
