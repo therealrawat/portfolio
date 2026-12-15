@@ -1,4 +1,4 @@
-export type PageRoute = 'home' | 'about' | 'projects';
+export type PageRoute = 'home' | 'about' | 'projects' | 'playground';
 
 export function getCurrentRoute(): PageRoute {
   if (typeof window === 'undefined') return 'home';
@@ -11,6 +11,9 @@ export function getCurrentRoute(): PageRoute {
   if (path === '/projects' || hash === '#projects-page' || hash === '#/projects') {
     return 'projects';
   }
+  if (path === '/playground' || hash === '#playground' || hash === '#/playground') {
+    return 'playground';
+  }
   return 'home';
 }
 
@@ -21,13 +24,15 @@ export function navigateTo(route: PageRoute, sectionId?: string) {
     window.history.pushState({}, '', '/about');
   } else if (route === 'projects') {
     window.history.pushState({}, '', '/projects');
+  } else if (route === 'playground') {
+    window.history.pushState({}, '', '/playground');
   } else {
     window.history.pushState({}, '', sectionId ? `/#${sectionId}` : '/');
   }
 
   window.dispatchEvent(new Event('app-route-change'));
 
-  if (route === 'about' || route === 'projects') {
+  if (route === 'about' || route === 'projects' || route === 'playground') {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (sectionId) {
     setTimeout(() => {

@@ -26,6 +26,13 @@ const routes = [
       'Selected full-stack and AI projects by Priyanshu Rawat, including SyncScripts, EchoMap, 4Her Health, and AI workflow systems.',
     url: 'https://priyanshurawat.co.in/projects',
   },
+  {
+    routePath: 'playground',
+    title: 'Playground | Priyanshu Rawat — Interactive WebGL & UI Lab',
+    description:
+      'Interactive WebGL2 physics, tactile split-flap typography, and kinetic UI experiments by Priyanshu Rawat.',
+    url: 'https://priyanshurawat.co.in/playground',
+  },
 ];
 
 for (const r of routes) {

@@ -31,7 +31,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: 'About Me', id: 'about' },
   { label: 'Projects', id: 'projects' },
-  { label: 'Testimonials', id: 'testimonials' },
+  { label: 'Playground', id: 'playground' },
 ];
 
 export default function Navigation() {
@@ -107,12 +107,11 @@ export default function Navigation() {
       return;
     }
 
-    if (id === 'testimonials') {
-      if (currentRoute !== 'home') {
-        navigateTo('home', 'testimonials');
+    if (id === 'playground') {
+      if (currentRoute === 'playground') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        const element = document.getElementById('testimonials');
-        element?.scrollIntoView({ behavior: 'smooth' });
+        navigateTo('playground');
       }
       return;
     }
@@ -198,7 +197,8 @@ export default function Navigation() {
               {navItems.map((item) => {
                 const isActive =
                   (currentRoute === 'about' && item.id === 'about') ||
-                  (currentRoute === 'projects' && item.id === 'projects');
+                  (currentRoute === 'projects' && item.id === 'projects') ||
+                  (currentRoute === 'playground' && item.id === 'playground');
                 return (
                   <button
                     key={item.id}
@@ -327,7 +327,9 @@ export default function Navigation() {
               {navItems
                 .filter((item) => item.id !== 'about')
                 .map((item) => {
-                  const isActive = currentRoute === 'projects' && item.id === 'projects';
+                  const isActive =
+                    (currentRoute === 'projects' && item.id === 'projects') ||
+                    (currentRoute === 'playground' && item.id === 'playground');
                   return (
                     <button
                       key={item.id}

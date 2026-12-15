@@ -8,6 +8,7 @@ import { getCurrentRoute, type PageRoute } from './utils/navigation';
 
 const loadAboutMe = () => import('./components/AboutMe');
 const loadProjectsPage = () => import('./components/ProjectsPage');
+const loadPlaygroundPage = () => import('./components/PlaygroundPage');
 const loadProjects = () => import('./components/Projects');
 const loadTechStack = () => import('./components/TechStack');
 const loadTestimonials = () => import('./components/Testimonials');
@@ -16,6 +17,7 @@ const AIAssistant = lazy(() => import('./components/AIAssistant'));
 
 const AboutMe = lazy(loadAboutMe);
 const ProjectsPage = lazy(loadProjectsPage);
+const PlaygroundPage = lazy(loadPlaygroundPage);
 const Projects = lazy(loadProjects);
 const TechStack = lazy(loadTechStack);
 const Testimonials = lazy(loadTestimonials);
@@ -42,6 +44,12 @@ const ROUTE_META: Record<
     description:
       'Selected full-stack and AI projects by Priyanshu Rawat, including SyncScripts, EchoMap, 4Her Health, and AI workflow systems.',
     canonical: 'https://priyanshurawat.co.in/projects',
+  },
+  playground: {
+    title: 'Playground | Priyanshu Rawat - Interactive WebGL & UI Lab',
+    description:
+      'Interactive WebGL2 physics, tactile split-flap typography, and kinetic UI experiments by Priyanshu Rawat.',
+    canonical: 'https://priyanshurawat.co.in/playground',
   },
 };
 
@@ -117,30 +125,24 @@ export default function App() {
         <Navigation />
 
         <main className={`transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>
-          {currentRoute === 'about' ? (
+          {currentRoute === 'about' || currentRoute === 'projects' || currentRoute === 'playground' ? (
             <div className="relative">
               <div className="relative z-10 bg-[var(--sc-canvas)] border-b border-[var(--line)] transition-colors duration-300">
                 <Suspense fallback={null}>
-                  <AboutMe />
+                  {currentRoute === 'about' ? (
+                    <AboutMe />
+                  ) : currentRoute === 'projects' ? (
+                    <ProjectsPage />
+                  ) : (
+                    <PlaygroundPage />
+                  )}
                   <Footer />
                 </Suspense>
               </div>
-              <BottomBallpit key="about-bottom-ballpit" revealAnchorId="bottom-ballpit-trigger" />
-              <div
-                id="bottom-ballpit-trigger"
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 h-[72dvh] min-h-[420px] w-px"
+              <BottomBallpit
+                key={`${currentRoute}-bottom-ballpit`}
+                revealAnchorId="bottom-ballpit-trigger"
               />
-            </div>
-          ) : currentRoute === 'projects' ? (
-            <div className="relative">
-              <div className="relative z-10 bg-[var(--sc-canvas)] border-b border-[var(--line)] transition-colors duration-300">
-                <Suspense fallback={null}>
-                  <ProjectsPage />
-                  <Footer />
-                </Suspense>
-              </div>
-              <BottomBallpit key="projects-bottom-ballpit" revealAnchorId="bottom-ballpit-trigger" />
               <div
                 id="bottom-ballpit-trigger"
                 aria-hidden="true"
