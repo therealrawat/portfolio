@@ -33,6 +33,12 @@ export const PORTFOLIO_CONTEXT = {
       tech: "Recharts, Gemini AI, Tailwind",
       pm_angle: "Predictive churn analysis to protect revenue. Product teams lack systematic way to identify at-risk customers before they churn.",
       engineering_angle: "Mapping LLM JSON outputs to dynamic data visualizations. Built with React, Recharts for analytics, and Gemini AI for predictive modeling. Real-time dashboard that transforms AI insights into actionable business intelligence."
+    },
+    {
+      name: "Lowwhiskey Cards",
+      tech: "React 19, TypeScript, Socket.IO, Node.js, Express, Tailwind CSS",
+      pm_angle: "Eliminates casual card-night setup friction with instant offline Klondike Solitaire and a player-count recommendation engine that pairs 2–6 players with Court Piece, Rummy, or Bluff in shareable 4-character rooms with AI bot fill.",
+      engineering_angle: "Decoupled React 19 + TypeScript client with an authoritative Node.js/Express/Socket.IO server enforcing server-side dealing, follow-suit and Rummy meld validation, per-socket hand sanitization, sessionStorage seat reconnection, and /health cold-start pre-warming."
     }
   ],
 
