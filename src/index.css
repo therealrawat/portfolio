@@ -5,10 +5,6 @@
 @import '@astryxdesign/core/astryx.css';
 @import 'tailwindcss/utilities.css' layer(utilities);
 
-@import '@astryxdesign/core/reset.css';
-@import '@astryxdesign/core/astryx.css';
-@import "tailwindcss";
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {

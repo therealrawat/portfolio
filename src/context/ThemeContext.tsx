@@ -1,5 +1,7 @@
 import { useEffect, useState, useCallback, useRef, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
+import { Theme as AstryxTheme } from '@astryxdesign/core/theme';
+import { themes, defaultThemeSlug } from '../astryx-themes';
 import { ThemeContext, type Theme } from './theme';
 import { buildFluidClipKeyframes } from '../utils/waterFluidTransition';
 
@@ -173,7 +175,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
-      {children}
+      <AstryxTheme theme={themes[defaultThemeSlug]} mode={theme}>
+        {children}
+      </AstryxTheme>
     </ThemeContext.Provider>
   );
 }
