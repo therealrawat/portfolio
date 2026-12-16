@@ -126,29 +126,16 @@ export default function App() {
 
         <main className={`transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>
           {currentRoute === 'about' || currentRoute === 'projects' || currentRoute === 'playground' ? (
-            <div className="relative">
-              <div className="relative z-10 bg-[var(--sc-canvas)] border-b border-[var(--line)] transition-colors duration-300">
-                <Suspense fallback={null}>
-                  {currentRoute === 'about' ? (
-                    <AboutMe />
-                  ) : currentRoute === 'projects' ? (
-                    <ProjectsPage />
-                  ) : (
-                    <PlaygroundPage />
-                  )}
-                  <Footer />
-                </Suspense>
-              </div>
-              <BottomBallpit
-                key={`${currentRoute}-bottom-ballpit`}
-                revealAnchorId="bottom-ballpit-trigger"
-              />
-              <div
-                id="bottom-ballpit-trigger"
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 h-[72dvh] min-h-[420px] w-px"
-              />
-            </div>
+            <Suspense fallback={null}>
+              {currentRoute === 'about' ? (
+                <AboutMe />
+              ) : currentRoute === 'projects' ? (
+                <ProjectsPage />
+              ) : (
+                <PlaygroundPage />
+              )}
+              <Footer />
+            </Suspense>
           ) : (
             <>
               <Hero />
