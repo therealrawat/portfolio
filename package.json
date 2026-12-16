@@ -10,9 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.26",
+    "@astryxdesign/theme-neutral": "^0.7.26",
     "@google/generative-ai": "^0.24.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@stylexjs/stylex": "^0.19.2",
     "@types/three": "^0.187.0",
     "framer-motion": "^12.23.26",
     "gsap": "^3.15.1",
@@ -23,6 +26,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.26",
     "@eslint/js": "^9.39.1",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^24.12.2",
