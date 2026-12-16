@@ -150,7 +150,7 @@ export default function PlaygroundPage() {
       height="auto"
       content={
         <LayoutContent role="main" padding={8}>
-          <Center axis="horizontal">
+          <Center axis="horizontal" paddingBlockStart={6}>
             <VStack gap={8} maxWidth={1024} width="100%" paddingBlockStart={10} paddingBlockEnd={8}>
               <Section variant="transparent" padding={0} paddingBlockStart={10}>
                 <VStack gap={4} hAlign="center">

@@ -16,7 +16,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules')) {
+          if (id.includes('node_modules') && !id.endsWith('.css')) {
              if (id.includes('framer-motion')) return 'vendor-framer';
              return 'vendor';
           }
