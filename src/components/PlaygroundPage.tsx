@@ -31,6 +31,15 @@ interface ShowcaseItem {
 
 const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
+    id: 'garhwali-dida',
+    title: 'Garhwali Dida',
+    platform: 'Playable in browser',
+    category: 'Games',
+    tag: '16-Bit Arcade',
+    liveUrl: 'https://garhwali-dida.pages.dev/',
+    imageUrl: 'https://pub-afda1530811e4b0dbb5c85f805a3eadc.r2.dev/assets/shared/bg-day-trail.webp',
+  },
+  {
     id: 'lowwhiskey-cards',
     title: 'Lowwhiskey Cards',
     platform: 'Playable in browser',

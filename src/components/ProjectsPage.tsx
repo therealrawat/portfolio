@@ -88,6 +88,25 @@ const detailedProjects: DetailedProject[] = [
     ],
   },
   {
+    id: 'garhwali-dida',
+    title: 'Garhwali Dida',
+    category: '16-Bit Arcade • HTML5 Canvas',
+    subtitle: '5-Game Pahadi Retro Arcade Hub Rooted in Uttarakhand',
+    highlightMetric: '5 Playable Games • 60 FPS Canvas & Web Audio',
+    pmPhilosophy:
+      'Most mobile web games either feel generic or bloat into heavy multi-megabyte downloads. Garhwali Dida pairs a zero-install 100dvh arcade shell with Garhwal-rooted storytelling—Kafal Runner, Bhag Dida, Khet Bacha, Palayan, and Auli Downhill—tied together by shared Kafal coin unlocks and a playable Dida/Dadi mascot toggle.',
+    engineeringArch:
+      'Decoupled React 18 shell and Vite lazy-loaded GameModule architecture where each game runs its clamped-dt requestAnimationFrame physics loop strictly outside React state on pixel-crisp 2D Canvas, backed by Web Audio API synthesized chiptune SFX, Cloudflare R2 asset preloading, and localStorage progression.',
+    techStack: ['React 18', 'TypeScript', 'HTML5 Canvas', 'Web Audio API', 'Tailwind CSS', 'Cloudflare Pages'],
+    liveUrl: 'https://garhwali-dida.pages.dev/',
+    githubUrl: 'https://github.com/therealrawat',
+    images: [
+      'https://pub-afda1530811e4b0dbb5c85f805a3eadc.r2.dev/assets/shared/bg-dusk-trail.webp',
+      'https://pub-afda1530811e4b0dbb5c85f805a3eadc.r2.dev/assets/shared/bg-day-trail.webp',
+      'https://pub-afda1530811e4b0dbb5c85f805a3eadc.r2.dev/assets/khet-bacha/bg.webp',
+    ],
+  },
+  {
     id: 'lowwhiskey-cards',
     title: 'Lowwhiskey Cards',
     category: 'Real-Time Multiplayer • Card Table',

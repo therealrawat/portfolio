@@ -35,6 +35,12 @@ export const PORTFOLIO_CONTEXT = {
       engineering_angle: "Mapping LLM JSON outputs to dynamic data visualizations. Built with React, Recharts for analytics, and Gemini AI for predictive modeling. Real-time dashboard that transforms AI insights into actionable business intelligence."
     },
     {
+      name: "Garhwali Dida",
+      tech: "React 18, TypeScript, HTML5 Canvas 2D, Web Audio API, Tailwind CSS, Cloudflare Pages",
+      pm_angle: "A mobile-first 16-bit Pahadi retro arcade hub rooted in Garhwal, Uttarakhand culture featuring five playable games—Kafal Runner, Bhag Dida, Khet Bacha, Palayan, and Auli Downhill—unified by shared Kafal coin progression and a Dida/Dadi mascot switcher.",
+      engineering_angle: "Lazy-loaded GameModule architecture with clamped-dt requestAnimationFrame Canvas 2D engines isolated from React state, synthesized Web Audio chiptune SFX, Cloudflare R2 asset preloading, and localStorage save persistence."
+    },
+    {
       name: "Lowwhiskey Cards",
       tech: "React 19, TypeScript, Socket.IO, Node.js, Express, Tailwind CSS",
       pm_angle: "Eliminates casual card-night setup friction with instant offline Klondike Solitaire and a player-count recommendation engine that pairs 2–6 players with Court Piece, Rummy, or Bluff in shareable 4-character rooms with AI bot fill.",
