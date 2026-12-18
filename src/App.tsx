@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
-import BottomBallpit from './components/BottomBallpit';
+import BottomDidaRun from './components/BottomDidaRun';
 import Preloader from './components/Preloader';
 import { LenisProvider } from './context/LenisProvider';
 import { getCurrentRoute, type PageRoute } from './utils/navigation';
@@ -159,7 +159,7 @@ export default function App() {
                     <Footer />
                   </Suspense>
                 </div>
-                <BottomBallpit key="home-bottom-ballpit" revealAnchorId="bottom-ballpit-trigger" />
+                <BottomDidaRun key="home-bottom-dida-run" revealAnchorId="bottom-ballpit-trigger" />
                 <div
                   id="bottom-ballpit-trigger"
                   aria-hidden="true"
