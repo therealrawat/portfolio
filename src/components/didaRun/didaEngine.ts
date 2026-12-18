@@ -918,18 +918,30 @@ export class DidaRunnerEngine {
     const groundH = LOGICAL_HEIGHT - GROUND_Y;
 
     const biomeImg = getDidaAsset(DIDA_ASSET_KEYS.spritesTerrainBiomes);
-    if ((season.id === 'winter' || season.id === 'monsoon') && biomeImg) {
+    if (season.id === 'monsoon' && biomeImg) {
+      ctx.fillStyle = season.groundColor;
+      ctx.fillRect(0, GROUND_Y, W, groundH);
+      const drawTileW = 54;
+      const drawTileH = 48;
+      const shift = Math.floor(this.scrollPx) % drawTileW;
+      // water_a: { cell: [1, 0], anchorY: 0.0 } - Gadhera stream ground tile A
+      for (let x = -shift; x < W + drawTileW; x += drawTileW) {
+        drawGridSprite(ctx, biomeImg, 3, 4, 1, 0, x, GROUND_Y, drawTileW + 1, drawTileH);
+      }
+      return;
+    }
+
+    if (season.id === 'winter' && biomeImg) {
       ctx.fillStyle = season.groundColor;
       ctx.fillRect(0, GROUND_Y + 1, W, Math.max(0, groundH - 1));
       const drawTileW = 54;
       const drawTileH = 48;
       const tileIdx = Math.floor(this.scrollPx / drawTileW);
       const shift = Math.floor(this.scrollPx) % drawTileW;
-      const row = season.id === 'winter' ? 0 : 1;
       let idx = tileIdx;
       for (let x = -shift; x < W + drawTileW; x += drawTileW) {
         const col = idx % 6 === 4 ? 3 : idx % 2 === 0 ? 0 : 1;
-        drawGridSprite(ctx, biomeImg, 3, 4, row, col, x, GROUND_Y - 4, drawTileW + 1, drawTileH);
+        drawGridSprite(ctx, biomeImg, 3, 4, 0, col, x, GROUND_Y - 4, drawTileW + 1, drawTileH);
         idx++;
       }
       return;
