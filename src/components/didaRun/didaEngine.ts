@@ -225,7 +225,7 @@ export class DidaRunnerEngine {
 
   public setLogicalWidth(widthPx: number, heightPx: number): void {
     if (widthPx <= 0 || heightPx <= 0) return;
-    const nextW = Math.max(384, Math.min(820, Math.round(LOGICAL_HEIGHT * (widthPx / heightPx))));
+    const nextW = Math.max(180, Math.min(820, Math.round(LOGICAL_HEIGHT * (widthPx / heightPx))));
     this.logicalWidth = nextW;
   }
 

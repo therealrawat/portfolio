@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { preloadDidaAssets } from './didaRun/didaAssets';
-import { DidaRunnerEngine, SEASONS, type SeasonMeta } from './didaRun/didaEngine';
-import type { DidaCharacter } from './didaRun/didaSprite';
+import { DidaRunnerEngine } from './didaRun/didaEngine';
 
 interface BottomDidaRunProps {
   revealAnchorId?: string;
@@ -17,9 +16,6 @@ export default function BottomDidaRun({
   const engineRef = useRef<DidaRunnerEngine | null>(null);
 
   const [isRevealed, setIsRevealed] = useState(false);
-  const [character, setCharacter] = useState<DidaCharacter>('dida');
-  const [season, setSeason] = useState<SeasonMeta>(SEASONS[0]);
-  const [kafals, setKafals] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -58,11 +54,6 @@ export default function BottomDidaRun({
       }
     });
   }, []);
-
-  // Keep engine synced with selected character
-  useEffect(() => {
-    engineRef.current?.setCharacter(character);
-  }, [character]);
 
   // Scroll parallax reveal fade
   useEffect(() => {
@@ -113,10 +104,7 @@ export default function BottomDidaRun({
     if (!ctx) return;
 
     if (!engineRef.current) {
-      engineRef.current = new DidaRunnerEngine({
-        onSeasonChange: setSeason,
-        onKafalCollect: setKafals,
-      });
+      engineRef.current = new DidaRunnerEngine();
     }
     const engine = engineRef.current;
 
@@ -168,7 +156,7 @@ export default function BottomDidaRun({
     <section
       ref={sectionRef}
       aria-label="Garhwali Dida Endless Run"
-      className="sticky bottom-0 z-0 h-[68dvh] sm:h-[72dvh] min-h-[420px] w-full overflow-hidden bg-[#12110F] text-[#EFE9DE]"
+      className="sticky bottom-0 z-0 h-[54dvh] sm:h-[58dvh] min-h-[336px] w-full overflow-hidden bg-[#12110F] text-[#EFE9DE]"
     >
       <div
         ref={stageRef}
@@ -189,71 +177,18 @@ export default function BottomDidaRun({
         />
       </div>
 
-      {/* Minimal arcade telemetry & controls HUD */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-5 z-20 px-6 md:px-12 flex flex-wrap items-center justify-between gap-2 max-w-7xl mx-auto">
-        <div className="pointer-events-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => engineRef.current?.cycleSeason()}
-            onMouseUp={(e) => e.currentTarget.blur()}
-            title="Click to cycle Garhwal season"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-white/90 hover:border-white/40 transition-colors cursor-pointer select-none"
-          >
-            <span
-              className="h-2 w-2 rounded-full shrink-0"
-              style={{ backgroundColor: season.accentHex }}
-            />
-            <span>
-              {season.garhwali} · {season.label}
-            </span>
-          </button>
-
-          <div
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-white/85 tabular-nums select-none"
-            title="Wild Kafals gathered"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#E0243C]" />
-            <span>{String(kafals).padStart(2, '0')} Kafals</span>
-          </div>
-        </div>
-
-        <div className="pointer-events-auto flex items-center gap-2">
-          <div
-            className="inline-flex items-center rounded-full border border-white/15 bg-black/70 backdrop-blur-md p-0.5 select-none"
-            role="group"
-            aria-label="Runner character"
-          >
-            {(['dida', 'dadi'] as const).map((char) => {
-              const active = character === char;
-              return (
-                <button
-                  key={char}
-                  type="button"
-                  onClick={() => setCharacter(char)}
-                  onMouseUp={(e) => e.currentTarget.blur()}
-                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-[0.16em] transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#EFE9DE] text-[#161513] font-semibold'
-                      : 'text-white/70 hover:text-white'
-                  }`}
-                >
-                  {char}
-                </button>
-              );
-            })}
-          </div>
-
-          <a
-            href="https://garhwali-dida.pages.dev/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseUp={(e) => e.currentTarget.blur()}
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-white/85 hover:text-white hover:border-white/45 transition-colors"
-          >
-            <span>Play Arcade</span>
-            <ArrowUpRight className="w-3 h-3" />
-          </a>
-        </div>
+      {/* Arcade link */}
+      <div className="pointer-events-none absolute inset-x-0 top-4 sm:top-5 z-20 px-6 md:px-12 hidden sm:flex items-center justify-start max-w-7xl mx-auto">
+        <a
+          href="https://garhwali-dida.pages.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onMouseUp={(e) => e.currentTarget.blur()}
+          className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-white/85 hover:text-white hover:border-white/45 transition-colors"
+        >
+          <span>Play Arcade</span>
+          <ArrowUpRight className="w-3 h-3" />
+        </a>
       </div>
     </section>
   );

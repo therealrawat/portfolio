@@ -163,7 +163,7 @@ export default function App() {
                 <div
                   id="bottom-ballpit-trigger"
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 left-0 h-[72dvh] min-h-[420px] w-px"
+                  className="pointer-events-none absolute bottom-0 left-0 h-[58dvh] min-h-[336px] w-px"
                 />
               </div>
             </>
