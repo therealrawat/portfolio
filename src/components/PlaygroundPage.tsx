@@ -49,8 +49,6 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     tag: 'Multiplayer',
     liveUrl: 'https://lowwhiskey-cards.pages.dev/',
     imageUrl: 'https://pub-417b8147259c4472ab0f43e44681d434.r2.dev/portfolio/lowwhiskey-cards/lowwhiskey-card_home.webp',
-
-    githubUrl: 'https://github.com/therealrawat/lowwhiskey-cards',
   },
   {
     id: 'immoral-combat',
