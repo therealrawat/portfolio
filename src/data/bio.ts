@@ -36,8 +36,8 @@ export const PORTFOLIO_CONTEXT = {
     },
     {
       name: "Garhwali Dida",
-      tech: "React 18, TypeScript, HTML5 Canvas 2D, Web Audio API, Tailwind CSS, Cloudflare Pages",
-      pm_angle: "A mobile-first 16-bit Pahadi retro arcade hub rooted in Garhwal, Uttarakhand culture featuring five playable games—Kafal Runner, Bhag Dida, Khet Bacha, Palayan, and Auli Downhill—unified by shared Kafal coin progression and a Dida/Dadi mascot switcher.",
+      tech: "React 18, TypeScript, HTML5 Canvas 2D, Web Audio API, Tailwind CSS, Cloudflare Pages, itch.io",
+      pm_angle: "A mobile-first 16-bit Pahadi retro arcade hub rooted in Garhwal, Uttarakhand culture featuring five playable games—Kafal Runner, Bhag Dida, Khet Bacha, Palayan, and Auli Downhill—unified by shared Kafal coin progression and a Dida/Dadi mascot switcher. Available on web (https://garhwali-dida.pages.dev/) and itch.io (https://priyanshurawat.itch.io/garhwali-dida).",
       engineering_angle: "Lazy-loaded GameModule architecture with clamped-dt requestAnimationFrame Canvas 2D engines isolated from React state, synthesized Web Audio chiptune SFX, Cloudflare R2 asset preloading, and localStorage save persistence."
     },
     {

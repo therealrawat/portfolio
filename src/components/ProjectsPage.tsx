@@ -25,6 +25,7 @@ interface DetailedProject {
   liveUrl: string;
   githubUrl: string;
   prdUrl?: string;
+  itchUrl?: string;
   images: [string, string, string];
 }
 
@@ -99,6 +100,7 @@ const detailedProjects: DetailedProject[] = [
       'Decoupled React 18 shell and Vite lazy-loaded GameModule architecture where each game runs its clamped-dt requestAnimationFrame physics loop strictly outside React state on pixel-crisp 2D Canvas, backed by Web Audio API synthesized chiptune SFX, Cloudflare R2 asset preloading, and localStorage progression.',
     techStack: ['React 18', 'TypeScript', 'HTML5 Canvas', 'Web Audio API', 'Tailwind CSS', 'Cloudflare Pages'],
     liveUrl: 'https://garhwali-dida.pages.dev/',
+    itchUrl: 'https://priyanshurawat.itch.io/garhwali-dida',
     githubUrl: 'https://github.com/therealrawat',
     images: [
       'https://pub-afda1530811e4b0dbb5c85f805a3eadc.r2.dev/assets/shared/bg-dusk-trail.webp',
@@ -570,6 +572,18 @@ export default function ProjectsPage() {
                         <Github className="w-4 h-4 shrink-0 text-[var(--sc-ink-soft)]" strokeWidth={1.5} />
                         <ProximityText label="Source code" variant="label" containerRef={pageRef} />
                       </a>
+
+                      {activeDemo.itchUrl && (
+                        <a
+                          href={activeDemo.itchUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 h-9 px-4 rounded-lg border border-[var(--line)] bg-[var(--sc-canvas)] hover:bg-[var(--surface-strong)] text-[var(--sc-ink)] text-xs font-medium transition-colors duration-150"
+                        >
+                          <ProximityText label="Play on itch.io" variant="label" containerRef={pageRef} />
+                          <ArrowUpRight className="w-4 h-4 shrink-0 text-[var(--sc-ink-soft)]" strokeWidth={1.5} />
+                        </a>
+                      )}
 
                       {activeDemo.prdUrl && (
                         <a

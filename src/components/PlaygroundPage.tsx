@@ -26,6 +26,7 @@ interface ShowcaseItem {
   tag?: string;
   liveUrl?: string;
   githubUrl?: string;
+  itchUrl?: string;
   imageUrl?: string;
 }
 
@@ -37,6 +38,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     category: 'Games',
     tag: '16-Bit Arcade',
     liveUrl: 'https://garhwali-dida.pages.dev/',
+    itchUrl: 'https://priyanshurawat.itch.io/garhwali-dida',
     imageUrl: 'https://pub-afda1530811e4b0dbb5c85f805a3eadc.r2.dev/assets/shared/bg-day-trail.webp',
   },
   {
@@ -113,6 +115,17 @@ function GalleryTile({ item }: { item: ShowcaseItem }) {
             variant="secondary"
             size="sm"
             href={item.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            endContent={<Icon icon={ArrowUpRight} size="sm" />}
+          />
+        )}
+        {item.itchUrl && (
+          <Button
+            label="itch.io"
+            variant="secondary"
+            size="sm"
+            href={item.itchUrl}
             target="_blank"
             rel="noopener noreferrer"
             endContent={<Icon icon={ArrowUpRight} size="sm" />}
